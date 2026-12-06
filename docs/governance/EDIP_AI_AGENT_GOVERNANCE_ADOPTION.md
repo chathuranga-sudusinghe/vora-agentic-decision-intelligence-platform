@@ -5,9 +5,12 @@ first restructuring work item under [issue #147](https://github.com/chathuranga-
 The existing issue was approved for reuse in the restructuring discussion. Its
 tracker description records the SAP feasibility scope. The governance step and
 review correction scope are recorded in the [approval comment on #147](https://github.com/chathuranga-sudusinghe/enterprise-decision-intelligence-platform-edip/issues/147#issuecomment-7453824506).
-Use `Refs #147` so the SAP feasibility work remains open. The existing pull
-request template is outside the final change scope. Follow the issue-closure
-rules in `AGENTS.md` when preparing the pull request.
+Use `Refs #147` so the SAP feasibility work remains open. The pull request
+template was excluded from the initial adoption PR. The subsequent template
+cleanup uses [contribution guidance](../../CONTRIBUTING.md#fork-branch-and-pull-request-workflow)
+for issue references, scope, validation, and limitations. This replaces the
+template checklist described in framework §13. Verify that reviewed PRs contain
+that information before accepting the adoption.
 
 ## Baseline and project profile
 
