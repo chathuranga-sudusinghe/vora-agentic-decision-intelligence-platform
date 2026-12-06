@@ -53,8 +53,9 @@ Finding/problem
 ```
 
 Issue creation is not automatic. An applicable existing issue may be reused.
-Implementation, Git mutations, experiment execution, and deployment have distinct
-approval boundaries under [AGENTS.md](../../AGENTS.md).
+Implementation, experiment execution, and deployment have distinct approval
+boundaries under [AGENTS.md](../../AGENTS.md). The Owner performs Git mutations,
+GitHub writes, and workflow triggers.
 
 A work item may cover part of one framework stage or evidence spanning several
 stages. A framework quality gate may require several issues.
@@ -117,11 +118,11 @@ A missing link is stated explicitly; it is never inferred or fabricated.
 3. Compare alternatives, including a simple or non-AI baseline where appropriate.
 4. Present proposed GitHub issue content and obtain explicit approval before creation; reuse an applicable existing issue where appropriate.
 5. Record acceptance criteria, dependencies, evidence, rollback, and exclusions in the issue.
-6. Provide the local branch command from `dev`; branch creation requires separate authorization when automated.
+6. Provide the local branch command from `dev` for the Owner to run.
 7. Obtain implementation approval and make the smallest coherent change without unrelated cleanup.
-8. Validate proportionately. Training-related commands, real-model execution, protected evaluation, and consequential operations require separate explicit permission under AGENTS.md.
+8. Validate proportionately. Reserve training, project-model runs, and protected evaluation for the Owner. Follow [AGENTS.md](../../AGENTS.md) for other gated operations.
 9. Review evidence and obtain explicit approval before reviewer-driven edits.
-10. Prepare a pull request to `dev`; creation and Git mutations require explicit authorization.
+10. Prepare a pull request to `dev` for Owner review and creation.
 11. Record changed files, failures, limitations, rollback, and completion evidence.
 12. Assess release readiness separately; a completed feature does not automatically justify promotion to `main`.
 13. Obtain explicit authorization for release and deployment operations after workflow triggers and impact have been inspected.
@@ -132,16 +133,18 @@ validation, bounded authority, and a follow-up completion/reflection record.
 
 ## 7. Branch, pull-request, and release controls
 
-- `main` represents reviewed release checkpoints.
-- `dev` integrates reviewed development work.
+- `dev` is the GitHub default branch and integrates reviewed development work.
+- `main` receives only separately approved release pull requests from `dev`.
 - Short-lived feature/chore branches start from `dev` and return through pull-request review.
 - A feature or `dev` push is not a production release.
 - CI must complete before the relevant merge or release decision.
+- Use `Refs #N` for intermediate work. Use a closing reference only when the merge completes the issue and the applicable GitHub closure trigger is verified. Otherwise the Owner closes the issue after verification.
+- The Owner tags each approved release at the exact commit on `main` and merges a reviewed `main` → `dev` sync PR before the next release. Urgent fixes follow the normal `dev` integration and approved release path.
 - Explicit approval is required before the reviewed release is merged to `main`.
 - The approved `main`/release merge is the deployment boundary.
 - Deployment triggers must be inspected before release operations; automated deployment is authorized only within the explicitly approved workflow and environment.
 - Commits and pull requests remain focused and do not conceal unrelated generated changes.
-- Force-push, history rewrite, production deployment, data publication, or irreversible external action requires explicit authority.
+- Force-push and history rewrite are Owner-only. Production deployment, data publication, and irreversible external actions require approval for the specific operation and remain subject to Owner-only boundaries.
 
 ## 8. CI/CD and infrastructure governance
 

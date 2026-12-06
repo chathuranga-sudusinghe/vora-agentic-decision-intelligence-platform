@@ -38,6 +38,13 @@ are not permission for automated Git or GitHub operations.
 - Run relevant tests and checks before opening a pull request where applicable.
 - Avoid unrelated refactoring or formatting changes in the same pull request.
 
+For a locked local Python environment, run `uv sync --locked --extra dev` from
+the repository root as the Owner or under separately approved install scope.
+Use `uv --offline --no-cache --no-python-downloads lock --check` to verify the
+lock against `pyproject.toml` without network access or Python downloads.
+Keep dependency declarations in `pyproject.toml` and generate lockfile updates
+with `uv` under approved dependency scope.
+
 ## Fork, Branch, and Pull Request Workflow
 
 1. Fork the repository and clone your fork.
@@ -45,8 +52,8 @@ are not permission for automated Git or GitHub operations.
 3. Make the smallest change needed to address the issue.
 4. Run the relevant tests, checks, or documentation validation.
 5. Commit with a clear, concise message.
-6. Push the branch to your fork and open a pull request targeting `dev`. Each Git operation requires explicit authorization when performed by an AI coding agent.
-7. Complete the pull request template and link the related issue.
+6. Push the branch to your fork and open a pull request targeting `dev`. AI coding agents prepare commands and drafts for the Owner, who performs Git state changes and GitHub writes.
+7. Complete the pull request template and reference the related issue. Use `Refs #N` for intermediate work and follow [the closure rules](AGENTS.md#git-github-and-release-boundaries).
 
 ## Good First Contributions
 

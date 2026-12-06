@@ -138,6 +138,8 @@ Some directories reflect the pre-V2 implementation. Their presence is evidence o
 ### Backend
 
 Use Python 3.12, the supported EDIP runtime for local development, CI, and Docker.
+For reproducible local installs from `uv.lock`, see the
+[locked development setup](CONTRIBUTING.md#contribution-guidelines).
 
 ```bash
 python -m venv .venv
