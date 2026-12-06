@@ -53,7 +53,7 @@ with `uv` under approved dependency scope.
 4. Run the relevant tests, checks, or documentation validation.
 5. Commit with a clear, concise message.
 6. Push the branch to your fork and open a pull request targeting `dev`. AI coding agents prepare commands and drafts for the Owner, who performs Git state changes and GitHub writes.
-7. Complete the pull request template and reference the related issue. Use `Refs #N` for intermediate work and follow [the closure rules](AGENTS.md#git-github-and-release-boundaries).
+7. In the pull request description, explain the purpose and scope, reference the related issue, and record checks run, their outcomes, and any material limitations or pending checks. Use `Refs #N` for intermediate work and follow [the closure rules](AGENTS.md#git-github-and-release-boundaries).
 
 ## Good First Contributions
 
