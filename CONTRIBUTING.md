@@ -1,6 +1,6 @@
-# Contributing to EDIP
+# Contributing to Vora ADIP
 
-Thank you for your interest in contributing to the Enterprise Decision Intelligence Platform (EDIP). Contributions that improve the project's quality, clarity, reliability, and usability are welcome.
+Vora Agentic Decision Intelligence Platform (Vora ADIP) accepts contributions from authorized collaborators. Contributions that improve the project's quality, clarity, reliability, and usability are welcome.
 
 ## Contribution Scope
 
@@ -38,8 +38,9 @@ are not permission for automated Git or GitHub operations.
 - Run relevant tests and checks before opening a pull request where applicable.
 - Avoid unrelated refactoring or formatting changes in the same pull request.
 
-For a locked local Python environment, run `uv sync --locked --extra dev` from
-the repository root as the Owner or under separately approved install scope.
+For a locked local Python environment, install Python 3.12 and run
+`uv --no-python-downloads sync --locked --python 3.12 --extra dev` from the
+repository root as the Owner or under separately approved install scope.
 Use `uv --offline --no-cache --no-python-downloads lock --check` to verify the
 lock against `pyproject.toml` without network access or Python downloads.
 Keep dependency declarations in `pyproject.toml` and generate lockfile updates
@@ -47,12 +48,12 @@ with `uv` under approved dependency scope.
 
 ## Fork, Branch, and Pull Request Workflow
 
-1. Fork the repository and clone your fork.
+1. Use an authorized checkout of the repository or an approved fork.
 2. After scope approval, create a focused branch from `dev`, such as `docs/issue-130-edip-agent-governance`. Reuse an appropriate existing branch.
 3. Make the smallest change needed to address the issue.
 4. Run the relevant tests, checks, or documentation validation.
 5. Commit with a clear, concise message.
-6. Push the branch to your fork and open a pull request targeting `dev`. AI coding agents prepare commands and drafts for the Owner, who performs Git state changes and GitHub writes.
+6. Push the issue branch to the repository or approved fork and open a pull request targeting `dev`. AI coding agents prepare commands and drafts for the Owner, who performs Git state changes and GitHub writes.
 7. In the pull request description, explain the purpose and scope, reference the related issue, and record checks run, their outcomes, and any material limitations or pending checks. Use `Refs #N` for intermediate work and follow [the closure rules](AGENTS.md#git-github-and-release-boundaries).
 
 ## Good First Contributions

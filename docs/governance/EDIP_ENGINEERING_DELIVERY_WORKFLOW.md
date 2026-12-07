@@ -1,4 +1,4 @@
-# EDIP Engineering Delivery Workflow
+# Vora ADIP Engineering Delivery Workflow
 
 | Field | Value |
 |---|---|
@@ -6,12 +6,12 @@
 | Decision control | Explicit human approval; acceptance is recorded separately |
 | Engineering lifecycle | Enterprise AI/ML Engineering Framework v2.1.0 |
 | Execution management | Approved GitHub Issues |
-| Architecture authority | [EDIP V2 Flagship Architecture Plan](../architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) |
+| Architecture authority | [Vora ADIP V2 Flagship Architecture Plan](../architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) |
 | Coding-agent and AI-assistance policy | [Agent instructions](../../AGENTS.md) |
 
 ## 1. Purpose and scope
 
-This document defines how EDIP evaluation questions, architecture decisions, engineering changes, releases, and outcomes move from evidence to a reviewed result. It operationalizes the architecture plan without converting target design into implementation evidence.
+This document defines how Vora ADIP evaluation questions, architecture decisions, engineering changes, releases, and outcomes move from evidence to a reviewed result. It operationalizes the architecture plan without converting target design into implementation evidence.
 
 The workflow applies to APIs, data, feature engineering, forecasting, machine learning, RAG, LangGraph workflows, Human-in-the-Loop controls, MCP integrations, infrastructure, deployment, security, governance, and documentation that affects technical or evaluation claims.
 
@@ -21,7 +21,7 @@ The Favorita forecasting comparison provides controlled evaluation evidence for 
 
 ## 2. Two-layer operating model
 
-EDIP separates lifecycle governance from execution management.
+Vora ADIP separates lifecycle governance from execution management.
 
 ### Engineering lifecycle and quality layer
 

@@ -1,14 +1,16 @@
-# Enterprise Decision Intelligence Platform (EDIP)
+# Vora Agentic Decision Intelligence Platform (Vora ADIP)
 
-EDIP Version 2 is the approved architecture for a trustworthy enterprise decision-intelligence platform: grounded evidence, forecasting, governed agent workflows, deterministic controls, and accountable human decisions.
+Vora ADIP Version 2 is the approved architecture for a trustworthy enterprise decision-intelligence platform: grounded evidence, forecasting, governed agent workflows, deterministic controls, and accountable human decisions.
+
+Vora ADIP continues the Enterprise Decision Intelligence Platform (EDIP) project. Historical records and existing runtime identifiers retain the EDIP name.
 
 > **Current status:** The governed Favorita forecasting baseline, local load-only FastAPI forecast path, and offline uncertainty implementation are present. Their bounded validation is documented separately. Real-data uncertainty results and the broader governed RAG and workflow targets are not established by those implementations. Legacy synthetic forecast, RAG, and demo workflow runtimes have been retired.
 
-EDIP is not currently production-ready. Capabilities below are explicitly distinguished as current, approved target, or future work.
+Vora ADIP is still in development and has yet to meet production-readiness criteria. Capabilities below are explicitly distinguished as current, approved target, or future work.
 
 ## Vision and positioning
 
-Operational teams often have data and dashboards but still lack a defensible path from evidence to action. EDIP is intended to help inventory, supply-chain, operations, risk, and technology stakeholders determine:
+Operational teams often have data and dashboards but still lack a defensible path from evidence to action. Vora ADIP is intended to help inventory, supply-chain, operations, risk, and technology stakeholders determine:
 
 - forecast inventory risk and its uncertainty;
 - which internal and approved market evidence supports a recommendation;
@@ -76,7 +78,7 @@ flowchart LR
     API --> Obs["Audit and observability"]
 ```
 
-See the [EDIP V2 Flagship Architecture Plan](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) for complete boundaries, decisions, diagrams, gates, risks, and acceptance criteria.
+See the [Vora ADIP V2 Flagship Architecture Plan](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) for complete boundaries, decisions, diagrams, gates, risks, and acceptance criteria.
 
 ## Phased V2 roadmap
 
@@ -99,11 +101,11 @@ Each phase requires documented evidence and review before the next stable checkp
 
 ## Engineering framework alignment
 
-EDIP adopts the [Enterprise AI/ML Engineering Framework](https://github.com/chathuranga-sudusinghe/enterprise-ai-ml-engineering-framework) as an evidence lifecycle:
+Vora ADIP uses the [Enterprise AI/ML Engineering Framework](https://github.com/chathuranga-sudusinghe/enterprise-ai-ml-engineering-framework) as an evidence lifecycle:
 
 **Problem → Data → Baseline → Advanced AI → Evaluation → Delivery → Production → Maintenance**
 
-The architecture plan maps each stage to EDIP gates, required artifacts, validation evidence, approval boundaries, and review outcomes. Advanced AI follows adequate problem, data, and baseline evidence; deployment assets alone do not establish production readiness.
+The architecture plan maps each stage to project gates, required artifacts, validation evidence, approval boundaries, and review outcomes. Advanced AI follows adequate problem, data, and baseline evidence; deployment assets alone do not establish production readiness.
 
 ## Engineering evidence and traceability
 
@@ -137,7 +139,7 @@ Some directories reflect the pre-V2 implementation. Their presence is evidence o
 
 ### Backend
 
-Use Python 3.12, the supported EDIP runtime for local development, CI, and Docker.
+Use Python 3.12, the supported runtime for local development, CI, and Docker.
 For reproducible local installs from `uv.lock`, see the
 [locked development setup](CONTRIBUTING.md#contribution-guidelines).
 
@@ -195,9 +197,9 @@ These are contributor commands, not a claim that the entire suite currently pass
 
 ## Authoritative documents
 
-- [EDIP V2 Flagship Architecture Plan](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
+- [Vora ADIP V2 Flagship Architecture Plan](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
 - [AWS Canonical Cloud Migration Audit](docs/audits/EDIP_AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md)
-- [EDIP Engineering Delivery Workflow](docs/governance/EDIP_ENGINEERING_DELIVERY_WORKFLOW.md)
+- [Vora ADIP Engineering Delivery Workflow](docs/governance/EDIP_ENGINEERING_DELIVERY_WORKFLOW.md)
 - [Favorita Dataset Source and Governance](docs/governance/FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md)
 - [All repository audits](docs/audits/)
 
@@ -211,8 +213,8 @@ AI-assisted development may support drafting, review, tests, and documentation. 
 
 ## License
 
-EDIP is publicly available for portfolio, professional evaluation, educational review, and research-demonstration purposes. It is not distributed under an open-source license. Copyright © 2026 Chathuranga Sudusinghe. All rights reserved. See [LICENSE](LICENSE) for permitted and prohibited uses.
+Copyright © 2026 Chathuranga Sudusinghe. All rights reserved. See [LICENSE](LICENSE) for the terms governing use and distribution.
 
 ## Project statement
 
-EDIP V2 is an approved architecture and a phased AI/ML engineering programme. It is not a claim of production readiness, complete integration, or completed Phase 1 delivery.
+Vora ADIP V2 approval covers the architecture and phased AI/ML engineering programme. Production readiness, complete integration, and Phase 1 completion remain unestablished.
