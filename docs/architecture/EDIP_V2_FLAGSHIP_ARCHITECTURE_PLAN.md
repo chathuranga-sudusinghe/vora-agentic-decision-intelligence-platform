@@ -1,9 +1,9 @@
-# EDIP Version 2 Flagship Architecture Plan
+# Vora ADIP Version 2 Flagship Architecture Plan
 
 | Field | Value |
 |---|---|
 | Status | Authoritative target architecture; implementation evidence remains separate |
-| Project | Enterprise Decision Intelligence Platform (EDIP) |
+| Project | Vora Agentic Decision Intelligence Platform (Vora ADIP) |
 | Architecture style | Capability-oriented modular monolith |
 | Canonical cloud target | Amazon Web Services (AWS) |
 | Engineering framework | Enterprise AI/ML Engineering Framework v2.1.0 |
@@ -12,7 +12,7 @@
 
 ## 1. Purpose and authority
 
-This document defines the approved target architecture for EDIP: a trustworthy enterprise decision-intelligence platform for inventory and demand-planning decisions. It records system boundaries, technology direction, engineering principles, delivery gates, evaluation requirements, and unresolved decisions.
+This document defines the approved target architecture for Vora ADIP, a trustworthy enterprise decision-intelligence platform for inventory and demand-planning decisions. It records system boundaries, technology direction, engineering principles, delivery gates, evaluation requirements, and unresolved decisions.
 
 It is a design authority, not proof that a component has been implemented, deployed, or operated. Current truth comes from verified repository code, tests, data manifests, reviewed implementation records, and deployment evidence. Target components shown here require separately approved implementation work.
 
@@ -27,7 +27,7 @@ Supporting authorities are:
 
 ## 2. Vision and decision scope
 
-EDIP combines governed internal knowledge, approved external evidence, demand forecasting, inventory-risk analytics, deterministic policy controls, bounded LangGraph orchestration, Human-in-the-Loop approval, and controlled enterprise actions.
+Vora ADIP combines governed internal knowledge, approved external evidence, demand forecasting, inventory-risk analytics, deterministic policy controls, bounded LangGraph orchestration, Human-in-the-Loop approval, and controlled enterprise actions.
 
 An authorized decision-maker should be able to determine:
 
@@ -39,7 +39,7 @@ An authorized decision-maker should be able to determine:
 - who must approve an action; and
 - what was executed, against which versioned inputs, with what outcome.
 
-EDIP optimizes for decision quality, safety, traceability, and recoverability rather than maximum autonomy. Generated text is not authority, and an LLM must not authorize an irreversible action.
+Vora ADIP prioritizes decision quality, safety, traceability, and recoverability over increasing agent autonomy. Authority comes from enforceable policy and authorized human decisions. Irreversible actions require explicit human authorization.
 
 ## 3. Framework and project-management alignment
 
@@ -90,7 +90,7 @@ planning identifiers remain evidence references rather than active execution aut
 
 ## 5. Capability-oriented modular monolith
 
-EDIP retains one FastAPI backend, one Next.js frontend, offline pipelines, and supporting repository areas. This boundary minimizes distributed-system complexity while allowing enforceable capability ownership.
+Vora ADIP retains one FastAPI backend, one Next.js frontend, offline pipelines, and supporting repository areas. This boundary minimizes distributed-system complexity while allowing enforceable capability ownership.
 
 ```text
 ui/                         Next.js user experience
@@ -110,7 +110,7 @@ pipelines/
 `-- publication/            approved artifact packaging and promotion
 ```
 
-These target packages should be created only with real implementation. EDIP does not require an initial microservices decomposition or a Python `src/` migration. A future service split requires evidence of independent scaling, security, reliability, or team-ownership need and an approved ADR.
+Create target packages only when implementing their capabilities. Retain the existing `app/` and `pipelines/` Python layout and the modular monolith for the initial delivery. A future service split requires evidence of independent scaling, security, reliability, or team-ownership need and an approved ADR.
 
 ## 6. User experience and API
 
@@ -154,7 +154,7 @@ Claude is the target language-model direction for evaluated generation and reaso
 
 ### 7.3 Approved external evidence and benchmarking
 
-External evidence enters EDIP only through a reviewed source registry. Each source records authority, licence or terms, permitted use, freshness, schema, geography, units, sensitivity, retrieval method, version, and supersession.
+External evidence enters Vora ADIP only through a reviewed source registry. Each source records authority, licence or terms, permitted use, freshness, schema, geography, units, sensitivity, retrieval method, version, and supersession.
 
 Benchmarking compares compatible internal and external measures. It must record normalization, comparability, uncertainty, missing coverage, source version, and limitations. It must not manufacture equivalence or causal conclusions.
 
@@ -261,7 +261,7 @@ Amazon CloudWatch is the target operational telemetry layer. LangGraph or model-
 
 ## 11. Engineering evaluation and evidence
 
-EDIP is a production-oriented AI/ML engineering platform for evidence-grounded demand
+Vora ADIP is a production-oriented AI/ML engineering platform for evidence-grounded demand
 and inventory decisions; this identity is not a production-readiness claim. The
 Favorita comparison supplies bounded forecasting evidence. RAG, LangGraph
 orchestration, HITL approval, deterministic safety, external evidence, MCP integration,

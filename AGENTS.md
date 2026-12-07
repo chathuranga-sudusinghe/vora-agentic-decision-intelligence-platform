@@ -8,7 +8,7 @@ the clause map, verification status, and rollback baseline.
 
 ## Purpose and authority
 
-EDIP is a production-oriented AI/ML engineering platform for evidence-grounded
+Vora ADIP is a production-oriented AI/ML engineering platform for evidence-grounded
 demand and inventory decisions. Production readiness must be demonstrated through
 evidence; it must not be inferred from architecture diagrams or deployment assets.
 
