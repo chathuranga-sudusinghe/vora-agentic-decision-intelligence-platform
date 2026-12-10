@@ -13,6 +13,23 @@ Good contributions include:
 - Setup and troubleshooting improvements
 - Feature improvements with an approved scope
 
+## License and contribution rights
+
+Technical feedback and bug reports are welcome. Before accepting a new
+external original contribution, Vora ADIP requires a written assignment of
+the applicable copyright economic rights in that contribution to Chathuranga
+Sudusinghe. Both parties must sign the assignment before acceptance. The
+assignment preserves contributor attribution and applicable moral rights and
+excludes third-party and pre-existing material. Contributors must have
+authority to submit their work and comply with applicable licenses and notice
+obligations for any third-party material they submit.
+
+See [LICENSE](LICENSE) for the terms governing eligible original Vora ADIP
+material. Separately licensed material remains subject to its own terms and
+notices. See the
+[contributor access and agreements policy](https://github.com/chathuranga-sudusinghe/.github/blob/v1.1.0/docs/contributor-access.md#onboard)
+for the assignment procedure.
+
 ## Issue-First Workflow
 
 The roadmap is governed through approved GitHub Issues. Before material implementation,

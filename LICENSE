@@ -1,34 +1,81 @@
+Vora Agentic Decision Intelligence Platform (Vora ADIP)
+Proprietary Software License — All Rights Reserved
+Based on the Proprietary Portfolio Licensing Standard v1.0
+Effective date: 2026-12-10
+
 Copyright © 2026 Chathuranga Sudusinghe. All rights reserved.
 
-# Enterprise Decision Intelligence Platform (EDIP)
+1. Covered material
 
-## Portfolio and Evaluation License
+This license covers the original Vora ADIP software, including forecasting
+implementations and training and evaluation pipelines, as well as agentic
+workflow designs, architecture designs and diagrams, notebooks,
+infrastructure and configuration, tests, documentation, and other
+eligible project assets in revisions carrying this notice, to the extent
+Chathuranga Sudusinghe holds the applicable rights.
+Third-party material, including datasets such as the Corporación Favorita
+competition dataset, models, model weights, and libraries, is outside
+this proprietary claim. The claim also excludes other material for which
+Chathuranga Sudusinghe does not hold the applicable rights. Separately
+licensed material is governed by its own terms and notices.
 
-This repository and its contents are made publicly available for portfolio presentation, professional evaluation, educational review, and research-demonstration purposes.
+2. Public technical inspection
 
-Permission is granted to view and inspect the source code, documentation, architecture, notebooks, tests, and other materials contained in this repository for personal evaluation and review.
+Vora ADIP is intended for public technical inspection and engineering
+evaluation. Where repository access is available, you may
+inspect the repository, its documentation, and its engineering
+history through GitHub, and use GitHub features to the extent permitted
+by the applicable GitHub Terms of Service and law. Public access grants
+no additional permission under this license to execute, modify,
+redistribute, or commercially exploit the covered material.
 
-Unless prior written permission is obtained from the copyright holder, you may not:
+3. Reserved rights
 
-* copy or redistribute substantial portions of this project;
-* modify and republish the project or substantial portions of it as your own work;
-* use the project or substantial portions of it for commercial purposes;
-* incorporate substantial portions of this project into another product, service, commercial system, research project, publication, or repository;
-* sublicense, sell, resell, or commercially exploit the project or derivative works;
-* remove or misrepresent copyright, authorship, attribution, provenance, or ownership information.
+Except to the extent permitted by applicable law, the applicable GitHub
+Terms of Service, a valid existing license, or separate written
+permission, the rights holder reserves all rights to copy, redistribute,
+modify, create derivative works from, sublicense, commercially use or
+deploy, or integrate the covered material into external products or
+services.
 
-Public availability of this repository does not constitute a grant of an open-source license.
+The rights holder expressly reserves rights in the covered material
+for text and data mining, ingestion into training datasets, and training,
+fine-tuning, or otherwise developing AI and machine-learning models,
+to the extent those rights may be reserved under applicable law.
 
-GitHub platform functionality, including viewing and forking public repositories, remains subject to GitHub's Terms of Service.
+Preserve attribution, copyright notices, and provenance where required
+by applicable law or license. Do not falsely claim authorship,
+ownership, affiliation, or endorsement. This license grants no patent
+or trademark rights.
 
-Third-party libraries, datasets, models, APIs, trademarks, and other external materials referenced or used by this project remain subject to their own respective licenses and terms.
+4. Existing and third-party rights
 
-No patent, trademark, or other intellectual-property rights are granted except the limited permission to view and evaluate the repository described above.
+This license preserves statutory rights and exceptions, valid historical
+license grants, rights granted under the applicable GitHub Terms of
+Service, and third-party license and notice obligations. It does not
+alter the notices attached to earlier revisions.
 
-THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THIS PROJECT.
+5. Additional permission
 
-For permissions beyond portfolio review and evaluation, contact the repository owner.
+To request permission for local execution, modification, integration,
+distribution, commercial evaluation, or another use beyond existing
+permissions, use the permission-request contact in the published copyright
+and permissions policy at
+<https://github.com/chathuranga-sudusinghe/.github/blob/dev/COPYRIGHT.md>.
+Any additional permission requires a separate
+signed agreement specifying the parties, covered revision, permitted
+purpose and acts, term, territory, and handling of copies.
 
-Project: Enterprise Decision Intelligence Platform (EDIP)
-Author: Chathuranga Sudusinghe
-Copyright: © 2026 Chathuranga Sudusinghe. All rights reserved.
+6. Warranty and liability
+
+Except as expressly agreed in writing or required by applicable law,
+the covered material is provided as is, without express or implied
+warranties, including warranties of merchantability, fitness for a
+particular purpose, and non-infringement.
+
+To the extent permitted by applicable law, the rights holder is not
+liable for indirect, special, incidental, or consequential loss arising
+from access to or use of the covered material. This section preserves
+mandatory consumer rights and does not exclude or limit liability for
+fraud, death or personal injury resulting from negligence, or any
+other liability that applicable law prohibits excluding or limiting.

@@ -1,220 +1,322 @@
-# Vora Agentic Decision Intelligence Platform (Vora ADIP)
+<h1 align="center">V O R A</h1>
 
-Vora ADIP Version 2 is the approved architecture for a trustworthy enterprise decision-intelligence platform: grounded evidence, forecasting, governed agent workflows, deterministic controls, and accountable human decisions.
+<p align="center">
+  <strong>Agentic Decision Intelligence Platform</strong><br>
+  Applied AI · Demand Forecasting · Decision Intelligence
+</p>
 
-Vora ADIP continues the Enterprise Decision Intelligence Platform (EDIP) project. Historical records and existing runtime identifiers retain the EDIP name.
+Vora ADIP is a demand-forecasting and inventory decision-support engineering
+project. Its current baseline covers governed retail forecasting, a load-only
+FastAPI forecast endpoint, a Next.js frontend baseline, and offline uncertainty
+evaluation. The approved V2 design extends this foundation to evidence-grounded
+workflows and human oversight. Historical records and runtime identifiers may
+use the former Enterprise Decision Intelligence Platform (EDIP) name.
 
-> **Current status:** The governed Favorita forecasting baseline, local load-only FastAPI forecast path, and offline uncertainty implementation are present. Their bounded validation is documented separately. Real-data uncertainty results and the broader governed RAG and workflow targets are not established by those implementations. Legacy synthetic forecast, RAG, and demo workflow runtimes have been retired.
+## Contents
 
-Vora ADIP is still in development and has yet to meet production-readiness criteria. Capabilities below are explicitly distinguished as current, approved target, or future work.
+- [Overview](#overview) and [implemented capabilities](#implemented-capabilities)
+- [Architecture](#architecture) and [forecasting and uncertainty](#forecasting-and-uncertainty)
+- [Security, data, and human oversight](#security-data-and-human-oversight)
+- [AWS deployment and CI/CD](#aws-deployment-and-cicd)
+- [Testing and evaluation](#testing-and-evaluation)
+- [Technology stack and repository layout](#technology-stack-and-repository-layout)
+- [Local setup](#local-setup)
+- [Current limitations](#current-limitations), [roadmap](#roadmap), and [documentation](#documentation)
+- [AI Usage](#ai-usage), [About Vora](#about-vora), [Contributing](#contributing), and [License](#license)
 
-## Vision and positioning
+## Overview
 
-Operational teams often have data and dashboards but still lack a defensible path from evidence to action. Vora ADIP is intended to help inventory, supply-chain, operations, risk, and technology stakeholders determine:
+The project addresses how an inventory planner can review a forecast alongside
+its evidence, understand its limitations, and decide whether to investigate,
+abstain, or authorize an action.
 
-- forecast inventory risk and its uncertainty;
-- which internal and approved market evidence supports a recommendation;
-- whether evidence is sufficient to decide or the system should abstain; and
-- which actions require human approval and what was ultimately executed.
+| State | Evidence |
+| --- | --- |
+| Implemented | Favorita feature, training, and evaluation pipelines, load-only point forecast API, offline interval evaluator, and a Next.js frontend baseline. |
+| Bounded validation | Historical checks covered local serving consistency for one selected bundle and the offline interval contract with synthetic inputs. |
+| Deployment definitions | Docker, Terraform, GitHub Actions, and monitoring assets define delivery and demonstration hosting. The current deployed revision and availability require separate evidence. |
+| Approved V2 target | Governed retrieval, stateful orchestration, deterministic safety, human approval, bounded enterprise tools, and durable audit records. |
+| Future implementation | Integrated decision workspaces, inventory-risk evaluation, V2 controls, and the validation needed for production readiness. |
 
-The flagship engineering goal is a reviewable enterprise platform rather than an unconstrained chatbot. Its target decision-support direction is: **Trustworthy Human-in-the-Loop multi-agent systems for safe, explainable, and auditable decision-making.**
+## Implemented capabilities
 
-## Status and evidence boundary
+- **Forecast engineering.** Governed Favorita feature materialization, temporal
+  validation, LightGBM training and evaluation, and versioned model-bundle
+  tooling live under [pipelines/](pipelines/).
+- **Point forecast serving.** The application loads a native bundle at startup.
+  `POST /api/v1/forecast` accepts model-ready feature rows, validates the feature
+  contract, and returns predictions in request order. See the
+  [API composition](app/main.py), [request schema](app/schemas/forecast.py), and
+  [bundle predictor](pipelines/models/favorita_bundle_inference.py).
+- **Offline uncertainty.** A separate evaluation pipeline derives prediction
+  intervals from eligible earlier residuals. The forecast response contains
+  point predictions.
+- **Frontend and operations.** The [Next.js baseline](ui/) is present. The API
+  exposes `/health`, `/ready`, and Prometheus metrics. Tracked Docker,
+  infrastructure, and monitoring assets support engineering validation.
 
-| State | Meaning |
-|---|---|
-| **Current implemented state** | Governed Favorita data/feature and forecasting workflows, model-bundle/load-only API code, offline uncertainty code with synthetic validation, a Next.js UI baseline, and deployment/monitoring assets exist. Real-data uncertainty execution and integrated decision workflows are not established. |
-| **Approved target architecture** | A capability-oriented modular monolith, LangGraph workflows, governed retrieval and integrations, deterministic safety controls, durable audit, and Amazon Web Services (AWS) deployment define V2. |
-| **Future implementation** | Remaining baseline gaps and later capabilities require implementation, integration, evaluation, security, and validation through explicit acceptance gates. Existing components must be assessed before their work is treated as pending. |
+## Architecture
 
-There is no claim here of complete test-suite health or live Pinecone, OpenAI, AWS, or ERP/CRM operation.
-
-## Approved V2 capabilities
-
-- **Next.js frontend** for decision workspaces, evidence review, uncertainty display, approvals, and audit views.
-- **FastAPI capability-oriented modular monolith** with explicit module boundaries; microservices are not the initial design.
-- **LangGraph workflows** for durable, stateful, controlled orchestration.
-- **Internal RAG with Pinecone** for tenant-scoped retrieval from governed enterprise knowledge.
-- **Forecasting and inventory-risk analytics** with versioned data, models, metrics, and uncertainty evidence.
-- **Approved external evidence** through a governed source registry, provenance, freshness, and citation controls.
-- **Internal-to-market benchmarking** that keeps internal facts distinct from external evidence.
-- **Deterministic safety gate** for critical calculations, policy checks, evidence sufficiency, and abstention.
-- **Human-in-the-Loop (HITL) approval** before controlled, consequential execution.
-- **Governed MCP integrations** for bounded ERP/CRM tools; LLMs must not authorize irreversible actions.
-- **Durable audit and observability** using PostgreSQL business records, LangSmith traces, Prometheus/Grafana, and Amazon CloudWatch with distinct ownership.
-- **AWS deployment direction** using Amazon ECR and Amazon ECS Fargate as the canonical production target.
-
-Kafka and Airflow are not mandatory V2 core components. They remain gated future options only if measured scale, scheduling, or event-processing needs justify their operational cost. Kubernetes is optional learning evidence, not the canonical deployment target.
-
-## Architecture principles
-
-- Trustworthy decisions require traceable evidence, uncertainty, abstention, and human accountability.
-- Critical calculations and safety policies remain deterministic and testable.
-- LLM output is advisory; it cannot directly authorize irreversible business actions.
-- Tenant identity, RBAC, source approval, and audit context cross every capability boundary.
-- The initial architecture is a capability-oriented modular monolith, not microservices.
-- Python remains in the existing `app/` layout; no migration to a `src/` layout is planned.
-- Online RAG and workflows will move to `app/rag/` and `app/workflows/` as contracts stabilize.
-- Offline ingestion and model training remain under `pipelines/`.
-- Forecasting migrates only after its artifacts, interfaces, and tests are stable.
-- Generated datasets and artifacts stay outside Git, with manifests, versions, provenance, and checksums.
-- LangSmith supports workflow observability but is not the authoritative business audit store.
-- AWS is canonical; detailed topology requires a dedicated Architecture Decision Record (ADR) and evidence-backed implementation.
-
-## Architecture at a glance
+### Implemented forecast serving path
 
 ```mermaid
 flowchart LR
-    User["Business user or approver"] --> UI["Next.js decision workspace"]
-    UI --> API["FastAPI modular monolith"]
-    API --> WF["LangGraph controlled workflow"]
-    WF --> RAG["Internal RAG and approved external evidence"]
-    WF --> Analytics["Forecasting and inventory-risk analytics"]
-    WF --> Gate["Deterministic safety gate"]
-    Gate --> HITL["Human approval"]
-    HITL --> MCP["Governed MCP tools"]
-    MCP --> Systems["ERP / CRM systems"]
-    API --> Data["PostgreSQL or Amazon RDS / Pinecone / Amazon S3"]
-    API --> Obs["Audit and observability"]
+    Client["Client with model-ready feature rows"] --> API["FastAPI forecast route"]
+    API --> Predictor["Load-only bundle predictor"]
+    Bundle["Configured native LightGBM bundle and metadata"] --> Predictor
+    Predictor --> Response["Ordered point predictions"]
+    API --> Status["Health, readiness, and metrics"]
 ```
 
-See the [Vora ADIP V2 Flagship Architecture Plan](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) for complete boundaries, decisions, diagrams, gates, risks, and acceptance criteria.
+Training and data preparation run under `pipelines/` outside the serving path.
+The frontend baseline and the forecast route have separate evidence. See the
+[historical inference validation record](docs/validation/FAVORITA_REAL_MODEL_INFERENCE_VALIDATION.md)
+for the direct, host API, and Docker paths that were exercised.
 
-## Phased V2 roadmap
+### Approved V2 workflow and retrieval target
 
-1. **Phase 0 — completed:** establish repository truth, audit the baseline, and complete controlled cleanup.
-2. **Phase 1 — Stable local baseline (acceptance pending):**
-   - one supported Python runtime;
-   - dependency reconciliation;
-   - clean application and LangGraph imports;
-   - full pytest collection;
-   - controlled PostgreSQL initialization;
-   - deterministic fixtures; and
-   - API container startup and health/readiness smoke checks.
-3. **Evidence and RAG:** implement governed ingestion, Pinecone retrieval, citations, evidence sufficiency, and retrieval evaluation.
-4. **Analytics:** stabilize forecasting artifacts and tests, then add uncertainty-aware inventory-risk capability.
-5. **Workflow and safety:** implement LangGraph state, controlled stages, deterministic gates, and abstention.
-6. **Approval and execution:** add durable HITL decisions and bounded MCP execution with idempotency and audit.
-7. **Evaluation and operations:** validate retrieval, forecasts, workflows, decisions, safety, reliability, security, and Amazon ECS Fargate delivery.
+```mermaid
+flowchart LR
+    Planner["Planner or approver"] --> UI["Next.js decision workspace"]
+    UI --> API["FastAPI capability modules"]
+    API --> Workflow["LangGraph controlled workflow"]
+    Workflow --> Retrieval["Tenant-scoped Pinecone retrieval and approved external evidence"]
+    Workflow --> Analytics["Forecasting and inventory-risk analytics"]
+    Retrieval --> Gate["Deterministic evidence and policy checks"]
+    Analytics --> Gate
+    Gate -->|Insufficient evidence or policy denial| Abstain["Abstain with a reason"]
+    Gate -->|Consequential proposal| Approval["Human approval"]
+    Approval -->|Approved and revalidated| Tools["Allowlisted MCP tools"]
+    Tools --> Systems["Authorized ERP or CRM systems"]
+    Workflow --> Audit["Durable business audit"]
+    Tools --> Audit
+```
 
-Each phase requires documented evidence and review before the next stable checkpoint is merged.
+The [V2 flagship architecture plan](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
+sets the capability boundaries. Its evidence path calls for source approval,
+tenant filtering, provenance, freshness, citation checks, and abstention.
+Internal facts and external evidence keep separate provenance for benchmarking.
+The [SAP read-only inventory pilot ADR](docs/architecture/ADR_SAP_READ_ONLY_INVENTORY_PILOT.md)
+proposes a feasibility path. Tenant access, integration, stock semantics, and
+reconciliation require separate verification.
 
-## Engineering framework alignment
+## Forecasting and uncertainty
 
-Vora ADIP uses the [Enterprise AI/ML Engineering Framework](https://github.com/chathuranga-sudusinghe/enterprise-ai-ml-engineering-framework) as an evidence lifecycle:
+| Method | Scope |
+| --- | --- |
+| Point forecasts | Time-Aware LightGBM forecasts observed store-item demand over horizons 1–16. Features are bounded by what was available at the forecast origin. |
+| Temporal evaluation | Four expanding-window pre-holdout folds use separate fits. The protected final holdout spans July 31–August 15, 2017. |
+| Offline intervals | The evaluator uses globally pooled residuals from eligible earlier folds, applies the 5th and 95th percentile offsets for nominal 90% intervals, and clips bounds at zero. Fold 1 provides calibration only. |
+| Interval reporting | The evaluator reports Prediction Interval Coverage Probability and Mean Prediction Interval Width together in three views. It pools rows across folds 2–4 for the overall result and reports separately by evaluated fold and by horizon 1–16. |
 
-**Problem → Data → Baseline → Advanced AI → Evaluation → Delivery → Production → Maintenance**
+Issue #128 documents synthetic validation of the interval implementation.
+Real-data interval coverage and width for that issue remain unmeasured. Nominal
+coverage describes the method's chosen level. The approach has limited temporal
+replication, relies on earlier residuals remaining informative, and yields
+row-level intervals. Inventory-risk, joint lead-time coverage, and replenishment
+outcomes require their own evidence.
 
-The architecture plan maps each stage to project gates, required artifacts, validation evidence, approval boundaries, and review outcomes. Advanced AI follows adequate problem, data, and baseline evidence; deployment assets alone do not establish production readiness.
-
-## Engineering evidence and traceability
-
-Engineering claims require defined objectives, governed inputs, reproducible methods,
-proportionate validation, security and operational evidence, and explicit limitations.
-The forecasting foundation is documented in the [experiment design](docs/forecasting/favorita/FAVORITA_FORECASTING_EXPERIMENT_DESIGN.md),
-[metric contract](docs/forecasting/favorita/FAVORITA_FORECASTING_EVALUATION_METRICS.md),
+See the [experiment design](docs/forecasting/favorita/FAVORITA_FORECASTING_EXPERIMENT_DESIGN.md),
 [temporal design](docs/forecasting/favorita/FAVORITA_TEMPORAL_VALIDATION_DESIGN.md),
 [temporal contract](docs/forecasting/favorita/FAVORITA_TEMPORAL_VALIDATION_CONTRACT.md),
-and [offline uncertainty baseline](docs/forecasting/favorita/FAVORITA_FORECAST_UNCERTAINTY.md).
-The uncertainty implementation has synthetic validation; real-data interval coverage
-and width results have not been produced for Issue #128.
+[metric contract](docs/forecasting/favorita/FAVORITA_FORECASTING_EVALUATION_METRICS.md),
+and [uncertainty methodology](docs/forecasting/favorita/FAVORITA_FORECAST_UNCERTAINTY.md).
 
-The traceability chain is: **finding → risk → decision → implementation → validation → outcome → reflection**.
+## Security, data, and human oversight
 
-## Repository structure
+- **Data governance.** Favorita competition data has restricted access and
+  redistribution terms. Preserve raw data, provenance, checksums, and sealed
+  evaluation evidence. Publication of downstream material follows the
+  [dataset governance record](docs/governance/FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md).
+- **Serving boundary.** Bundle identity and feature order are checked on load.
+  The tracked AWS listener configuration limits public demonstration routes and
+  restricts task ingress to the load balancer.
+- **V2 authorization target.** Resolve identity, tenant scope, RBAC, and tool
+  limits outside model prompts. External evidence requires an approved source
+  registry and controls for provenance, freshness, licensing, and prompt
+  injection. Treat retrieved content as untrusted and use deterministic checks
+  for evidence sufficiency and abstention.
+- **V2 execution target.** Require human approval bound to the tenant, requester,
+  approver, exact action, evidence version, and expiry. Model output is advisory
+  and cannot authorize irreversible actions. Allowlist ERP and CRM tools,
+  restrict privileges, validate inputs against schemas, and revalidate approval
+  before execution. Require idempotency, reconciliation, and redacted audit
+  records. PostgreSQL business records and LangSmith diagnostic traces serve
+  different operational purposes.
 
-```text
-app/          FastAPI application and current online capabilities
-ui/           Next.js frontend
-pipelines/    Offline ingestion, training, and evaluation workflows
-tests/        Automated test assets
-docs/         Architecture, audits, runbooks, and evidence
-monitoring/   Prometheus and Grafana assets
-infra/        Deployment and infrastructure assets
-```
+## AWS deployment and CI/CD
 
-Some directories reflect the pre-V2 implementation. Their presence is evidence of repository assets, not proof that every component is integrated or operational.
+The [backend hosting ADR](docs/architecture/ADR_EDIP_MINIMUM_AWS_HOSTING.md) and
+[deployment runbook](docs/deployment/EDIP_BACKEND_FIRST.md) describe the
+backend-first demonstration topology. The tracked HTTPS Application Load
+Balancer (ALB) permits GET and HEAD on `/health`, `/ready`, `/docs`, and
+`/openapi.json`. Forecast and metrics requests through that listener are denied.
+Amazon ECS on Fargate, Amazon ECR, versioned S3 model artifacts, and Amazon
+CloudWatch form the deployment design. The runbook records earlier deployment
+work. Current operational state requires revision-specific evidence.
 
-## Local setup and usage
+[PR CI](.github/workflows/pr-gate.yml) routes application, Docker, and Terraform
+checks by changed path. The
+[release orchestrator](.github/workflows/release-orchestrator.yml) defines the
+`main` release path with protected infrastructure and application workflows.
+Model-artifact access, image publication, and live operations require the
+applicable approvals. See the
+[AWS migration audit](docs/audits/EDIP_AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md)
+for the delivery history and limitations.
+
+## Testing and evaluation
+
+| Evidence | Verified boundary |
+| --- | --- |
+| [Forecasting baseline](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md#12-current-state-and-target-state-boundary) | The Contextual versus Time-Aware comparison, paired tuning, and protected final-holdout evaluation are recorded engineering evidence. The recorded selection is Time-Aware LightGBM. |
+| [Real-model inference record](docs/validation/FAVORITA_REAL_MODEL_INFERENCE_VALIDATION.md) | Direct predictor, host API, and Docker predictions matched within the recorded tolerance and preserved request order for the selected bundle. This is historical serving-correctness evidence. |
+| [Offline uncertainty validation](docs/forecasting/favorita/FAVORITA_FORECAST_UNCERTAINTY.md) | Synthetic cases cover temporal isolation, clipping, coverage and width arithmetic, aggregation, and artifact validation. |
+| [Project audit and test records](docs/audits/) | Record individual checks and limitations. A current full-suite result, integrated decision workflow, and production readiness remain unestablished. |
+
+## Technology stack and repository layout
+
+| Area | Stack and entry point |
+| --- | --- |
+| API | Python 3.12, FastAPI, Pydantic, and Prometheus instrumentation in [app/](app/) |
+| Forecasting | pandas, PyArrow, LightGBM, and Optuna in [pipelines/](pipelines/) |
+| Frontend | Next.js, React, TypeScript, and Tailwind CSS in [ui/](ui/) |
+| Checks and evidence | pytest in [tests/](tests/), Ruff and advisory MyPy configuration in [pyproject.toml](pyproject.toml), and engineering records in [docs/](docs/) |
+| Delivery and monitoring | Docker, Terraform, GitHub Actions, Prometheus, and Grafana in [infra/](infra/), [monitoring/](monitoring/), and [.github/workflows/](.github/workflows/) |
+
+## Local setup
 
 ### Backend
 
-Use Python 3.12, the supported runtime for local development, CI, and Docker.
-For reproducible local installs from `uv.lock`, see the
+Use Python 3.12 and the
 [locked development setup](CONTRIBUTING.md#contribution-guidelines).
 
 ```bash
-python -m venv .venv
+uv --no-python-downloads sync --locked --python 3.12 --extra dev
+source .venv/bin/activate
 ```
 
-Activate the environment, then install and start the API:
+For a manual virtual environment, use `python -m venv .venv`, activate it,
+and run `python -m pip install -e ".[dev]"`. Runtime-only installs use
+`python -m pip install .`. Editable installs preserve repository-relative
+pipeline paths. Installed wheels outside the checkout can use
+`EDIP_FAVORITA_SOURCE_PATH`, `EDIP_ARTIFACT_ROOT`, and
+`EDIP_FAVORITA_MODEL_BUNDLE_PATH` for absolute paths.
+
+Startup requires an authorized, compatible Favorita bundle at the configured
+path. Follow the [inference validation record](docs/validation/FAVORITA_REAL_MODEL_INFERENCE_VALIDATION.md)
+and project rules for any project-model execution.
 
 ```bash
-python -m pip install -e ".[dev]"
+export EDIP_FAVORITA_MODEL_BUNDLE_PATH=/absolute/path/to/approved/model-bundle
 uvicorn app.main:app --reload
 ```
 
-Runtime-only installations use `python -m pip install .`; non-editable development installations use `python -m pip install ".[dev]"`. Python metadata, pinned dependencies, and tool configuration live in `pyproject.toml`. Ruff supplies linting, import sorting, and formatting; Black and isort are not required. MyPy targets `app`, `pipelines`, and `tests`; recursive checks exclude generated build copies, data, and retained artifacts. Development-only pandas/AWS stubs provide external typing support. PyArrow remains an explicitly documented untyped external boundary. Formatting and typing have a clean local baseline under Issue #141; MyPy remains advisory in CI and no formatting gate has been added.
-
-Use editable installation for local pipeline work so repository-relative data and artifact defaults retain their meaning. For an installed wheel outside the checkout, configure absolute runtime paths (`EDIP_FAVORITA_SOURCE_PATH`, `EDIP_ARTIFACT_ROOT`, and `EDIP_FAVORITA_MODEL_BUNDLE_PATH`) as needed.
-
-Open `http://localhost:8000/docs` for generated API documentation. The local load-only forecast path and its validation boundary are described in [the inference validation record](docs/validation/FAVORITA_REAL_MODEL_INFERENCE_VALIDATION.md). That evidence does not establish public forecast access, RAG, or governed decision workflows.
+Open `http://localhost:8000/docs` after startup. Installation and model
+execution follow the permissions in [AGENTS.md](AGENTS.md).
 
 ### Frontend
 
 ```bash
 cd ui
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The current frontend is an existing baseline and does not yet represent the complete approved V2 decision workspace.
+Open `http://localhost:3000`. The current frontend is a development baseline.
 
-### Tests and checks
+### Development checks
 
-```bash
-ruff check .
-ruff format --check .
-mypy
-pytest
-cd ui
-npm run lint
-npm run build
-```
+From the root, the configured Python checks are `ruff check .`,
+`ruff format --check .`, `mypy`, and `pytest` with appropriately scoped
+selection. Full pytest can invoke model fitting and is Owner-operated.
+MyPy remains advisory in CI. From `ui/`, use `npm run lint` and
+`npm run build`. Select and authorize
+checks according to [CONTRIBUTING.md](CONTRIBUTING.md) and
+[AGENTS.md](AGENTS.md).
 
-These are contributor commands, not a claim that the entire suite currently passes in every environment. Consult the audit evidence and run relevant checks for each change.
+## Current limitations
 
-## Current known limitations
+- Phase 1 acceptance requires evidence for one supported Python runtime,
+  reconciled dependencies, clean application and LangGraph imports, full pytest
+  collection, controlled PostgreSQL initialization, deterministic fixtures, and
+  API container startup with health and readiness smoke checks.
+- Governed RAG, live Pinecone or model-provider retrieval, approved external
+  evidence, LangGraph orchestration, deterministic execution gates, and durable
+  human approval are V2 targets. SAP and MCP operational access remain unverified.
+- Test, CI, monitoring, Kubernetes, and Terraform assets vary in maturity.
+  Integrated enterprise operation, live service availability, and production
+  model promotion require separate evidence and approvals.
+- Public release requires completion and independent verification of the
+  [legacy licensing exposure remediation](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/156).
 
-- The local Python import and test baseline is established, but controlled PostgreSQL initialization and API container health/readiness still require validation.
-- No active RAG implementation or corpus is present; governed ingestion, retrieval, isolation, freshness, citation, and evaluation capabilities require a new implementation.
-- LangGraph remains a declared foundation dependency, but orchestration, evidence-sufficiency rules, abstention, durable HITL resume, and deterministic execution gates require a new implementation and validation.
-- Local load-only Favorita forecasting and model-bundle validation are recorded. Production publication, promotion, and serving claims require separate revision-specific artifact and deployment evidence; local validation does not establish those states.
-- External evidence needs an approved source registry and provenance, freshness, licensing, and injection-resistance controls.
-- MCP ERP/CRM actions require allow-listed tools, least privilege, schema validation, idempotency, approval binding, and reconciliation testing.
-- AWS is the approved deployment direction and deployment assets are present. Actual environment state must be established from deployment evidence; see the [backend deployment runbook](docs/deployment/EDIP_BACKEND_FIRST.md) for controls and recorded limitations. This documentation update performs no live verification.
-- Existing tests, CI, monitoring, Kubernetes, and Terraform assets vary in maturity and do not demonstrate integrated production operation. Kafka and Airflow remain gated future options; the legacy demo assets are not part of the active runtime.
+## Roadmap
 
-## Authoritative documents
+| Phase | Delivery |
+| --- | --- |
+| 0–1 | Preserve the completed baseline audit and cleanup. Complete acceptance of the local engineering baseline. |
+| 2–3 | Establish governed evidence ingestion and retrieval. Extend validated forecasting toward uncertainty-aware inventory risk. |
+| 4–5 | Implement stateful workflows and deterministic safety, then durable approval and bounded execution. |
+| 6 | Validate evaluation, reliability, security, and AWS operations. |
 
-- [Vora ADIP V2 Flagship Architecture Plan](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
-- [AWS Canonical Cloud Migration Audit](docs/audits/EDIP_AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md)
-- [Vora ADIP Engineering Delivery Workflow](docs/governance/EDIP_ENGINEERING_DELIVERY_WORKFLOW.md)
-- [Favorita Dataset Source and Governance](docs/governance/FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md)
-- [All repository audits](docs/audits/)
+The initial architecture is a capability-oriented FastAPI modular monolith.
+Online retrieval and workflows will use capability modules as their contracts
+stabilize. Kafka and Airflow require a demonstrated operational need.
+Kubernetes remains optional engineering evidence. See the
+[phased architecture plan](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md).
 
-## Contribution workflow
+## Documentation
 
-V2 work integrates through `dev`, using short-lived branches from `dev`. Reviewed phase checkpoints move from `dev` to `main`; `main` represents reviewed stable checkpoints. Architecture-significant decisions require an ADR, validation evidence, and stakeholder review.
+- [Engineering delivery workflow](docs/governance/EDIP_ENGINEERING_DELIVERY_WORKFLOW.md)
+- [V2 flagship architecture and acceptance gates](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
+- [Favorita dataset governance](docs/governance/FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md)
+- [Forecasting and uncertainty contracts](docs/forecasting/favorita/)
+- [Architecture decisions](docs/architecture/) and [engineering audits](docs/audits/)
+- [Project reference register](docs/references.md)
 
-## Responsible AI use
+The [Enterprise AI/ML Engineering Framework](https://github.com/chathuranga-sudusinghe/enterprise-ai-ml-engineering-framework)
+provides the evidence lifecycle from problem definition through maintenance.
+The [delivery workflow](docs/governance/EDIP_ENGINEERING_DELIVERY_WORKFLOW.md)
+records decisions, approval boundaries, validation, and outcomes.
 
-AI-assisted development may support drafting, review, tests, and documentation. Technical correctness, security, evidence quality, licensing, and professional judgement remain subject to human verification and acceptance under [AGENTS.md](AGENTS.md).
+## AI Usage
+
+AI-assisted development may support drafting, review, tests, and documentation.
+Technical correctness, security, evidence quality, licensing, and acceptance
+remain subject to human verification under [AGENTS.md](AGENTS.md).
+
+## About Vora
+
+Vora is an independent engineering portfolio brand created by Chathuranga Sudusinghe, focusing on applied AI, machine learning, and production-oriented software engineering.
+
+Vora is not a registered company or commercial entity. Business environments and organizational scenarios represented in its projects are simulated for engineering and demonstration purposes.
+
+The underlying software systems are real engineering implementations designed with production-oriented architecture, security, testing, scalability, maintainability, and cloud deployment practices.
+
+## Contributing
+
+Work starts from an approved issue and integrates through `dev` using a focused
+branch. Separately approved stable release checkpoints target `main`.
+Architecture-significant decisions require an ADR, validation evidence, and
+stakeholder review.
+
+Technical feedback and bug reports are welcome. Authorized external original
+contributions require a signed assignment before acceptance. See
+[CONTRIBUTING.md](CONTRIBUTING.md#license-and-contribution-rights).
 
 ## License
 
-Copyright © 2026 Chathuranga Sudusinghe. All rights reserved. See [LICENSE](LICENSE) for the terms governing use and distribution.
+Eligible original Vora ADIP material in revisions carrying the
+[Proprietary Software License — All Rights Reserved](LICENSE) is governed by
+that license. Vora ADIP is intended for public technical inspection and
+engineering evaluation under applicable law and GitHub's Terms of Service
+when public access is enabled. Separately licensed material remains subject
+to its own terms and notices. The
+[Favorita dataset governance record](docs/governance/FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md)
+governs use of the third-party dataset.
 
-## Project statement
-
-Vora ADIP V2 approval covers the architecture and phased AI/ML engineering programme. Production readiness, complete integration, and Phase 1 completion remain unestablished.
+Vora ADIP is designated sole-owned for eligible original material based on
+the recorded rights confirmation.
+Before acceptance, new external original contributions require a written
+assignment of the applicable copyright economic rights to Chathuranga
+Sudusinghe, signed by both parties. See
+[CONTRIBUTING.md](CONTRIBUTING.md#license-and-contribution-rights).
