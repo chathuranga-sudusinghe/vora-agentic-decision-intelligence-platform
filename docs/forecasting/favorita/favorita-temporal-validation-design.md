@@ -20,10 +20,10 @@ The fold boundaries remain an evaluation design contract. All four canonical Con
 Related authorities:
 
 - [Favorita Dataset Source and Governance](../../governance/FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md);
-- [Favorita Forecasting Experiment Design](FAVORITA_FORECASTING_EXPERIMENT_DESIGN.md);
-- [Favorita Temporal Validation Contract](FAVORITA_TEMPORAL_VALIDATION_CONTRACT.md);
-- [Favorita Forecasting Evaluation Metric Contract](FAVORITA_FORECASTING_EVALUATION_METRICS.md); and
-- [Vora ADIP Architecture Plan](../../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md).
+- [Favorita Forecasting Experiment Design](favorita-forecasting-experiment-design.md);
+- [Favorita Temporal Validation Contract](favorita-temporal-validation-contract.md);
+- [Favorita Forecasting Evaluation Metric Contract](favorita-forecasting-evaluation-metrics.md); and
+- [Vora ADIP planner MVP architecture](../../architecture/v1.0.0-planner-mvp-architecture.md).
 
 ## 2. Fixed forecast and data decisions
 

@@ -8,9 +8,10 @@
 ## Context and proposed decision
 
 Vora ADIP needs to establish whether a planner can verify and review an inventory
-exception against ERP evidence. The [V2 architecture](ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
-calls for deterministic inventory analytics and governed integrations. The existing
-Favorita forecast evaluates retail sales and supplies no SAP on-hand stock evidence.
+exception against ERP evidence. The [planner MVP architecture](v1.0.0-planner-mvp-architecture.md)
+proposes deterministic evaluation of stock evidence and treats SAP as an optional
+source subject to feasibility and approval. The existing Favorita forecast
+evaluates retail sales and supplies no SAP on-hand stock evidence.
 Preserve the [Favorita data and evaluation boundaries](../governance/FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md).
 
 Start with one decision: **which materials should an inventory planner review

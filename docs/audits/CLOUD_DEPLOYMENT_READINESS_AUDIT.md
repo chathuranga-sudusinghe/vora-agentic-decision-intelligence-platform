@@ -1,6 +1,6 @@
 # Cloud Deployment Readiness Audit
 
-> **Status: superseded historical snapshot.** All findings, configuration observations, and recommendations below refer to the repository reviewed on 2026-09-04. EDIP was the project name at the time. See the [AWS Canonical Cloud Migration Audit](AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md) for the later cloud-direction decision and the [Vora ADIP architecture plan](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) for the current implementation and target boundaries.
+> **Status: superseded historical snapshot.** All findings, configuration observations, and recommendations below refer to the repository reviewed on 2026-09-04. EDIP was the project name at the time. See the [AWS Canonical Cloud Migration Audit](AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md) for the later cloud-direction decision. Navigation updated 2026-12-13. See the [documentation index](../README.md) for current guidance.
 
 Audit date: 2026-09-04  
 Repository branch reviewed: `chore/azure-canonical-cloud-cleanup`  

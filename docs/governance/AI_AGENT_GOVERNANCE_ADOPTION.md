@@ -21,16 +21,17 @@ that information before accepting the adoption.
 - EDIP baseline: `c02c9be4e6282c1ab6ab21fb98087cd999f55cde` on a clean
   `docs/issue-147-edip-restructure` before editing. No prior EDIP adoption pin
   was found. The separate engineering lifecycle remains defined in the
-  [delivery workflow](ADIP_ENGINEERING_DELIVERY_WORKFLOW.md).
+  [delivery workflow](engineering-delivery-workflow.md).
 - `dev` is the GitHub default and integration branch. Ordinary PRs target
   `dev`. `main` receives separately approved release PRs from `dev`. Releases
   and Git mutations are Owner-operated. Branch protection, merge settings,
   and automatic issue-closure behavior require separate verification.
 - Apply standard engineering, production, sensitive-data, and scientific
-  research safeguards to the relevant paths. Use the [project configuration](../../pyproject.toml),
-  [V2 architecture](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md), and
-  [Favorita governance record](FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md)
-  for the stack, supported checks, data lineage, and protected evaluation boundaries.
+  research safeguards to the relevant paths. Use the [project configuration](../../pyproject.toml)
+  and [documentation index](../README.md) for current stack and check guidance.
+  See the [Favorita governance record](FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md)
+  for lineage and protected evaluation boundaries. The [architecture plan at the #161 baseline](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/blob/67d2f2d12e8a0723e5e74e435987145d7c349baf/docs/architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
+  remains a historical design reference.
 - Preserve the approved Python layout. The Owner tags the exact approved release
   commit and merges a reviewed `main` → `dev` sync before the next release PR.
 - Vora ADIP branch deviation from core §§5.3 and 5.5: release-only `main`

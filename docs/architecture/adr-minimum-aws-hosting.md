@@ -53,8 +53,8 @@ target health. Alarms cover sustained 80% ECS CPU, sustained 80% ECS memory and
 unhealthy ALB targets; they intentionally have no notification actions during
 the bounded demonstration phase. These metrics and seven-day container logs
 support operational diagnosis. Governed records must preserve model identity,
-evaluation inputs, outputs, and decision provenance. Durable decision audit
-persistence is a requirement of the [V2 target](ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md#12-current-state-and-target-state-boundary).
+evaluation inputs, outputs, and decision provenance. The [planner MVP architecture](v1.0.0-planner-mvp-architecture.md#system-boundaries-and-ownership)
+proposes durable storage for decisions and their audit events.
 
 Existing protected Terraform plan/apply remains first. A protected reusable
 application workflow builds and pushes to the existing ECR, rolls out ECS,
