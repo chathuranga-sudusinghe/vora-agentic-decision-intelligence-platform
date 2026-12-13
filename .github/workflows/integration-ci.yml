@@ -1,4 +1,4 @@
-name: EDIP Test CI
+name: Vora ADIP Test CI
 
 on:
   workflow_call:

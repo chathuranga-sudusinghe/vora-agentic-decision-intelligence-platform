@@ -160,7 +160,7 @@ it creates a Terraform plan and applies that saved plan in the configured
 environment. With `AWS_HOSTING_ENABLED=true` it passes the deployment contract to
 the backend workflow after successful Terraform execution. The backend workflow
 uses the same environment for build, approved-bundle smoke check, ECR publication,
-and digest-based ECS rollout. **EDIP Release Gate** requires Terraform success
+and digest-based ECS rollout. **Vora ADIP Release Gate** requires Terraform success
 and, when hosting is enabled, application success. Verify both environment
 protection and the [actual release path filters](../PR_CI.md#production-release-trigger-boundary--issue-144)
 before approving a release. The filter includes `infra/terraform/aws/**` and

@@ -1,4 +1,4 @@
-name: EDIP PR CI
+name: Vora ADIP PR CI
 
 on:
   pull_request:
@@ -55,7 +55,7 @@ jobs:
     uses: ./.github/workflows/terraform-ci.yml
 
   quality-gate:
-    name: EDIP PR Quality Gate
+    name: Vora ADIP PR Quality Gate
     needs: [changes, application, docker, terraform]
     if: ${{ always() }}
     runs-on: ubuntu-latest

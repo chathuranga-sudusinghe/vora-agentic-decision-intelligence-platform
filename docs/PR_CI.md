@@ -8,7 +8,16 @@
 > maintained in [pyproject.toml](../pyproject.toml). CI gate behavior is unchanged:
 > MyPy remains advisory, and formatting is not a required CI check.
 
-`pr-gate.yml` is the only PR-triggered CI workflow. It targets `dev` and `main` and calls the three focused specialist workflows through `workflow_call`. The configured workflow name is **EDIP PR CI** and its aggregate job is **EDIP PR Quality Gate**. Treat both names as compatibility identifiers and verify required-check bindings before any migration.
+`pr-gate.yml` is the only PR-triggered CI workflow. It targets `dev` and `main`
+and calls the three focused specialist workflows through `workflow_call`. The
+configured workflow name is **Vora ADIP PR CI** and its aggregate job is
+**Vora ADIP PR Quality Gate**.
+
+Issue #157 renames the aggregate check from **EDIP PR Quality Gate** to
+**Vora ADIP PR Quality Gate**. If a branch protection rule or ruleset for
+`dev` or `main` requires the old name, update that binding to the new name
+as part of the rename. Verify that GitHub reports the new check on a PR
+before relying on it for merge enforcement.
 
 ## Original orchestration change
 
@@ -30,7 +39,7 @@ flowchart TD
     Changes --> App[Application CI: Ruff, advisory MyPy, unit and integration tests]
     Changes --> Docker[Docker build]
     Changes --> Terraform[Terraform validation and conditional AWS plan]
-    Changes --> Gate[EDIP PR Quality Gate]
+    Changes --> Gate[Vora ADIP PR Quality Gate]
     App --> Gate
     Docker --> Gate
     Terraform --> Gate
@@ -109,12 +118,14 @@ to `pyproject.toml` also still match; separating those from runtime dependency c
 requires a separately reviewed content-aware policy.
 
 The AWS foundation and bootstrap README edits in Issue #157 match the release
-prefixes `infra/terraform/aws/**` and `infra/terraform/aws-bootstrap/**`. A push
-to `main` carrying either edit can start **EDIP Release Orchestrator**. The workflow uses the
+prefixes `infra/terraform/aws/**` and `infra/terraform/aws-bootstrap/**`. The
+display-name edits in `release-orchestrator.yml`, `terraform-apply.yml`, and
+`application-deploy.yml` also match the release filter. A push to `main` carrying
+any of these edits can start **Vora ADIP Release Orchestrator**. The workflow uses the
 `edip-production-release` concurrency group and calls `terraform-apply.yml`
 (concurrency group `terraform-production`) for plan and environment-bound
 saved-plan apply. If hosting is enabled and Terraform succeeds, it calls
-`application-deploy.yml` for the backend release. **EDIP Release Gate** aggregates
+`application-deploy.yml` for the backend release. **Vora ADIP Release Gate** aggregates
 the required results. PR runs use the separate
 `pr-ci-${{ github.event.pull_request.number }}` group.
 
