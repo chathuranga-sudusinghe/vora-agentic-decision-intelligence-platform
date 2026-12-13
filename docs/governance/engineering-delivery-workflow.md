@@ -6,7 +6,7 @@
 | Decision control | Explicit human approval; acceptance is recorded separately |
 | Engineering lifecycle | Enterprise AI/ML Engineering Framework v2.1.0 |
 | Execution management | Approved GitHub Issues |
-| Architecture authority | [Vora ADIP V2 Flagship Architecture Plan](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) |
+| First flagship release architecture | [Vora ADIP v1.0.0 Planner MVP Architecture and Transition](../architecture/v1.0.0-planner-mvp-architecture.md) |
 | Coding-agent and AI-assistance policy | [Agent instructions](../../AGENTS.md) |
 
 ## 1. Purpose and scope
@@ -164,7 +164,7 @@ For the target release design, an explicitly approved GitHub Actions Continuous 
 4. verifies health, readiness, version, and telemetry after deployment; and
 5. preserves evidence and the ability to roll back to a known revision.
 
-The [current repository workflows](../PR_CI.md#production-release-trigger-boundary--issue-144)
+The [current repository workflows](../deployment/pr-ci.md#production-release-trigger-boundary--issue-144)
 select matching `main` pushes for Terraform and optional backend deployment.
 Explicit approval is required before the release merge. Verify actual changed
 paths and environment controls before authorizing a release.
@@ -175,9 +175,9 @@ Terraform owns the reviewed AWS infrastructure lifecycle. Infrastructure changes
 
 Infrastructure lifecycle and application delivery have separate approval
 requirements. The current demonstration orchestrator runs Terraform before its
-optional backend deployment. The [backend hosting ADR](../architecture/ADR_ADIP_MINIMUM_AWS_HOSTING.md)
+optional backend deployment. The [backend hosting ADR](../architecture/adr-minimum-aws-hosting.md)
 and [runbook](../deployment/ADIP_BACKEND_FIRST.md) describe its OIDC roles,
-networking, artifact delivery, and rollback. The V2 target separates image
+networking, artifact delivery, and rollback. The target architecture separates image
 delivery from infrastructure provisioning.
 
 ## 9. Evidence required by change type
@@ -196,7 +196,7 @@ delivery from infrastructure provisioning.
 
 ## 10. Data, feature, and evaluation integrity
 
-Favorita work follows the [dataset source and governance record](FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md), [forecasting experiment design](../forecasting/favorita/FAVORITA_FORECASTING_EXPERIMENT_DESIGN.md), [temporal validation design](../forecasting/favorita/FAVORITA_TEMPORAL_VALIDATION_DESIGN.md), and [temporal validation contract](../forecasting/favorita/FAVORITA_TEMPORAL_VALIDATION_CONTRACT.md).
+Favorita work follows the [dataset source and governance record](FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md), [forecasting experiment design](../forecasting/favorita/favorita-forecasting-experiment-design.md), [temporal validation design](../forecasting/favorita/favorita-temporal-validation-design.md), and [temporal validation contract](../forecasting/favorita/favorita-temporal-validation-contract.md).
 
 Evaluation records must preserve:
 
@@ -253,8 +253,8 @@ Create or update an ADR when a decision changes a system boundary, public/data c
 
 An ADR records status, date, approval record, linked work item, context, constraints, alternatives including status quo, approved decision, non-goals, consequences, security/privacy/licensing implications, validation, observability, migration, rollback, supersession, explicit approval evidence, and review date.
 
-The [minimum AWS hosting ADR](../architecture/ADR_ADIP_MINIMUM_AWS_HOSTING.md)
-covers the bounded backend demonstration. Detailed V2 production topology and
+The [minimum AWS hosting ADR](../architecture/adr-minimum-aws-hosting.md)
+covers the bounded backend demonstration. Detailed production topology and
 material changes to identity, networking, managed services, artifact delivery,
 or deployment require a dedicated ADR before implementation.
 

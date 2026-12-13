@@ -2,7 +2,7 @@
 
 ## Current implementation status
 
-The [accepted hosting ADR](../architecture/ADR_ADIP_MINIMUM_AWS_HOSTING.md)
+The [accepted hosting ADR](../architecture/adr-minimum-aws-hosting.md)
 defines a bounded HTTPS demonstration. The
 [backend hosting module](../../infra/terraform/modules/backend-hosting/)
 redirects HTTP to `https://edip.vora-technologies.com`. The HTTPS listener
@@ -162,7 +162,7 @@ the backend workflow after successful Terraform execution. The backend workflow
 uses the same environment for build, approved-bundle smoke check, ECR publication,
 and digest-based ECS rollout. **Vora ADIP Release Gate** requires Terraform success
 and, when hosting is enabled, application success. Verify both environment
-protection and the [actual release path filters](../PR_CI.md#production-release-trigger-boundary--issue-144)
+protection and the [actual release path filters](pr-ci.md#production-release-trigger-boundary--issue-144)
 before approving a release. The filter includes `infra/terraform/aws/**` and
 `infra/terraform/aws-bootstrap/**`, including both READMEs.
 
@@ -213,5 +213,5 @@ CloudWatch provides short-term operational evidence about service health,
 resource pressure, traffic, latency and failures. Container logs remain in the
 existing seven-day log group. Governed records must preserve evaluation inputs,
 model identity, outputs, and decision provenance separately from operational
-telemetry. Durable decision audit persistence is a requirement of the
-[V2 target](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md#12-current-state-and-target-state-boundary).
+telemetry. The [planner MVP architecture](../architecture/v1.0.0-planner-mvp-architecture.md#system-boundaries-and-ownership)
+proposes durable storage for decisions and their audit events.

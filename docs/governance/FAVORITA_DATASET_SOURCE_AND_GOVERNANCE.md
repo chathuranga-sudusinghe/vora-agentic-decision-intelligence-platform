@@ -19,10 +19,10 @@ It consolidates the original source/governance record and post-download verifica
 
 Related current records:
 
-- [Vora ADIP Architecture Plan](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md);
-- [Favorita Forecasting Experiment Design](../forecasting/favorita/FAVORITA_FORECASTING_EXPERIMENT_DESIGN.md);
-- [Favorita Temporal Validation Design](../forecasting/favorita/FAVORITA_TEMPORAL_VALIDATION_DESIGN.md); and
-- [Favorita Temporal Validation Contract](../forecasting/favorita/FAVORITA_TEMPORAL_VALIDATION_CONTRACT.md).
+- [Vora ADIP planner MVP architecture](../architecture/v1.0.0-planner-mvp-architecture.md);
+- [Favorita Forecasting Experiment Design](../forecasting/favorita/favorita-forecasting-experiment-design.md);
+- [Favorita Temporal Validation Design](../forecasting/favorita/favorita-temporal-validation-design.md); and
+- [Favorita Temporal Validation Contract](../forecasting/favorita/favorita-temporal-validation-contract.md).
 
 ## 2. Official source and access classification
 

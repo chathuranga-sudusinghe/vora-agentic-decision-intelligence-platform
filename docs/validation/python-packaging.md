@@ -5,7 +5,7 @@
 > been cleaned up, with tests included in the configured MyPy scope and generated
 > build/artifact paths excluded. Approved pandas/AWS typing stubs are development-only;
 > PyArrow remains a documented untyped external boundary. Current definitions are
-> maintained in [pyproject.toml](../pyproject.toml). CI gate behavior is unchanged:
+> maintained in [pyproject.toml](../../pyproject.toml). CI gate behavior is unchanged:
 > MyPy remains advisory, and formatting is not a required CI check.
 
 `pyproject.toml` is the authoritative Python metadata, dependency, and tool configuration. This change does not alter application/model logic, infrastructure, research evidence, or CI orchestration.

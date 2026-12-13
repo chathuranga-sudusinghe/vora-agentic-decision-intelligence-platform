@@ -4,7 +4,7 @@
 
 This document preserves the controlled Favorita forecasting experiment originally recorded under SCRUM-18. It defines the evaluation question, comparison, controlled variables, interpretation, holdout protection, and acceptance evidence without changing source data, temporal boundaries, feature implementations, model parameters, or the evaluation metric contract. Historical planning identifiers identify evidence; new execution requires an approved GitHub issue and separate permission.
 
-Both canonical comparison arms, the shared Trial 0 configuration, and the protected final-holdout evaluation are complete, as recorded in the [temporal validation contract](FAVORITA_TEMPORAL_VALIDATION_CONTRACT.md). The original hypotheses and pre-evaluation requirements below are preserved as methodology, not reopened or retrospectively redefined.
+Both canonical comparison arms, the shared Trial 0 configuration, and the protected final-holdout evaluation are complete, as recorded in the [temporal validation contract](favorita-temporal-validation-contract.md). The original hypotheses and pre-evaluation requirements below are preserved as methodology, not reopened or retrospectively redefined.
 
 ## 2. Engineering Evaluation Objective
 
@@ -74,11 +74,11 @@ The independent variable is the addition of the approved leakage-safe temporal a
 
 ## 10. Dependent Variables and Metrics
 
-Forecast accuracy and consistency are evaluated under [Favorita Forecasting Evaluation Metric Contract](FAVORITA_FORECASTING_EVALUATION_METRICS.md). Pooled overall MAE is the primary accuracy evidence. RMSE, WAPE, RMSLE, and NWRMSLE are supporting evidence, while Bias is diagnostic. Fold-level MAE and the complete fold-level metric set provide consistency evidence; per-horizon results expose horizon-dependent behavior.
+Forecast accuracy and consistency are evaluated under [Favorita Forecasting Evaluation Metric Contract](favorita-forecasting-evaluation-metrics.md). Pooled overall MAE is the primary accuracy evidence. RMSE, WAPE, RMSLE, and NWRMSLE are supporting evidence, while Bias is diagnostic. Fold-level MAE and the complete fold-level metric set provide consistency evidence; per-horizon results expose horizon-dependent behavior.
 
 ## 11. Canonical Temporal Validation
 
-Both approaches use the exact four expanding-window folds in the [Favorita Temporal Validation Design](FAVORITA_TEMPORAL_VALIDATION_DESIGN.md) and [Favorita Temporal Validation Contract](FAVORITA_TEMPORAL_VALIDATION_CONTRACT.md). They share the same `2017-01-01` modeling-target start, fold-specific training cutoff, 16-day validation windows, direct horizon-aware strategy, and leakage controls. Random splitting, changed fold boundaries, or comparator-specific training windows are prohibited.
+Both approaches use the exact four expanding-window folds in the [Favorita Temporal Validation Design](favorita-temporal-validation-design.md) and [Favorita Temporal Validation Contract](favorita-temporal-validation-contract.md). They share the same `2017-01-01` modeling-target start, fold-specific training cutoff, 16-day validation windows, direct horizon-aware strategy, and leakage controls. Random splitting, changed fold boundaries, or comparator-specific training windows are prohibited.
 
 ## 12. Accuracy and Consistency Interpretation
 

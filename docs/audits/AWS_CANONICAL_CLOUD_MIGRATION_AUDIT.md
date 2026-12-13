@@ -2,8 +2,8 @@
 
 This audit records the cloud-direction decision for the project then known as
 EDIP. Implementation observations, file paths, and next steps refer to the
-2026-09-08 snapshot. See the [Vora ADIP architecture plan](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
-for the current architecture and evidence boundaries.
+2026-09-08 snapshot. Navigation updated 2026-12-13. See the
+[documentation index](../README.md) for current engineering guidance.
 
 | Field | Value |
 |---|---|

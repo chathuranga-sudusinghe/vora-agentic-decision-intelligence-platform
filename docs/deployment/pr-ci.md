@@ -5,7 +5,7 @@
 > been cleaned up, with tests included in the configured MyPy scope and generated
 > build/artifact paths excluded. Approved pandas/AWS typing stubs are development-only;
 > PyArrow remains a documented untyped external boundary. Current definitions are
-> maintained in [pyproject.toml](../pyproject.toml). CI gate behavior is unchanged:
+> maintained in [pyproject.toml](../../pyproject.toml). CI gate behavior is unchanged:
 > MyPy remains advisory, and formatting is not a required CI check.
 
 `pr-gate.yml` is the only PR-triggered CI workflow. It targets `dev` and `main`
@@ -82,7 +82,7 @@ The gate allows `skipped` only for an unselected specialist. Failure, cancellati
 
 ## MyPy transition
 
-MyPy runs as `mypy`, using the scope in [pyproject.toml](../pyproject.toml), which
+MyPy runs as `mypy`, using the scope in [pyproject.toml](../../pyproject.toml), which
 includes tests. Its step alone uses `continue-on-error: true`. A failed outcome
 emits a warning and a job-summary explanation, while the complete diagnostics
 remain in the step log. Ruff, dependency installation, unit tests, and
