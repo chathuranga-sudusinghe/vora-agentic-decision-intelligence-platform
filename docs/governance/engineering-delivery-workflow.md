@@ -4,7 +4,8 @@
 |---|---|
 | Status | Active governance |
 | Decision control | Explicit human approval; acceptance is recorded separately |
-| Engineering lifecycle | Enterprise AI/ML Engineering Framework v2.1.0 |
+| Active engineering lifecycle | [AI/ML Engineering Framework v2.1.0](https://github.com/chathuranga-sudusinghe/ai-ml-engineering-framework/tree/7c8ea2ec5bb212c9aea15e47cf4212df1efd26a0) |
+| Framework and governance candidates | [#161 adoption record](AI_AGENT_GOVERNANCE_ADOPTION.md#framework-and-governance-adoption-under-161) |
 | Execution management | Approved GitHub Issues |
 | First flagship release architecture | [Vora ADIP v1.0.0 Planner MVP Architecture and Transition](../architecture/v1.0.0-planner-mvp-architecture.md) |
 | Coding-agent and AI-assistance policy | [Agent instructions](../../AGENTS.md) |
@@ -25,13 +26,22 @@ Vora ADIP separates lifecycle governance from execution management.
 
 ### Engineering lifecycle and quality layer
 
-The Enterprise AI/ML Engineering Framework v2.1.0 supplies the lifecycle:
+The AI/ML Engineering Framework v2.1.0 supplies the active lifecycle:
 
 ```text
 Problem -> Data -> Baseline -> Advanced AI -> Evaluation -> Delivery -> Production -> Maintenance
 ```
 
 Each stage defines questions, controls, evidence, and promotion gates. The lifecycle does not prescribe delivery schedules or issue numbering.
+
+Under the v3.0.0 candidate, applicability and verification depth follow
+capability and risk. The proposed
+[engineering evidence crosswalk](AI_AGENT_GOVERNANCE_ADOPTION.md#engineering-evidence-crosswalk)
+maps existing records and identifies where new evidence is needed. The
+[v2.1.0 gate crosswalk](https://github.com/chathuranga-sudusinghe/ai-ml-engineering-framework/blob/88e7282fa96a0220a0846884f336ae12cbb0afe8/docs/migration.md#gate-crosswalk)
+maps the eight legacy gates to the v3 decision criteria. Carry gate evidence
+forward only within its original scope. Continue to use the active lifecycle
+and current approval boundaries while the candidate is under review.
 
 ### GitHub issue execution layer
 
