@@ -275,10 +275,12 @@ capability directions and the evidence needed to scope follow-up work.
 - [Architecture decisions](docs/architecture/README.md) and [historical audits](docs/audits/README.md)
 - [Project reference register](docs/references.md)
 
-The [Enterprise AI/ML Engineering Framework](https://github.com/chathuranga-sudusinghe/enterprise-ai-ml-engineering-framework)
-provides the evidence lifecycle from problem definition through maintenance.
 The [delivery workflow](docs/governance/engineering-delivery-workflow.md)
-records decisions, approval boundaries, validation, and outcomes.
+uses AI/ML Engineering Framework v2.1.0. The
+[framework and governance adoption record](docs/governance/AI_AGENT_GOVERNANCE_ADOPTION.md#framework-and-governance-adoption-under-161)
+tracks the proposed AI/ML Engineering v3.0.0, AI Agent Governance v3.2.0,
+and Centralized Repository Governance v1.2.0 transitions, with acceptance and
+activation pending.
 
 ## About Vora
 

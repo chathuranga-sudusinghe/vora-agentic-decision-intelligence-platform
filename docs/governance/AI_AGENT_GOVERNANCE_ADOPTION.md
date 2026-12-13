@@ -1,7 +1,11 @@
 # Vora ADIP AI Agent Governance Framework adoption
 
-Status: candidate for independent review and Owner acceptance. This records the
-first restructuring work item under [issue #147](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/147).
+For the three-version candidate, see
+[framework and governance adoption under #161](#framework-and-governance-adoption-under-161).
+
+The #147 v3.0.1 candidate remains pending independent review and Owner
+acceptance. Its verification history below records the first
+restructuring work item under [issue #147](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/147).
 The existing issue was approved for reuse in the restructuring discussion. Its
 tracker description records the SAP feasibility scope. The governance step and
 review correction scope are recorded in the [approval comment on #147](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/147#issuecomment-7453824506).
@@ -135,7 +139,7 @@ integration merge leaves any criteria pending.
 
 ## Rollback and re-verification
 
-The pre-adoption documentation baseline is
+The #147 v3.0.1 pre-adoption documentation baseline is
 `c02c9be4e6282c1ab6ab21fb98087cd999f55cde`. For a rejected candidate, retain the
 review and negative evidence. If the candidate has been integrated, prepare a
 scoped documentation revert through `dev` for Owner review. Use the separately
@@ -143,3 +147,76 @@ approved release path if a release correction is needed. Confirm that restored
 instructions and effective controls still enforce the required safeguards before
 re-enabling any affected path. Reassess adoption when the pin, tool, discovery
 path, permissions, data exposure, or release controls change materially.
+
+## Framework and governance adoption under #161
+
+[Issue #161](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/161)
+scopes this documentation candidate under the
+[flagship restructuring](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/159).
+The assessed Vora ADIP baseline is `f594623105a4933b1547c372b5d67f6a52e3f4bb`
+on `dev`, which integrated the MVP architecture and documentation layout.
+See the [reference register](../references.md#framework-and-governance-adoption)
+for exact revisions, source sections, and verification limits.
+
+| Authority | Existing Vora record | Published candidate | Applicability |
+| --- | --- | --- | --- |
+| AI/ML Engineering Framework | Active engineering baseline v2.1.0 | v3.0.0 | AI/ML capabilities and claims, plus the whole planner workflow, including deterministic decisions. |
+| AI Agent Governance Framework | v3.0.1 candidate and current local instructions | v3.2.0 | Development, validation and review assistance on approved paths. Runtime product authority is assessed separately. |
+| Centralized Repository Governance | v1.1.0 reference and existing applicable controls | v1.2.0 | Repository review, authority, rights, and activation boundaries. |
+
+Candidate publication leaves the existing local instructions, approval
+boundaries, and production CD pause in effect.
+
+### Compatibility and local safeguards
+
+| Comparison | Assessment and remaining decision |
+| --- | --- |
+| Engineering candidate and v2.1.0 baseline | The migration and evidence guidance support retaining the existing design and evaluation records. Apply the v3 capability overlays when assessing new work. Trace evidence to each intended use, candidate and decision. Protect chronological splits, leakage controls, and confirmatory independence. Keep original findings and restrictions when evidence is reused. |
+| Engineering and agent governance | The engineering verification criteria can be planned under current local permissions. Routine safe static checks can be assigned to approved assistants. The Owner runs project-model, real-data and protected evaluation work. Representative validation with restricted inputs and target deployment require their respective authorization. |
+| Agent candidate and local instructions | v3.2.0 replaces preset risk profiles with task-specific checks of capability, instructions, permissions and risk. The proposed instruction migration would update the pin and selection language, retain applicable engineering, research, Python and production safeguards, and point to the verification record. Preserve the issue-first workflow, release-only `main`, urgent fixes through `dev`, Owner-only Git and GitHub writes, and protected execution. The Owner must approve the exact instruction revision and verify discovery, precedence, limits and required technical denials on each affected path before relying on it. |
+| Central candidate and Vora controls | The written rules support a conditional solo review path while retaining independent review where required. Effective review rules, eligible reviewers, code-owner requirements, bypasses, required checks and protections must be verified before local activation. Track repository-control work through [#151](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/151). |
+
+### Engineering evidence crosswalk
+
+The v3.0.0 common core is REQ, ARCH, RISK, EVAL and ADOPT. Apply the
+[capability overlays](../references.md#framework-and-governance-adoption)
+to each scope according to its actual or proposed behavior.
+
+| Scope | Proposed overlay selection | Evidence and limits |
+| --- | --- | --- |
+| Implemented Favorita forecasting baseline | DATA and EXP for the governed comparison, INT for the serving boundary, and REL for any promoted artifact. | The [experiment design](../forecasting/favorita/favorita-forecasting-experiment-design.md), [temporal contract](../forecasting/favorita/favorita-temporal-validation-contract.md), [metrics](../forecasting/favorita/favorita-forecasting-evaluation-metrics.md), and [uncertainty record](../forecasting/favorita/FAVORITA_FORECAST_UNCERTAINTY.md) support the claims and limits recorded there. Any change in method, data, model or claim requires reassessing which evidence still applies. |
+| Historical AWS backend demonstration | INT, REL and DEP for the recorded backend boundary. OPS and CHANGE apply to any renewed or continued reliance. | The [hosting ADR](../architecture/adr-minimum-aws-hosting.md), [runbook](../deployment/ADIP_BACKEND_FIRST.md), and [HTTPS promotion record](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/pull/127) identify the bounded design and historical checks. Current revision, effective permissions, availability, denial behavior, monitoring and recovery need fresh evidence before reliance. |
+| Proposed v1.0.0 planner MVP | DATA and INT for scoped stock evidence and the backend/frontend contract. Assess AUTH at the disposition write boundary. REL, DEP, OPS and CHANGE apply as the integrated candidate approaches release, deployment and reliance. | The [planner architecture](../architecture/v1.0.0-planner-mvp-architecture.md) records design criteria. Accept the backend contract first, then verify the frontend and backend together with the authorized planner, representative inputs, failure paths, durable audit, accessibility and recovery. Evaluate SAP or MCP only if selected for the intended use. Reassess GEN, RAG and PROTO if the corresponding capabilities enter scope. |
+
+### Review and activation
+
+Central v1.2.0 allows documented Owner review as the sole human review only
+after central and Vora-specific review activation, for an eligible low-risk
+solo PR into `dev`, and where stricter policy or native approval requirements
+permit it. Record the issue, risk rationale, exact head and target revisions,
+applicable checks, findings and decision. Governance, safeguard and review
+changes, including this adoption candidate, require qualified independent human
+review. Stable releases and new public disclosure also require that review.
+AI-assisted review can check sources and evidence. Independent human review and
+native GitHub approval each have their own eligibility and evidence requirements.
+
+| Decision or observation | Status and evidence required |
+| --- | --- |
+| Upstream publication | All three candidate tags were verified as published stable releases. |
+| Central policy activation | The pinned central adoption record reports activation pending. Confirm a recorded activation decision for the applicable revision and scope before relying on it. |
+| Vora framework adoption | Pending review of the exact candidate and explicit Owner acceptance. Any operational instruction migration remains a separate approval. |
+| Vora review-policy activation | Pending central activation, local review and control evidence, and the separate Owner activation decision. Until both activations take effect, follow the [sole-maintainer independent review procedure](https://github.com/chathuranga-sudusinghe/.github/blob/41ac62fe7359991391c0762fc62d3fc160713f85/docs/repository-security.md#independent-review-for-sole-maintainer-repositories) and applicable host safeguards. |
+| Observed enforcement | Fresh-session instruction and isolated enforcement checks are pending. Separately verify authorized and denied cases and effective rules against the approved scope before reliance. |
+
+### Recovery
+
+For a rejected candidate, retain the assessment, review findings and negative
+evidence. For an integrated documentation candidate that needs correction,
+prepare a scoped revert through `dev` using #161's pre-candidate commit
+`f594623105a4933b1547c372b5d67f6a52e3f4bb` as the recovery reference.
+The recovery references are engineering v2.1.0, the v3.0.1 agent candidate and
+current local instructions, and centralized v1.1.0. Before any future activation,
+record the exact approved revisions and an Owner-held baseline of effective
+settings and protections. On drift or control failure, pause the affected path,
+preserve redacted evidence, and restore the verified baseline under Owner
+authority. Repeat affected instruction and enforcement checks before resuming.
