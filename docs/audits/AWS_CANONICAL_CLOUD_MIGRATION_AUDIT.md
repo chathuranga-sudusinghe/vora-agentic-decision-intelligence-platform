@@ -1,8 +1,13 @@
-# EDIP AWS Canonical Cloud Migration Audit
+# AWS Canonical Cloud Migration Audit
+
+This audit records the cloud-direction decision for the project then known as
+EDIP. Implementation observations, file paths, and next steps refer to the
+2026-09-08 snapshot. See the [Vora ADIP architecture plan](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
+for the current architecture and evidence boundaries.
 
 | Field | Value |
 |---|---|
-| Status | Active cloud-direction audit and migration record |
+| Status | Historical cloud-direction audit and migration record |
 | Audit date | 2026-09-08 |
 | Branch | `chore/aws-canonical-cloud-migration` |
 | Scope | All tracked repository files |
@@ -10,11 +15,11 @@
 
 ## Decision
 
-Amazon Web Services (AWS) is the sole canonical production cloud target for
-EDIP. No production AWS infrastructure or Continuous Deployment (CD) workflow
-is implemented in this branch.
+The 2026-09-08 decision established Amazon Web Services (AWS) as the sole
+canonical production cloud target. The reviewed branch had no production AWS
+infrastructure or Continuous Deployment (CD) workflow.
 
-The approved production release path is:
+The production release path approved in that decision was:
 
 ```text
 reviewed merge to main
@@ -25,11 +30,13 @@ reviewed merge to main
 -> Amazon CloudWatch deployment and runtime evidence
 ```
 
-Terraform owns production infrastructure lifecycle. Production deployment is
-not performed manually. Application CD releases images and updates services;
-it does not provision infrastructure during every release.
+The decision assigned the production infrastructure lifecycle to Terraform.
+It specified a reviewed production release path through application CD for
+image publication and service updates. The decision required automated
+production deployment and treated infrastructure provisioning as a separate
+lifecycle.
 
-## Canonical AWS service boundaries
+## AWS service boundaries defined by the audit
 
 | Concern | Canonical direction |
 |---|---|
@@ -44,30 +51,31 @@ it does not provision infrastructure during every release.
 | Durable relational state | PostgreSQL, using Amazon RDS for PostgreSQL when production persistence is required |
 | Infrastructure lifecycle | Reviewed Terraform plans and controlled applies |
 
-A pre-trained Favorita bundle is produced outside the serving environment,
-published to a versioned S3 key, and selected through immutable deployment
-configuration. The backend task uses its IAM task role to retrieve the approved
-bundle into bounded task-local storage, verifies its checksum and metadata, and
-reports ready only after `FavoritaBundlePredictor` loads it. ECS tasks must not
-run or import training, feature materialization, Optuna, evaluation, or SCRUM-19
-holdout workflows.
+The audit proposed producing a pre-trained Favorita bundle outside the serving
+environment, publishing it to a versioned S3 key, and selecting it through
+immutable deployment configuration. The proposed backend task would use its
+IAM task role to retrieve the approved bundle into bounded task-local storage,
+verify its checksum and metadata, and report readiness only after
+`FavoritaBundlePredictor` loaded it. The design prohibited ECS tasks from
+running or importing training, feature materialization, Optuna, evaluation, and
+SCRUM-19 holdout workflows.
 
-## Repository-wide reference classification
+## Repository-wide reference classification at the audit date
 
 | Classification | Finding and action |
 |---|---|
 | Active architecture | Azure direction in `README.md` and `docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md` was replaced with the canonical AWS services and delivery path. |
-| Active delivery governance | `docs/governance/EDIP_RESEARCH_ENGINEERING_DELIVERY_WORKFLOW.md` now defines GitHub Actions OIDC, ECR publication, ECS Fargate service updates, and Terraform-owned infrastructure. |
-| Active research handoff | The deployment-only remaining-work statements in `docs/research/favorita/FAVORITA_TEMPORAL_VALIDATION_CONTRACT.md` now point to S3 publication and AWS serving. Research design, results, metrics, and holdout evidence were unchanged. |
+| Active delivery governance | `docs/governance/EDIP_RESEARCH_ENGINEERING_DELIVERY_WORKFLOW.md` was updated to define GitHub Actions OIDC, ECR publication, ECS Fargate service updates, and Terraform-owned infrastructure. |
+| Active research handoff | The deployment-only remaining-work statements in `docs/research/favorita/FAVORITA_TEMPORAL_VALIDATION_CONTRACT.md` were updated to point to S3 publication and AWS serving. Research design, results, metrics, and holdout evidence were unchanged. |
 | Local validation | `docs/validation/FAVORITA_DOCKER_LOCAL_SERVING.md` keeps Compose and bind mounts local and describes their boundary with future S3-to-task-local delivery. Dated validation results remain evidence of what was tested. |
-| Historical evidence | `docs/audits/EDIP_CLOUD_DEPLOYMENT_READINESS_AUDIT.md` remains an Azure-era 2026-09-04 snapshot. A superseded notice was added; its original findings and terminology were preserved. |
+| Historical evidence | The [cloud deployment readiness audit](CLOUD_DEPLOYMENT_READINESS_AUDIT.md) remains an Azure-era 2026-09-04 snapshot. A superseded notice was added; its original findings and terminology were preserved. |
 | Stale AWS references | None existed in tracked architecture or infrastructure before this migration. Package-lock integrity text was excluded as non-semantic data. |
 | Other cloud direction | The generated `ui/README.md` Vercel deployment recommendation was replaced with the canonical ECR-to-ECS Fargate direction. Remaining Vercel URLs identify upstream Next.js/font resources and do not define deployment. |
-| Obsolete or superseded infrastructure | No old AWS implementation is tracked. The existing `infra/terraform/local-k8s/` stack is local learning/validation infrastructure and is not a production-cloud template. |
+| Obsolete or superseded infrastructure | The reviewed branch tracked no AWS implementation. Its `infra/terraform/local-k8s/` stack was for local learning and validation and was not a production-cloud template. |
 
-Outside this migration record, every remaining Azure reference is confined to:
+Outside this migration record, the audit found every remaining Azure reference confined to:
 
-- `docs/audits/EDIP_CLOUD_DEPLOYMENT_READINESS_AUDIT.md`, where every occurrence
+- the [cloud deployment readiness audit](CLOUD_DEPLOYMENT_READINESS_AUDIT.md), where every occurrence
   belongs to the preserved Azure-era audit snapshot; and
 - two dated scan observations in
   `docs/validation/FAVORITA_DOCKER_LOCAL_SERVING.md`, which accurately record
@@ -77,9 +85,9 @@ This audit also uses the term only to explain the migration and classify
 historical references. None of these remaining occurrences defines active
 architecture.
 
-## Existing Terraform assets
+## Terraform assets in the reviewed snapshot
 
-The only tracked Terraform root is `infra/terraform/local-k8s/`. It uses the
+The only tracked Terraform root was `infra/terraform/local-k8s/`. It used the
 Terraform Kubernetes provider and a local kubeconfig to create:
 
 - one namespace;
@@ -88,12 +96,11 @@ Terraform Kubernetes provider and a local kubeconfig to create:
 - Grafana configuration, Deployment, and Service resources; and
 - local outputs and variables.
 
-`terraform-ci.yml` runs backend-free initialization, formatting checks, and
-validation for this local stack. There is no AWS provider configuration, remote
-state backend, ECR, ECS, S3, IAM, Secrets Manager, CloudWatch, ALB, networking,
-or RDS Terraform. The local stack includes mutable image tags and development
-credential defaults and must not be promoted or copied into production AWS
-infrastructure.
+`terraform-ci.yml` ran backend-free initialization, formatting checks, and
+validation for this local stack. The branch had no AWS Terraform for provider
+configuration, remote state, ECR, ECS, S3, IAM, Secrets Manager, CloudWatch, ALB,
+networking, or RDS. The audit identified mutable image tags and development
+credential defaults as reasons to keep the local stack outside production AWS.
 
 The separate raw manifests under `infra/k8s/` are also local Kubernetes
 learning/validation assets. They include a personal Docker Hub `latest` image,
@@ -101,19 +108,19 @@ mutable upstream image tags, local monitoring, development credentials, and
 outdated API probes. They are retained as noncanonical local evidence and must
 not be used as ECS, ECR, or production deployment inputs.
 
-## Existing GitHub Actions workflows
+## GitHub Actions workflows in the reviewed snapshot
 
-| Workflow | Current behavior | Deployment status |
+| Workflow | Behavior at the audit date | Deployment status |
 |---|---|---|
 | `.github/workflows/integration-ci.yml` | Installs development dependencies, runs Ruff, then unit and integration tests | CI only |
 | `.github/workflows/docker-ci.yml` | Builds the backend Docker image with a local CI tag | CI only; no ECR authentication or publication |
 | `.github/workflows/terraform-ci.yml` | Formats and validates `infra/terraform/local-k8s/` | CI only; no AWS plan or apply |
 
-No `cd.yml` or equivalent deployment workflow exists. No workflow requests an
-OIDC token, assumes an AWS role, publishes to ECR, updates ECS, uploads a model
-to S3, or performs post-deployment checks.
+The reviewed branch lacked a deployment workflow. Its workflows did not request
+OIDC tokens, assume AWS roles, publish to ECR, update ECS, upload models to S3,
+or perform post-deployment checks.
 
-## Portability and deployment assumptions
+## Portability and deployment assumptions at the audit date
 
 - The root `Dockerfile` builds only the FastAPI backend. It uses Python 3.12,
   copies serving code without training/evaluation modules, listens on port
@@ -138,9 +145,10 @@ to S3, or performs post-deployment checks.
   image hardening, non-root execution, inference-only dependencies, resource
   sizing, concurrency, and load evidence remain unresolved.
 
-## What remains unimplemented
+## Implementation gaps recorded by the audit
 
-Before any AWS deployment claim, EDIP still needs:
+At the audit date, the following items were identified as prerequisites for
+an AWS deployment claim:
 
 1. an approved AWS deployment ADR covering environments, networking, DNS/TLS,
    ALB routing, IAM boundaries, S3 promotion, ECR layout, ECS topology,
@@ -164,7 +172,7 @@ Before any AWS deployment claim, EDIP still needs:
     updates ECS by digest, validates health/readiness/version, and records
     rollback evidence.
 
-## Exact next implementation sequence
+## Proposed implementation sequence at the audit date
 
 1. Approve the AWS deployment ADR and environment/security boundaries.
 2. Implement the minimal Terraform/OIDC bootstrap under a dedicated reviewed
@@ -183,6 +191,6 @@ Before any AWS deployment claim, EDIP still needs:
 8. Validate in a non-production AWS environment, resolve operational findings,
    then promote through the reviewed production release boundary.
 
-This branch intentionally implements none of those infrastructure or CD steps.
-It establishes one unambiguous AWS direction so later tasks do not encode
-competing cloud assumptions.
+The reviewed branch intentionally implemented none of those infrastructure or
+CD steps. It established one unambiguous AWS direction so later work would
+not encode competing cloud assumptions.

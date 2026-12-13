@@ -3,7 +3,7 @@
 The adoption candidate is pinned to AI Agent Governance Framework
 [`v3.0.1`](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/tree/v3.0.1),
 commit `ff14ec65e23bdb44577a995c3c21a4aef453d753`. See the
-[adoption record](docs/governance/EDIP_AI_AGENT_GOVERNANCE_ADOPTION.md) for
+[adoption record](docs/governance/AI_AGENT_GOVERNANCE_ADOPTION.md) for
 the clause map, verification status, and rollback baseline.
 
 ## Purpose and authority
@@ -73,7 +73,7 @@ Public documentation lookups for approved work use generic queries and public
 documentation destinations. Do not send repository content, credentials, or
 attached project context. Tracker lookups must not transmit repository contents.
 
-Use task-focused branch names such as `docs/issue-130-edip-agent-governance`.
+Use task-focused branch names such as `docs/issue-157-adip-identity-architecture`.
 Do not create another branch when the current branch matches the task.
 
 `dev` is the GitHub default and integration branch. Start issue branches from

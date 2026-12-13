@@ -1,4 +1,4 @@
-# EDIP Terraform bootstrap
+# Vora ADIP Terraform bootstrap
 
 This root deliberately starts with local Terraform state because it creates the S3 bucket that will later hold its state. The tracked root has no active backend declaration. `backend.tf.example` is an inert template; the locally activated `backend.tf` and all state files are ignored by Git.
 
@@ -13,7 +13,7 @@ Keep `AWS_TERRAFORM_AUTOMATION_ENABLED` unset or different from the exact lowerc
 github_oidc_provider_arn = "<existing-token.actions.githubusercontent.com-provider-arn>"
 ```
 
-Obtain the value from the account owner or a read-only IAM lookup. Do not place an account-specific ARN in tracked files. EDIP owns only its scoped Terraform plan/apply roles and inline policies; the shared provider remains outside EDIP state. Do not import it unless a later account-level architecture decision explicitly transfers ownership to EDIP.
+Obtain the value from the account owner or a read-only IAM lookup. Do not place an account-specific ARN in tracked files. Vora ADIP owns only its scoped Terraform plan and apply roles and inline policies. The shared provider remains outside the project's Terraform state. Import it only after an explicit account-level decision transfers ownership to Vora ADIP.
 
 ## Stage A: create the bootstrap foundation with local state
 

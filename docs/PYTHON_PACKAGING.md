@@ -94,9 +94,9 @@ Each helper walks the same ancestors as before and recognizes the simultaneous p
 
 Exact remaining tracked filename references are historical mentions of `requirements.txt` in:
 
-- `docs/audits/EDIP_CLOUD_DEPLOYMENT_READINESS_AUDIT.md:67`
-- `docs/audits/EDIP_CLOUD_DEPLOYMENT_READINESS_AUDIT.md:127`
-- `docs/audits/EDIP_CLOUD_DEPLOYMENT_READINESS_AUDIT.md:218`
+- `docs/audits/CLOUD_DEPLOYMENT_READINESS_AUDIT.md:67`
+- `docs/audits/CLOUD_DEPLOYMENT_READINESS_AUDIT.md:127`
+- `docs/audits/CLOUD_DEPLOYMENT_READINESS_AUDIT.md:218`
 - `docs/validation/FAVORITA_DOCKER_LOCAL_SERVING.md:9`
 - `docs/validation/FAVORITA_DOCKER_LOCAL_SERVING.md:88`
 

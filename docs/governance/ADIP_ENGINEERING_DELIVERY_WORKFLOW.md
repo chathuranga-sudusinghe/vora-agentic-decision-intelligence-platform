@@ -6,7 +6,7 @@
 | Decision control | Explicit human approval; acceptance is recorded separately |
 | Engineering lifecycle | Enterprise AI/ML Engineering Framework v2.1.0 |
 | Execution management | Approved GitHub Issues |
-| Architecture authority | [Vora ADIP V2 Flagship Architecture Plan](../architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) |
+| Architecture authority | [Vora ADIP V2 Flagship Architecture Plan](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) |
 | Coding-agent and AI-assistance policy | [Agent instructions](../../AGENTS.md) |
 
 ## 1. Purpose and scope
@@ -164,13 +164,21 @@ For the target release design, an explicitly approved GitHub Actions Continuous 
 4. verifies health, readiness, version, and telemetry after deployment; and
 5. preserves evidence and the ability to roll back to a known revision.
 
-In the target release design, feature or `dev` pushes do not deploy production. Explicit approval is required before the `main`/release merge. Actual workflow triggers and environment evidence must be verified before deployment behavior is claimed or a release operation is authorized.
+The [current repository workflows](../PR_CI.md#production-release-trigger-boundary--issue-144)
+select matching `main` pushes for Terraform and optional backend deployment.
+Explicit approval is required before the release merge. Verify actual changed
+paths and environment controls before authorizing a release.
 
 ### Infrastructure lifecycle
 
 Terraform owns the reviewed AWS infrastructure lifecycle. Infrastructure changes require focused IaC review, static validation, plan review, security/cost analysis, and environment-appropriate apply authority. Production infrastructure must not be provisioned manually.
 
-Application release and infrastructure lifecycle are distinct. Terraform is used when infrastructure changes; it is not a mandatory step for every application image deployment. GitHub Actions CD uses AWS OpenID Connect (OIDC) and narrowly scoped roles to publish ECR images and update ECS Fargate services; it must not use long-lived AWS credentials. Detailed AWS Terraform, identity, networking, artifact delivery, and workflow configuration require a dedicated ADR and implementation task.
+Infrastructure lifecycle and application delivery have separate approval
+requirements. The current demonstration orchestrator runs Terraform before its
+optional backend deployment. The [backend hosting ADR](../architecture/ADR_ADIP_MINIMUM_AWS_HOSTING.md)
+and [runbook](../deployment/ADIP_BACKEND_FIRST.md) describe its OIDC roles,
+networking, artifact delivery, and rollback. The V2 target separates image
+delivery from infrastructure provisioning.
 
 ## 9. Evidence required by change type
 
@@ -245,7 +253,10 @@ Create or update an ADR when a decision changes a system boundary, public/data c
 
 An ADR records status, date, approval record, linked work item, context, constraints, alternatives including status quo, approved decision, non-goals, consequences, security/privacy/licensing implications, validation, observability, migration, rollback, supersession, explicit approval evidence, and review date.
 
-The detailed AWS topology, Terraform implementation, identity, networking, managed services, S3 model delivery, and GitHub Actions CD workflow require a dedicated ADR before implementation.
+The [minimum AWS hosting ADR](../architecture/ADR_ADIP_MINIMUM_AWS_HOSTING.md)
+covers the bounded backend demonstration. Detailed V2 production topology and
+material changes to identity, networking, managed services, artifact delivery,
+or deployment require a dedicated ADR before implementation.
 
 ## 15. Engineering evidence and evaluation quality
 

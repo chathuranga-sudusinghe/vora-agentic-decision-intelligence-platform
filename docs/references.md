@@ -1,15 +1,32 @@
-# EDIP reference register
+# Vora ADIP reference register
 
-The sources below support the [governance adoption candidate](governance/EDIP_AI_AGENT_GOVERNANCE_ADOPTION.md).
+The sources below support the [governance adoption candidate](governance/AI_AGENT_GOVERNANCE_ADOPTION.md).
 Source verification date: 6 December 2026.
 
 | Publisher and source | Version, section, and application | Tool and evidence limit |
 | --- | --- | --- |
-| Chathuranga Sudusinghe, [AI Agent Governance Framework release](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/26) | v3.0.1, 29 November 2026. Release record for EDIP's candidate pin. | GitHub connector and WSL checkout. Release authorization does not establish EDIP adoption. |
+| Chathuranga Sudusinghe, [AI Agent Governance Framework release](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/26) | v3.0.1, 29 November 2026. Release record for Vora ADIP's candidate pin. | GitHub connector and WSL checkout. Release authorization does not establish Vora ADIP adoption. |
 | Chathuranga Sudusinghe, [Governance core](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/blob/v3.0.1/docs/governance-core.md) and [Project adoption](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/blob/v3.0.1/docs/project-adoption.md) | v3.0.1. Core §§5.2–5.6, 6.2, and 13 and adoption §§1–5 support authority, branch roles, restricted runs, verification, and acceptance. | Pinned files inspected from the WSL checkout. Technical enforcement is pending by execution path. |
 | Chathuranga Sudusinghe, [AI tool governance](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/blob/v3.0.1/docs/ai-tool-governance.md) | v3.0.1. Risk profiles and verification guide fresh-session instruction and enforcement checks. | Desktop coding and independent review surfaces. Effective application versions, instruction budgets, and control coverage are pending. |
-| GitHub, [Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) | Living documentation. Keyword and manually linked PR sections inform the `Refs #N` policy and merge checks. | GitHub repository metadata and documentation lookup. EDIP closure settings and effective behavior are pending. |
+| GitHub, [Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) | Living documentation. Keyword and manually linked PR sections inform the `Refs #N` policy and merge checks. | GitHub repository metadata and documentation lookup. Vora ADIP closure settings and effective behavior are pending. |
 | Astral, [Locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/) | Living documentation. Checking the lockfile, automatic lock and sync, and optional dependency sections inform the Python dependency policy. | WSL `uv 0.13.0` observed. The Owner-generated lock passed the offline freshness check. Locked local, CI, and Docker installations remain unverified. |
+
+## Identity and architecture reconciliation
+
+Sources reviewed on 10 December 2026 for
+[Issue #157](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/157).
+
+Active documentation uses Vora ADIP as the project name. The former name is
+retained in historical records and legacy release references. Exact runtime and
+CI identifiers are retained where operators need the configured values. Removal
+of the standalone README AI Usage section was approved for this change.
+
+| Source | Scope and evidence limit |
+| --- | --- |
+| [Vora ADIP repository](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform) and [V2 architecture plan](architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) | The repository is the canonical link for Vora Agentic Decision Intelligence Platform. Implementation and delivery definitions were inspected at `0c2beb00ad39de8c892471b387341a08ecc64374`. The plan records the approved target and links to the evidence for the current baseline. |
+| [Pinned governance core](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/blob/ff14ec65e23bdb44577a995c3c21a4aef453d753/docs/governance-core.md) and [centralized governance v1.1.0](https://github.com/chathuranga-sudusinghe/.github/tree/v1.1.0) | The candidate pin governs implementation and evidence boundaries. Centralized governance supplies the shared repository policy. Live enforcement requires separate verification. |
+| [Vora OIAP](https://github.com/chathuranga-sudusinghe/vora-office-intelligence-automation) | Editorial and structure reference. Vora ADIP implementation claims rely on this project's own sources and validation records. |
+| [HTTPS promotion PR #127](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/pull/127) and [deployment runbook](deployment/ADIP_BACKEND_FIRST.md) | The promotion PR records historical apply and endpoint results. Current service revision, deployment controls, and availability require fresh evidence. |
 
 ## Project licensing
 

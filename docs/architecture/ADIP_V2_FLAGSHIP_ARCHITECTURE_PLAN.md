@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Authoritative target architecture; implementation evidence remains separate |
+| Status | Approved V2 target architecture with a separately identified implementation baseline |
 | Project | Vora Agentic Decision Intelligence Platform (Vora ADIP) |
 | Architecture style | Capability-oriented modular monolith |
 | Canonical cloud target | Amazon Web Services (AWS) |
@@ -12,14 +12,14 @@
 
 ## 1. Purpose and authority
 
-This document defines the approved target architecture for Vora ADIP, a trustworthy enterprise decision-intelligence platform for inventory and demand-planning decisions. It records system boundaries, technology direction, engineering principles, delivery gates, evaluation requirements, and unresolved decisions.
+This document defines the approved target architecture for Vora ADIP's inventory and demand-planning decisions. It records system boundaries, technology direction, engineering principles, delivery gates, evaluation requirements, and unresolved decisions.
 
 It is a design authority, not proof that a component has been implemented, deployed, or operated. Current truth comes from verified repository code, tests, data manifests, reviewed implementation records, and deployment evidence. Target components shown here require separately approved implementation work.
 
 Supporting authorities are:
 
-- [Engineering Delivery Workflow](../governance/EDIP_ENGINEERING_DELIVERY_WORKFLOW.md);
-- [AWS Canonical Cloud Migration Audit](../audits/EDIP_AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md);
+- [Engineering Delivery Workflow](../governance/ADIP_ENGINEERING_DELIVERY_WORKFLOW.md);
+- [AWS Canonical Cloud Migration Audit](../audits/AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md);
 - [Favorita Dataset Source and Governance](../governance/FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md);
 - [Favorita Forecasting Experiment Design](../forecasting/favorita/FAVORITA_FORECASTING_EXPERIMENT_DESIGN.md);
 - [Favorita Temporal Validation Design](../forecasting/favorita/FAVORITA_TEMPORAL_VALIDATION_DESIGN.md); and
@@ -27,7 +27,7 @@ Supporting authorities are:
 
 ## 2. Vision and decision scope
 
-Vora ADIP combines governed internal knowledge, approved external evidence, demand forecasting, inventory-risk analytics, deterministic policy controls, bounded LangGraph orchestration, Human-in-the-Loop approval, and controlled enterprise actions.
+The V2 target combines governed internal knowledge, approved external evidence, demand forecasting, inventory-risk analytics, deterministic policy controls, bounded LangGraph orchestration, Human-in-the-Loop approval, and controlled enterprise actions.
 
 An authorized decision-maker should be able to determine:
 
@@ -84,13 +84,13 @@ planning identifiers remain evidence references rather than active execution aut
 10. **Immutable provenance.** Data, features, models, prompts, policies, evidence, and releases are versioned and checksummed.
 11. **Durable state for durable decisions.** Workflow, approval, execution, and audit state survive process restarts.
 12. **Observability is not audit.** Operational telemetry, model traces, and authoritative business records have distinct owners.
-13. **One canonical cloud direction.** AWS is the deployment target; detailed topology requires a dedicated ADR.
+13. **One canonical cloud direction.** AWS is the deployment target. The [minimum hosting ADR](ADR_ADIP_MINIMUM_AWS_HOSTING.md) covers the bounded backend demonstration. Detailed V2 production topology requires a dedicated ADR.
 14. **Small reversible changes.** Work is delivered through bounded branches, reviewed pull requests, validation, and explicit rollback.
 15. **Claims match evidence.** Static validation, local tests, CI, deployment, and live operation are reported separately.
 
 ## 5. Capability-oriented modular monolith
 
-Vora ADIP retains one FastAPI backend, one Next.js frontend, offline pipelines, and supporting repository areas. This boundary minimizes distributed-system complexity while allowing enforceable capability ownership.
+The repository has one FastAPI backend, a Next.js frontend baseline, and offline pipelines. The following **target layout** retains those top-level areas and assigns the planned online capabilities to bounded packages within one backend.
 
 ```text
 ui/                         Next.js user experience
@@ -120,7 +120,7 @@ The target frontend provides authenticated, accessible views for decision cases,
 
 ### FastAPI
 
-FastAPI owns typed request/response contracts, authentication and tenant context, authorization, capability orchestration, stable error codes, idempotency, correlation identifiers, health/readiness boundaries, and OpenAPI evidence.
+In V2, FastAPI will own typed request/response contracts, authentication and tenant context, authorization, capability orchestration, stable error codes, idempotency, correlation identifiers, health/readiness boundaries, and OpenAPI evidence. The current load-only API and its validation boundaries are listed in [Section 12](#12-current-state-and-target-state-boundary).
 
 External providers remain adapters behind typed interfaces. Business behavior must be testable without live network access, while credentialed integration evidence is validated separately.
 
@@ -160,7 +160,7 @@ Benchmarking compares compatible internal and external measures. It must record 
 
 ### 7.4 LangGraph workflow
 
-LangGraph orchestrates bounded, typed stages. It does not replace authorization, deterministic safety, approval persistence, or audit ownership.
+The target assigns bounded, typed stage orchestration to LangGraph and requires separate controls for authorization, deterministic safety, approval persistence, and audit ownership.
 
 A target workflow can include:
 
@@ -194,7 +194,9 @@ Deterministic controls own:
 
 ### 7.6 Controlled MCP
 
-MCP is a governed integration interface, not an authorization system. Tools are narrowly scoped, versioned, allowlisted, and separated into read and write permissions. Credentials remain with the approved server or secret broker. High-impact actions require deterministic checks, explicit approval, idempotency, bounded retries, and reconciliation.
+The V2 target uses MCP as a governed integration interface. Tool authorization must be enforced by deterministic controls at the execution boundary, independently of the protocol. The target requires narrowly scoped, versioned, allowlisted tools with separate read and write permissions. Credentials must remain with the approved server or secret broker. High-impact actions require deterministic checks, explicit approval, idempotency, bounded retries, and reconciliation.
+
+The [SAP S/4HANA read-only inventory exception pilot ADR](ADR_SAP_READ_ONLY_INVENTORY_PILOT.md) is a feasibility proposal. The design, fixture implementation, and any tenant access require separate approval. No SAP adapter, approved live data access, or evaluated inventory exception workflow is evidenced here.
 
 ## 8. Data, state, and artifact ownership
 
@@ -209,6 +211,28 @@ MCP is a governed integration interface, not an authorization system. Tools are 
 Generated data and artifacts remain outside Git. Manifests record immutable IDs, schema/version, producer revision, inputs and checksums, parameters, environment, coverage, validation, approval state, storage URI, retention, and successor/rollback relationships.
 
 ## 9. AWS target and delivery architecture
+
+### Implemented backend demonstration definitions
+
+The [minimum backend hosting ADR](ADR_ADIP_MINIMUM_AWS_HOSTING.md) defines the
+accepted demonstration decision. The [AWS Terraform root](../../infra/terraform/aws/)
+defines private ECR repositories and versioned S3 artifact storage with OIDC
+trust. Optional hosting uses a [backend module](../../infra/terraform/modules/backend-hosting/)
+for one ECS Fargate task behind an HTTPS ALB, ACM and shared DNS integration,
+CloudWatch logs, an operations dashboard, and three alarms. Infrastructure
+definitions default hosting off. The ALB forwards GET and HEAD for health,
+readiness, docs, and OpenAPI only. Public forecast and metrics requests are denied.
+
+The [release orchestrator](../../.github/workflows/release-orchestrator.yml)
+selects matching pushes to `main`. It calls a Terraform plan and protected
+saved-plan apply, then a protected backend image build, approved-bundle smoke
+check, ECR publication, and ECS deployment when hosting is enabled. The
+deployment script checks the intended ECS revision and the public route boundary.
+The [PR CI and release routing record](../PR_CI.md) describes repository
+configuration. The [backend runbook](../deployment/ADIP_BACKEND_FIRST.md)
+documents historical deployment evidence and limits.
+
+### Approved V2 AWS target
 
 AWS is the sole canonical production cloud target. The intended high-level deployment path is:
 
@@ -236,13 +260,24 @@ Target service responsibilities are:
 - **Pinecone:** semantic retrieval; and
 - **Amazon CloudWatch:** operational logs, metrics, dashboards, alarms, and deployment diagnostics.
 
-GitHub Actions is the intended CI/CD automation mechanism. CI validates code, tests, contracts, and images before release. Feature or development pushes do not deploy production. Human approval occurs before the reviewed `main`/release merge; that merge is the deployment boundary. Continuous Deployment (CD) then assumes a narrowly scoped AWS role through OIDC, publishes backend and frontend images to ECR, updates ECS Fargate services by digest, performs post-deployment validation, and preserves rollback evidence. Long-lived AWS access keys are forbidden.
+The target retains GitHub Actions CI/CD and OIDC with narrowly scoped AWS roles.
+The reviewed release merge to `main` requires explicit approval. The target
+extends the current backend-only delivery path to publish separate backend and
+frontend images, update both ECS services by digest, validate the rollout, and
+preserve rollback evidence. Long-lived AWS access keys are forbidden.
 
-Terraform owns the AWS infrastructure lifecycle. Production infrastructure is not created or changed manually, and application CD does not provision infrastructure on each release. Infrastructure plans and applies use separately reviewed, environment-appropriate workflows and authority.
+Terraform owns the AWS infrastructure lifecycle. The target separates
+application delivery from infrastructure provisioning and requires separately
+reviewed, environment-appropriate plans and applies. The existing orchestrator
+sequences Terraform before its optional backend deployment.
 
 Pre-trained model bundles are published outside Git to versioned S3 keys with manifests and checksums. The backend task obtains the approved bundle through its IAM task role, verifies it into bounded task-local storage, and becomes ready only after `FavoritaBundlePredictor` loads it successfully. AWS serving must not import or run training, feature materialization, Optuna, evaluation, or holdout workflows.
 
-Detailed AWS accounts and environments, region selection, networking, DNS/TLS, ECR repositories, ECS services, ALB routing, S3 layout and retention, IAM policies, Secrets Manager entries, RDS topology, CloudWatch alarms, Terraform modules/backend, and workflow YAML are deferred to a dedicated AWS deployment ADR and separate implementation tasks. This document does not claim that AWS infrastructure or CD is already implemented.
+The earlier [AWS migration audit](../audits/AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md)
+records the pre-hosting state when AWS infrastructure and CD had yet to be
+defined. The backend ADR and implementation now specify the demonstration
+topology and delivery path. Production topology, frontend hosting, durable
+persistence, secrets integration, and operational readiness remain future work.
 
 ## 10. Security, trust, and observability
 
@@ -280,21 +315,59 @@ LLM does not establish engineering value or novelty.
 
 ## 12. Current state and target-state boundary
 
-Confirmed repository evidence includes the Favorita governed source record, leakage-safe feature contracts, exact 16-day forecast horizon, redesigned four-fold expanding-window contract, executable validation, bounded smoke evidence, completed Contextual-versus-Time-Aware comparison, paired Optuna tuning with Trial 0 frozen as the shared final configuration, the completed SCRUM-19 protected final-holdout evaluation, and real-model bundle/load-only/FastAPI/Docker validation. The final evidence at `artifacts/evaluation/favorita_scrum_19_final_holdout/` selects Time-Aware LightGBM as the forecasting approach; it does not establish deployment readiness. Fold 4, the largest approved canonical fold, used 313,475,735 training rows, 1,672,872 validation rows, an approximately 2.6 GiB training Parquet, approximately 26 minutes elapsed time, approximately 34.7 GiB peak process RAM, zero swap, and the unchanged LightGBM adapter on a 64 GB CPU machine.
+Implementation paths and linked evidence were reviewed against baseline
+`0c2beb00ad39de8c892471b387341a08ecc64374` on 10 December 2026.
+
+| State | Evidence and boundary |
+|---|---|
+| Implemented forecasting | Governed Favorita features, temporal validation, training, evaluation, and bundle tooling live under [pipelines/](../../pipelines/). The [FastAPI composition](../../app/main.py) loads the configured native bundle at startup, validates model-ready rows at `POST /api/v1/forecast`, and returns point predictions in request order. It exposes health, readiness, OpenAPI, and Prometheus metrics. |
+| Implemented offline uncertainty | The [offline interval evaluator](../forecasting/favorita/FAVORITA_FORECAST_UNCERTAINTY.md) uses eligible earlier residuals. Synthetic checks cover the evaluation contract. Empirical interval coverage and widths await separately authorized real-data evaluation. |
+| Frontend baseline | [Next.js pages](../../ui/src/app/) exist. The legacy chat page calls `/agents/workflow/run`, which the current backend does not serve. The source supports a frontend baseline only. |
+| Bounded validation | The [real-model inference record](../validation/FAVORITA_REAL_MODEL_INFERENCE_VALIDATION.md) reports direct predictor, host API, and Docker parity within the recorded tolerance for one selected bundle. The [Docker record](../validation/FAVORITA_DOCKER_LOCAL_SERVING.md) describes its local test boundary. These checks were reviewed as records. |
+| Deployment definitions | Backend container, AWS Terraform and CD definitions, and local Kubernetes, Prometheus, and Grafana assets are present. AWS CloudWatch telemetry and a deployable backend service are defined. See [Section 9](#9-aws-target-and-delivery-architecture). |
+| Historical deployment | [HTTPS promotion PR #127](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/pull/127) records an issued ACM certificate, completed Terraform apply and no-change post-apply plan, HTTP 301, and HTTPS 200 for health, readiness, and docs. The current running revision, route responses, availability, and sustained operation remain unverified. |
+| Approved V2 target | Governed retrieval with Pinecone, evaluated generation, LangGraph stages, deterministic policy, durable identity, human approvals, workflow and audit persistence, inventory-risk analytics, and bounded external evidence and MCP tools. These require separate implementation and validation. |
+
+The recorded forecasting comparison used leakage-safe feature contracts, an
+exact 16-day horizon, and the approved four-fold expanding-window design.
+Contextual versus Time-Aware LightGBM, paired Optuna tuning with Trial 0 frozen
+as the shared final configuration, and the completed SCRUM-19 protected final
+holdout are preserved. The recorded result at
+`artifacts/evaluation/favorita_scrum_19_final_holdout/` selects Time-Aware
+LightGBM. The recorded comparison supports the forecasting model selection
+within its evaluation scope. Deployment readiness requires separate evidence.
+Fold 4, the largest approved canonical fold, used 313,475,735 training
+rows, 1,672,872 validation rows, an approximately 2.6 GiB training Parquet,
+approximately 26 minutes elapsed time, approximately 34.7 GiB peak process RAM,
+zero swap, and the unchanged LightGBM adapter on a 64 GB CPU machine.
 
 The following remain target work unless separately evidenced:
 
-- real-data uncertainty execution and empirical interval reporting under separate approval; the [offline implementation](../forecasting/favorita/FAVORITA_FORECAST_UNCERTAINTY.md) and synthetic checks do not establish real-data coverage or width;
+- real-data uncertainty execution and empirical interval reporting under separate approval;
 - optional sensitivity execution under separate approval;
-- governed publication and promotion of the immutable Time-Aware LightGBM bundle through Amazon S3 and AWS serving;
+- revision-specific verification of the AWS serving bundle and future artifact promotion under the existing version and checksum contract;
 - governed production RAG and approved corpus;
 - durable identity, HITL, workflow, and audit persistence;
 - controlled enterprise/MCP integrations;
-- AWS infrastructure, GitHub Actions CD, and live operations.
+- integrated frontend delivery, evaluated inventory-risk workflows, production controls, sustained operations, and recovery validation.
+
+### Identity migration follow-ups
+
+Each area requires separate scope and approval before implementation. The
+listed checks establish which consumers need a compatibility or rollback plan.
+
+| Area | Follow-up and compatibility checks |
+| --- | --- |
+| Frontend branding and retired workflows | Update legacy labels in the [home page](../../ui/src/app/page.tsx) and [chat page](../../ui/src/app/chat/page.tsx). Decide how to retire or replace the control that calls `/agents/workflow/run`. Verify navigation and fallback behavior against the supported API. |
+| Application and runtime identifiers | Inventory user-facing and machine-consumed names, including the default API title in [runtime settings](../../app/core/config.py). Identify consumers and verify compatibility before renaming identifiers used by clients or deployment tooling. |
+| Python package and environment variables | Assess the distribution name in [package metadata](../../pyproject.toml) and legacy variables such as `EDIP_FAVORITA_MODEL_BUNDLE_PATH` in [runtime settings](../../app/core/config.py). Define migration and rollback behavior for existing installs, images, and configurations. |
+| Monitoring and observability | Map the `edip_` [metric names](../../app/core/monitoring.py) to dashboard queries, alert rules, and runbooks. Verify that queries and alerts work through any transition. |
+| CI/CD identity | Inventory required checks, workflow names, concurrency groups, environment references, and old document paths in [release-policy test fixtures](../../.github/scripts/test_release_policy.py). Verify effective GitHub bindings before changing configured names. See the [CI routing record](../PR_CI.md). |
+| AWS, Docker, Kubernetes, and Terraform resources | Inventory resource names, image references, deployment manifests, Terraform addresses and state, and external bindings. Verify GitHub OIDC subject compatibility before migrating trust bindings. Assess replacement and downtime risks and define recovery steps before authorizing changes. Start from the [AWS hosting configuration](../../infra/terraform/aws/README.md) and [deployment runbook](../deployment/ADIP_BACKEND_FIRST.md). |
 
 ## 13. Historical transition
 
-EDIP began as a broad engineering prototype. Legacy synthetic retail, event-streaming, and orchestration demonstrations, including Kafka and Airflow assets, were removed through bounded cleanup. The project then established the real-data Favorita foundation and moved to the current evidence-based architecture, governance, temporal-validation, and forecasting direction.
+The project began as the Enterprise Decision Intelligence Platform (EDIP) engineering prototype. Legacy synthetic retail, event-streaming, and orchestration demonstrations, including Kafka and Airflow assets, were removed through bounded cleanup. The project then established the real-data Favorita foundation and moved to the current evidence-based architecture, governance, temporal-validation, and forecasting direction.
 
 This short transition explains provenance without making old implementation details the active roadmap or current project-management model.
 

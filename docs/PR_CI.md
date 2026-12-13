@@ -1,4 +1,4 @@
-# EDIP pull-request CI orchestration
+# Vora ADIP pull-request CI orchestration
 
 > **Issue #141 follow-up:** The formatter/type-error counts below describe the
 > earlier implementation snapshot. The local Python quality baseline has since
@@ -8,9 +8,9 @@
 > maintained in [pyproject.toml](../pyproject.toml). CI gate behavior is unchanged:
 > MyPy remains advisory, and formatting is not a required CI check.
 
-`pr-gate.yml` is the only PR-triggered CI workflow. It targets `dev` and `main` and calls the three focused specialist workflows through `workflow_call`. The stable required check is **EDIP PR Quality Gate**.
+`pr-gate.yml` is the only PR-triggered CI workflow. It targets `dev` and `main` and calls the three focused specialist workflows through `workflow_call`. The configured workflow name is **EDIP PR CI** and its aggregate job is **EDIP PR Quality Gate**. Treat both names as compatibility identifiers and verify required-check bindings before any migration.
 
-## Files changed
+## Original orchestration change
 
 - `.github/workflows/pr-gate.yml`: PR trigger, concurrency, change detection, reusable workflow calls, and final required gate.
 - `.github/workflows/integration-ci.yml`: reusable Python CI, unchanged manifest install and blocking lint/tests, advisory MyPy with visible failure reporting.
@@ -52,11 +52,20 @@ Within Terraform CI, AWS plan still depends on AWS static validation. Local Kube
 
 Exact policy:
 
-- Infrastructure: `infra/**`, `.github/workflows/terraform-ci.yml`, and `.github/workflows/terraform-apply.yml` select Terraform, without selecting Python or Docker on their own.
+- Infrastructure: `infra/**`, `.github/workflows/terraform-ci.yml`, `.github/workflows/terraform-apply.yml`, and `.github/workflows/release-orchestrator.yml` select Terraform on their own.
 - Routing controls: `.github/workflows/pr-gate.yml`, `.github/scripts/pr_gate.py`, and `.github/scripts/test_pr_gate.py` select all specialists because these files also control Terraform execution.
 - Documentation skips: `docs/**`, root `README.md`, `LICENSE`, and `LICENSE.md`. Infrastructure documentation under `infra/**` retains infrastructure validation.
 - Everything else conservatively selects Application CI and Docker. This covers Python source/tests, `pyproject.toml`, Docker inputs, specialist application/Docker workflow files, and future unknown paths. It may run Docker unnecessarily for test-only or frontend-only changes; that is deliberate until narrower ownership is defined.
 - Mixed paths combine their required checks.
+
+For Issue #157, `AGENTS.md` and `CONTRIBUTING.md` select Application CI and
+Docker. The AWS foundation and bootstrap READMEs select Terraform. The remaining
+documentation paths, including both sides of the four renames, select no
+specialist on their own. Application CI invokes broad unit and integration
+suites that can fit LightGBM. Terraform's AWS plan is conditional on a
+same-repository PR and `AWS_TERRAFORM_AUTOMATION_ENABLED=true`. Assess the
+effective gates and obtain the required authorization before opening a PR
+that selects these jobs.
 
 Detection uses a full checkout and `git diff base...head` against event SHAs. NUL-separated filenames handle whitespace safely. `--no-renames` includes both the removed and added paths, so moving infrastructure into docs cannot bypass validation. Detection is local rather than using a potentially truncated file-list API. There are no workflow-level PR path filters that could prevent the stable final check from appearing.
 
@@ -64,9 +73,16 @@ The gate allows `skipped` only for an unselected specialist. Failure, cancellati
 
 ## MyPy transition
 
-MyPy runs as `mypy`, using the existing `pyproject.toml` scope (`app` and `pipelines`). Its step alone uses `continue-on-error: true`. A failed outcome emits a warning and a job-summary explanation, while the complete diagnostics remain in the step log. Ruff, dependency installation, unit tests, and integration tests remain blocking.
+MyPy runs as `mypy`, using the scope in [pyproject.toml](../pyproject.toml), which
+includes tests. Its step alone uses `continue-on-error: true`. A failed outcome
+emits a warning and a job-summary explanation, while the complete diagnostics
+remain in the step log. Ruff, dependency installation, unit tests, and
+integration tests remain blocking.
 
-The known baseline is 61 MyPy errors; making it required now would block otherwise valid PRs. This advisory period also allows new type errors, so it is temporary, not a regression guarantee. In separately scoped work, fix the baseline and required stubs without blanket suppression, demonstrate a clean run, then remove `continue-on-error` and the advisory wording. A count-based error budget is intentionally avoided because unchanged counts can hide new errors. The 28 existing formatter findings remain outside this task; no formatting gate is added.
+The original orchestration snapshot recorded 61 MyPy errors and 28 formatter
+findings. Issue #141 addressed the local quality baseline. Making MyPy blocking
+requires a separately reviewed CI change and evidence from the configured CI
+environment.
 
 ## AWS and deployment boundaries
 
@@ -92,6 +108,16 @@ roots remain covered. Documentation inside a retained deployable prefix, such as
 to `pyproject.toml` also still match; separating those from runtime dependency changes
 requires a separately reviewed content-aware policy.
 
+The AWS foundation and bootstrap README edits in Issue #157 match the release
+prefixes `infra/terraform/aws/**` and `infra/terraform/aws-bootstrap/**`. A push
+to `main` carrying either edit can start **EDIP Release Orchestrator**. The workflow uses the
+`edip-production-release` concurrency group and calls `terraform-apply.yml`
+(concurrency group `terraform-production`) for plan and environment-bound
+saved-plan apply. If hosting is enabled and Terraform succeeds, it calls
+`application-deploy.yml` for the backend release. **EDIP Release Gate** aggregates
+the required results. PR runs use the separate
+`pr-ci-${{ github.event.pull_request.number }}` group.
+
 `.github/scripts/test_release_policy.py` reads the actual workflow trigger and checks
 documentation-only, deployable, mixed, non-main, and offline-only scenarios. It uses
 the standard library and deliberately supports only the current exact-file and
@@ -109,13 +135,13 @@ Release jobs, permissions, concurrency, environment bindings, and release gates
 remain unchanged. External execution blocks and cloud resources are outside this
 repository-only change; no workflow execution is authorized by this documentation.
 
-## Before and after
+## Historical orchestration rollout
 
 Previously, Python and Docker workflows independently ran on every PR to `dev`/`main`, including docs-only and infra-only PRs. Terraform had its own narrow PR path trigger. There were no duplicate push-triggered PR checks to remove, but no single check aggregated specialist outcomes.
 
 Now one PR workflow routes focused reusable workflows and reports a stable aggregate check. Specialists have no independent PR/push triggers, so calling them does not duplicate their execution. Older in-progress runs from the previous configuration may still appear during rollout.
 
-## Validation
+### Original validation
 
 - All five workflow YAML files parsed successfully; checked with YAML BaseLoader to preserve the `on` key.
 - Official actionlint v1.7.12: passed for all workflows; downloaded to `/tmp` and verified against its published SHA-256.
@@ -128,7 +154,7 @@ Now one PR workflow routes focused reusable workflows and reports a stable aggre
 
 These are local policy and syntax checks. No GitHub-hosted PR workflow, AWS plan, or production apply was executed. First-run reusable-workflow status propagation and the repository's live branch-protection configuration still need verification in GitHub.
 
-## Rollout and handoff
+### Original handoff
 
 Current branch: `chore/cicd-orchestration-foundation`. No commit, push, merge, branch change, or branch-protection mutation was performed.
 

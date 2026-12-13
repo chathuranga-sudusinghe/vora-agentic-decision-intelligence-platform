@@ -5,12 +5,12 @@
   Applied AI · Demand Forecasting · Decision Intelligence
 </p>
 
-Vora ADIP is a demand-forecasting and inventory decision-support engineering
-project. Its current baseline covers governed retail forecasting, a load-only
-FastAPI forecast endpoint, a Next.js frontend baseline, and offline uncertainty
-evaluation. The approved V2 design extends this foundation to evidence-grounded
-workflows and human oversight. Historical records and runtime identifiers may
-use the former Enterprise Decision Intelligence Platform (EDIP) name.
+Vora Agentic Decision Intelligence Platform (Vora ADIP) is a
+demand-forecasting and inventory decision-support engineering project. Its current
+baseline covers governed retail forecasting, a load-only FastAPI forecast
+endpoint, a Next.js frontend baseline, and offline uncertainty evaluation. The
+approved V2 design extends this foundation to evidence-grounded workflows and
+human oversight.
 
 ## Contents
 
@@ -22,7 +22,7 @@ use the former Enterprise Decision Intelligence Platform (EDIP) name.
 - [Technology stack and repository layout](#technology-stack-and-repository-layout)
 - [Local setup](#local-setup)
 - [Current limitations](#current-limitations), [roadmap](#roadmap), and [documentation](#documentation)
-- [AI Usage](#ai-usage), [About Vora](#about-vora), [Contributing](#contributing), and [License](#license)
+- [About Vora](#about-vora), [Contributing](#contributing), and [License](#license)
 
 ## Overview
 
@@ -35,6 +35,7 @@ abstain, or authorize an action.
 | Implemented | Favorita feature, training, and evaluation pipelines, load-only point forecast API, offline interval evaluator, and a Next.js frontend baseline. |
 | Bounded validation | Historical checks covered local serving consistency for one selected bundle and the offline interval contract with synthetic inputs. |
 | Deployment definitions | Docker, Terraform, GitHub Actions, and monitoring assets define delivery and demonstration hosting. The current deployed revision and availability require separate evidence. |
+| Historical deployment | The [HTTPS promotion record](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/pull/127) reports a successful Terraform apply and bounded endpoint checks. |
 | Approved V2 target | Governed retrieval, stateful orchestration, deterministic safety, human approval, bounded enterprise tools, and durable audit records. |
 | Future implementation | Integrated decision workspaces, inventory-risk evaluation, V2 controls, and the validation needed for production readiness. |
 
@@ -92,7 +93,7 @@ flowchart LR
     Tools --> Audit
 ```
 
-The [V2 flagship architecture plan](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
+The [V2 flagship architecture plan](docs/architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
 sets the capability boundaries. Its evidence path calls for source approval,
 tenant filtering, provenance, freshness, citation checks, and abstention.
 Internal facts and external evidence keep separate provenance for benchmarking.
@@ -146,8 +147,8 @@ and [uncertainty methodology](docs/forecasting/favorita/FAVORITA_FORECAST_UNCERT
 
 ## AWS deployment and CI/CD
 
-The [backend hosting ADR](docs/architecture/ADR_EDIP_MINIMUM_AWS_HOSTING.md) and
-[deployment runbook](docs/deployment/EDIP_BACKEND_FIRST.md) describe the
+The [backend hosting ADR](docs/architecture/ADR_ADIP_MINIMUM_AWS_HOSTING.md) and
+[deployment runbook](docs/deployment/ADIP_BACKEND_FIRST.md) describe the
 backend-first demonstration topology. The tracked HTTPS Application Load
 Balancer (ALB) permits GET and HEAD on `/health`, `/ready`, `/docs`, and
 `/openapi.json`. Forecast and metrics requests through that listener are denied.
@@ -155,20 +156,19 @@ Amazon ECS on Fargate, Amazon ECR, versioned S3 model artifacts, and Amazon
 CloudWatch form the deployment design. The runbook records earlier deployment
 work. Current operational state requires revision-specific evidence.
 
-[PR CI](.github/workflows/pr-gate.yml) routes application, Docker, and Terraform
-checks by changed path. The
-[release orchestrator](.github/workflows/release-orchestrator.yml) defines the
+[PR CI](docs/PR_CI.md) routes application, Docker, and Terraform checks by
+changed path. The [release orchestrator](.github/workflows/release-orchestrator.yml) defines the
 `main` release path with protected infrastructure and application workflows.
 Model-artifact access, image publication, and live operations require the
 applicable approvals. See the
-[AWS migration audit](docs/audits/EDIP_AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md)
+[AWS migration audit](docs/audits/AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md)
 for the delivery history and limitations.
 
 ## Testing and evaluation
 
 | Evidence | Verified boundary |
 | --- | --- |
-| [Forecasting baseline](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md#12-current-state-and-target-state-boundary) | The Contextual versus Time-Aware comparison, paired tuning, and protected final-holdout evaluation are recorded engineering evidence. The recorded selection is Time-Aware LightGBM. |
+| [Forecasting baseline](docs/architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md#12-current-state-and-target-state-boundary) | The Contextual versus Time-Aware comparison, paired tuning, and protected final-holdout evaluation are recorded engineering evidence. The recorded selection is Time-Aware LightGBM. |
 | [Real-model inference record](docs/validation/FAVORITA_REAL_MODEL_INFERENCE_VALIDATION.md) | Direct predictor, host API, and Docker predictions matched within the recorded tolerance and preserved request order for the selected bundle. This is historical serving-correctness evidence. |
 | [Offline uncertainty validation](docs/forecasting/favorita/FAVORITA_FORECAST_UNCERTAINTY.md) | Synthetic cases cover temporal isolation, clipping, coverage and width arithmetic, aggregation, and artifact validation. |
 | [Project audit and test records](docs/audits/) | Record individual checks and limitations. A current full-suite result, integrated decision workflow, and production readiness remain unestablished. |
@@ -200,7 +200,8 @@ and run `python -m pip install -e ".[dev]"`. Runtime-only installs use
 `python -m pip install .`. Editable installs preserve repository-relative
 pipeline paths. Installed wheels outside the checkout can use
 `EDIP_FAVORITA_SOURCE_PATH`, `EDIP_ARTIFACT_ROOT`, and
-`EDIP_FAVORITA_MODEL_BUNDLE_PATH` for absolute paths.
+`EDIP_FAVORITA_MODEL_BUNDLE_PATH` for absolute paths. These names remain part of
+the runtime configuration contract for existing installations.
 
 Startup requires an authorized, compatible Favorita bundle at the configured
 path. Follow the [inference validation record](docs/validation/FAVORITA_REAL_MODEL_INFERENCE_VALIDATION.md)
@@ -262,12 +263,12 @@ The initial architecture is a capability-oriented FastAPI modular monolith.
 Online retrieval and workflows will use capability modules as their contracts
 stabilize. Kafka and Airflow require a demonstrated operational need.
 Kubernetes remains optional engineering evidence. See the
-[phased architecture plan](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md).
+[phased architecture plan](docs/architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md).
 
 ## Documentation
 
-- [Engineering delivery workflow](docs/governance/EDIP_ENGINEERING_DELIVERY_WORKFLOW.md)
-- [V2 flagship architecture and acceptance gates](docs/architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
+- [Engineering delivery workflow](docs/governance/ADIP_ENGINEERING_DELIVERY_WORKFLOW.md)
+- [V2 flagship architecture and acceptance gates](docs/architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
 - [Favorita dataset governance](docs/governance/FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md)
 - [Forecasting and uncertainty contracts](docs/forecasting/favorita/)
 - [Architecture decisions](docs/architecture/) and [engineering audits](docs/audits/)
@@ -275,14 +276,8 @@ Kubernetes remains optional engineering evidence. See the
 
 The [Enterprise AI/ML Engineering Framework](https://github.com/chathuranga-sudusinghe/enterprise-ai-ml-engineering-framework)
 provides the evidence lifecycle from problem definition through maintenance.
-The [delivery workflow](docs/governance/EDIP_ENGINEERING_DELIVERY_WORKFLOW.md)
+The [delivery workflow](docs/governance/ADIP_ENGINEERING_DELIVERY_WORKFLOW.md)
 records decisions, approval boundaries, validation, and outcomes.
-
-## AI Usage
-
-AI-assisted development may support drafting, review, tests, and documentation.
-Technical correctness, security, evidence quality, licensing, and acceptance
-remain subject to human verification under [AGENTS.md](AGENTS.md).
 
 ## About Vora
 

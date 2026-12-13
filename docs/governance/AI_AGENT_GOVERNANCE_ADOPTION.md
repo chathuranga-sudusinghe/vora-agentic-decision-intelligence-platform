@@ -1,10 +1,10 @@
-# EDIP AI Agent Governance Framework adoption
+# Vora ADIP AI Agent Governance Framework adoption
 
 Status: candidate for independent review and Owner acceptance. This records the
-first restructuring work item under [issue #147](https://github.com/chathuranga-sudusinghe/enterprise-decision-intelligence-platform-edip/issues/147).
+first restructuring work item under [issue #147](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/147).
 The existing issue was approved for reuse in the restructuring discussion. Its
 tracker description records the SAP feasibility scope. The governance step and
-review correction scope are recorded in the [approval comment on #147](https://github.com/chathuranga-sudusinghe/enterprise-decision-intelligence-platform-edip/issues/147#issuecomment-7453824506).
+review correction scope are recorded in the [approval comment on #147](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/147#issuecomment-7453824506).
 Use `Refs #147` so the SAP feasibility work remains open. The pull request
 template was excluded from the initial adoption PR. The subsequent template
 cleanup uses [contribution guidance](../../CONTRIBUTING.md#fork-branch-and-pull-request-workflow)
@@ -21,19 +21,19 @@ that information before accepting the adoption.
 - EDIP baseline: `c02c9be4e6282c1ab6ab21fb98087cd999f55cde` on a clean
   `docs/issue-147-edip-restructure` before editing. No prior EDIP adoption pin
   was found. The separate engineering lifecycle remains defined in the
-  [delivery workflow](EDIP_ENGINEERING_DELIVERY_WORKFLOW.md).
+  [delivery workflow](ADIP_ENGINEERING_DELIVERY_WORKFLOW.md).
 - `dev` is the GitHub default and integration branch. Ordinary PRs target
   `dev`. `main` receives separately approved release PRs from `dev`. Releases
   and Git mutations are Owner-operated. Branch protection, merge settings,
   and automatic issue-closure behavior require separate verification.
 - Apply standard engineering, production, sensitive-data, and scientific
   research safeguards to the relevant paths. Use the [project configuration](../../pyproject.toml),
-  [V2 architecture](../architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md), and
+  [V2 architecture](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md), and
   [Favorita governance record](FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md)
   for the stack, supported checks, data lineage, and protected evaluation boundaries.
 - Preserve the approved Python layout. The Owner tags the exact approved release
   commit and merges a reviewed `main` → `dev` sync before the next release PR.
-- EDIP-specific branch deviation from core §§5.3 and 5.5: release-only `main`
+- Vora ADIP branch deviation from core §§5.3 and 5.5: release-only `main`
   excludes direct hotfix PRs. Route urgent fixes through `dev` and a separately
   approved release. Issue writes stay Owner-operated while no constrained path
   is verified.
@@ -44,7 +44,7 @@ The [pinned governance core](https://github.com/chathuranga-sudusinghe/ai-agent-
 supplies consultation detail. The [root instructions](../../AGENTS.md) state
 the operational safeguards. Read the applicable procedure before the action.
 
-| Core | Applicability and EDIP location |
+| Core | Applicability and Vora ADIP location |
 | --- | --- |
 | §§1–4 | Common. Purpose and authority, issue-first workflow, implementation, and validation cover precedence, scope, separate approvals, evidence, and review. |
 | §5 | Common. Git, GitHub, and release boundaries and delivery workflow §7 cover branch roles, Owner operations, staged-content safeguards, accidental restricted operations, and issue closure. The profile records the hotfix deviation. The §5.7 agent issue-write exception is inactive. Epic and trunk workflows are outside the selected branch strategy. |
@@ -104,7 +104,7 @@ acceptance. CI changes were excluded from the approved documentation correction.
 
 ### Python dependency locking
 
-The [governance approval on #147](https://github.com/chathuranga-sudusinghe/enterprise-decision-intelligence-platform-edip/issues/147#issuecomment-7453824506)
+The [governance approval on #147](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/147#issuecomment-7453824506)
 records the original documentation scope. In the same restructuring discussion,
 the Owner subsequently directed that `uv.lock` be included and supplied the
 successful generation output. The lockfile and local setup guidance are part of

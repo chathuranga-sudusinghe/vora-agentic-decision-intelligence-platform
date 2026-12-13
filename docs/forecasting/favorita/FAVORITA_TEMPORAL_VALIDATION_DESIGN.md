@@ -23,7 +23,7 @@ Related authorities:
 - [Favorita Forecasting Experiment Design](FAVORITA_FORECASTING_EXPERIMENT_DESIGN.md);
 - [Favorita Temporal Validation Contract](FAVORITA_TEMPORAL_VALIDATION_CONTRACT.md);
 - [Favorita Forecasting Evaluation Metric Contract](FAVORITA_FORECASTING_EVALUATION_METRICS.md); and
-- [EDIP Architecture Plan](../../architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md).
+- [Vora ADIP Architecture Plan](../../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md).
 
 ## 2. Fixed forecast and data decisions
 
@@ -56,7 +56,7 @@ All four canonical Proposed Time-Aware LightGBM folds have been materialized and
 
 ## 4. Validation method
 
-EDIP uses expanding-window backtesting. Training targets begin on `2017-01-01` and the eligible history grows through each fold origin, while each validation window remains 16 calendar days. This preserves temporal order and prevents future-label leakage.
+Vora ADIP uses expanding-window backtesting. Training targets begin on `2017-01-01` and the eligible history grows through each fold origin, while each validation window remains 16 calendar days. This preserves temporal order and prevents future-label leakage.
 
 All four folds are canonical and complete for the Proposed Time-Aware LightGBM. This four-fold design is the common experimental framework for the SCRUM-18 Contextual LightGBM versus Proposed Time-Aware LightGBM comparison; each comparator must use the same fold boundaries, training scope per fold, horizons, and holdout separation.
 
