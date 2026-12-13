@@ -1,14 +1,14 @@
 # ADR: SAP S/4HANA read-only inventory exception pilot
 
 - Status: proposed for review, 2026-12-06.
-- Work item: [GitHub issue #147](https://github.com/chathuranga-sudusinghe/enterprise-decision-intelligence-platform-edip/issues/147).
+- Work item: [GitHub issue #147](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/147).
 - Review checkpoint: before fixture implementation or the first use of SAP data, whichever is earlier.
 - Approval: the feasibility assessment is in scope. This proposed design, any implementation, and any SAP data access require separate decisions.
 
 ## Context and proposed decision
 
-EDIP needs to establish whether a planner can verify and review an inventory
-exception against ERP evidence. The [V2 architecture](EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
+Vora ADIP needs to establish whether a planner can verify and review an inventory
+exception against ERP evidence. The [V2 architecture](ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md)
 calls for deterministic inventory analytics and governed integrations. The existing
 Favorita forecast evaluates retail sales and supplies no SAP on-hand stock evidence.
 Preserve the [Favorita data and evaluation boundaries](../governance/FAVORITA_DATASET_SOURCE_AND_GOVERNANCE.md).
@@ -126,7 +126,7 @@ They exclude access procurement, security review, and organizational lead time.
 
 | Path | What it establishes | Indicative effort and dependencies |
 | --- | --- | --- |
-| Existing SAP planner workflow | Baseline decisions and review effort in F1595 and the current planner process. | No EDIP build. A planner and existing SAP access are needed for a measured baseline. |
+| Existing SAP planner workflow | Baseline decisions and review effort in F1595 and the current planner process. | No Vora ADIP build. A planner and existing SAP access are needed for a measured baseline. |
 | Synthetic fixtures | Contract, deterministic calculations, and abstention behavior. | Roughly half to one engineer-day for a later fixture implementation and review. No external service cost assumed. |
 | Authorized F1595 export | First real comparison of stock scope, units, missing rows, and report totals. | Roughly one to three engineer-days after access and schema agreement, plus planner and SAP admin time. Entitlement and data-handling costs are unverified. |
 | Read-only SAP nonproduction adapter | Tenant authorization, allowed API behavior, freshness, paging, reconciliation, and operational cost. | Several engineer-days for a bounded prototype after tenant provisioning, plus SAP admin and security review. License, gateway, and AWS costs remain unverified. |
@@ -194,7 +194,7 @@ rerun any incomparable or mismatched observation before proceeding. Require
 correct abstention on stale or incomplete fixture cases and zero scope leaks.
 
 For effort, have the pilot coordinator time the same planner reviewing the same
-three cases through the existing SAP flow and the proposed EDIP review output
+three cases through the existing SAP flow and the proposed Vora ADIP review output
 using equivalent, approved evidence. Agree the order before the trial and record
 it as a possible learning effect. Start timing when the planner opens the case
 and stop when its disposition and evidence are recorded. Record elapsed time,
@@ -218,5 +218,5 @@ or the workflow fails the agreed planner-value or cost criteria.
 This proposal supersedes no ADR. It introduces no migration, dependencies,
 deployments, SAP calls, ERP writes, or model work. Any fixture, export, or adapter
 implementation should be scoped and approved through a follow-up issue before
-implementation. The public EDIP demo and existing forecasting evidence remain
+implementation. The public Vora ADIP demo and existing forecasting evidence remain
 outside the pilot scope.

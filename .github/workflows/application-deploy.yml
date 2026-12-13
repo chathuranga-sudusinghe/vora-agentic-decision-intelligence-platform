@@ -1,4 +1,4 @@
-name: EDIP Backend Deployment
+name: Vora ADIP Backend Deployment
 
 on:
   workflow_call:
@@ -27,7 +27,7 @@ jobs:
       MODEL_BUCKET: ${{ fromJSON(inputs.deployment).bucket_name }}
     steps:
       - uses: actions/checkout@v4
-      - name: Assume EDIP release role
+      - name: Assume Vora ADIP release role
         uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{ fromJSON(inputs.deployment).release_role_arn }}

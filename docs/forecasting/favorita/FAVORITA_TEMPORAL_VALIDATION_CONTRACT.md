@@ -24,7 +24,7 @@ Related authorities:
 - [Favorita Forecasting Experiment Design](FAVORITA_FORECASTING_EXPERIMENT_DESIGN.md);
 - [Favorita Temporal Validation Design](FAVORITA_TEMPORAL_VALIDATION_DESIGN.md);
 - [Favorita Forecasting Evaluation Metric Contract](FAVORITA_FORECASTING_EVALUATION_METRICS.md); and
-- [EDIP Architecture Plan](../../architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md).
+- [Vora ADIP Architecture Plan](../../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md).
 
 ## 2. Forecast contract
 

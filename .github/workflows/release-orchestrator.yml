@@ -1,4 +1,4 @@
-name: EDIP Release Orchestrator
+name: Vora ADIP Release Orchestrator
 
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
       deployment: ${{ needs.terraform.outputs.deployment }}
 
   release-gate:
-    name: EDIP Release Gate
+    name: Vora ADIP Release Gate
     needs: [terraform, application]
     if: ${{ always() }}
     runs-on: ubuntu-latest
@@ -65,4 +65,4 @@ jobs:
             echo "Backend deployment result: $APPLICATION_RESULT"
             exit 1
           fi
-          echo "EDIP release completed successfully."
+          echo "Vora ADIP release completed successfully."

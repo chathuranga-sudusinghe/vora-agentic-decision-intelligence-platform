@@ -2,7 +2,7 @@
 
 ## Status and engineering scope
 
-The offline implementation is governed by [GitHub Issue #128](https://github.com/chathuranga-sudusinghe/enterprise-decision-intelligence-platform-edip/issues/128). GitHub Issues is the sole active execution-management system. The full selected-candidate backtesting run and real-data uncertainty evaluation each require separate explicit approval; neither has been executed for this issue. No empirical coverage or width results are claimed. The implementation does not publish a model, modify serving, or implement stockout risk, overstock risk, or replenishment.
+The offline implementation is governed by [GitHub Issue #128](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/128). GitHub Issues is the sole active execution-management system. The full selected-candidate backtesting run and real-data uncertainty evaluation each require separate explicit approval; neither has been executed for this issue. No empirical coverage or width results are claimed. The implementation does not publish a model, modify serving, or implement stockout risk, overstock risk, or replenishment.
 
 The engineering objective is to assess whether a deterministic empirical residual layer around the already-selected Time-Aware LightGBM forecasts provides useful 90% prediction intervals under sequential pre-holdout validation.
 

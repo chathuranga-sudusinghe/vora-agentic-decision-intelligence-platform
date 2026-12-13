@@ -10,9 +10,9 @@ Both canonical comparison arms, the shared Trial 0 configuration, and the protec
 
 The forecasting experiment assesses whether adding leakage-safe historical time-series information to a controlled global LightGBM approach improves forecast accuracy and consistency. Its evidence supports the selected forecasting baseline within the evaluated dataset, periods, and feature contracts; it does not establish production readiness.
 
-## 3. Relationship to EDIP
+## 3. Relationship to Vora ADIP
 
-EDIP applies the forecasting baseline within a production-oriented platform for evidence-grounded demand and inventory decisions. RAG, LangGraph orchestration, Human-in-the-Loop approval, deterministic safety, approved external evidence, MCP integration, and enterprise workflows remain target capabilities unless separately evidenced. Their implementation and evaluation require distinct approved scope; the forecasting experiment does not establish their readiness.
+Vora ADIP applies the forecasting baseline within a production-oriented platform for evidence-grounded demand and inventory decisions. RAG, LangGraph orchestration, Human-in-the-Loop approval, deterministic safety, approved external evidence, MCP integration, and enterprise workflows remain target capabilities unless separately evidenced. Their implementation and evaluation require distinct approved scope; the forecasting experiment does not establish their readiness.
 
 ## 4. Evaluation Question
 

@@ -1,16 +1,19 @@
-# ADR: Minimum EDIP backend hosting
+# ADR: Minimum Vora ADIP backend hosting
 
 Status: accepted for implementation, 2026-09-15.
-Scope: bounded EDIP backend demonstration hosting plus its one shared Vora DNS name; no unrelated Vora resource changes.
+Scope: bounded Vora ADIP backend demonstration hosting and its shared Vora DNS record.
 
-Documentation framing was updated under Issue #133. The original decision date,
-hosting controls, resource limits, and technical decisions are preserved; this edit
-does not establish deployment status or authorize infrastructure changes.
+Documentation framing was updated under Issue #133. Issue #157 updated the
+project name and linked the later deployment evidence. The original decision
+date, hosting controls, resource limits, and rationale are preserved.
+Infrastructure changes require separate authorization. See the
+[deployment runbook](../deployment/ADIP_BACKEND_FIRST.md#historical-deployment-evidence)
+for the recorded HTTPS deployment and its verification limits.
 
 ## Decision
 
 Deploy one FastAPI backend task on ECS Fargate behind an internet-facing ALB.
-Use two public subnets in an EDIP VPC, an internet gateway, and task public IPs
+Use two public subnets in the Vora ADIP VPC, an internet gateway, and task public IPs
 for outbound ECR/S3 access. Do not add NAT, a database, frontend service, or
 CloudFront. Task ingress on port 8000 is permitted only from the ALB security group.
 Start with 0.5 vCPU and 1 GiB memory; validate the real model before increasing.
@@ -23,9 +26,9 @@ return 403, including forecast and metrics. CORS is not an authorization control
 Do not submit sensitive data. Authentication remains a prerequisite to exposing
 forecasts.
 
-EDIP owns the DNS-validated ACM certificate and ALB integration. The authoritative
-Route53 zone and the EDIP alias/validation records remain owned by the shared
-`vora-platform-infrastructure` DNS root.
+The Vora ADIP Terraform state owns the DNS-validated ACM certificate and ALB
+integration. The shared `vora-platform-infrastructure` DNS root owns the
+authoritative Route 53 zone and the alias and validation records.
 
 ## Model and image delivery
 
@@ -48,9 +51,10 @@ Terraform also owns a compact CloudWatch operations dashboard and three alarms.
 The dashboard covers ECS CPU/memory plus ALB traffic, latency, 5xx responses and
 target health. Alarms cover sustained 80% ECS CPU, sustained 80% ECS memory and
 unhealthy ALB targets; they intentionally have no notification actions during
-the bounded demonstration phase. These metrics and seven-day container logs support
-operational diagnosis. They do not replace the authoritative EDIP decision audit
-trail for model identity, evaluation inputs, outputs and decision provenance.
+the bounded demonstration phase. These metrics and seven-day container logs
+support operational diagnosis. Governed records must preserve model identity,
+evaluation inputs, outputs, and decision provenance. Durable decision audit
+persistence is a requirement of the [V2 target](ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md#12-current-state-and-target-state-boundary).
 
 Existing protected Terraform plan/apply remains first. A protected reusable
 application workflow builds and pushes to the existing ECR, rolls out ECS,
@@ -67,7 +71,8 @@ provide role/environment/region; no personal-account or long-lived AWS credentia
 Execution role: ECR pull and one log group. Task role: two exact versioned S3
 objects. Release role: this service, task family and two PassRole targets.
 Bootstrap IAM must be reviewed/applied separately before the hosting root.
-Infrastructure IAM uses explicit API actions and EDIP name/tag scoping.
+Infrastructure IAM uses explicit API actions and the existing `edip` resource
+name and tag scope.
 Describe/list APIs and ECR authorization require resource "*"; ARN suffix
 wildcards represent generated resource IDs, never blanket service permissions.
 First-use ECS/ELB service-linked roles may require account administrator creation;
@@ -78,13 +83,16 @@ do not change an existing shared role.
 ALB and public IPv4 addresses have ongoing cost even with zero tasks.
 One task is not highly available. Logs expire after seven days. Model memory,
 startup time and rollback behavior require real deployment evidence.
-No model publication, ECR push, Terraform apply or Git push is authorized by
-implementation alone. The first external deployment remains a separate action.
-The temporary HTTP endpoint is demonstration hosting, not secure public forecasting.
+Model publication, ECR push, Terraform apply, and Git push require separate
+authorization. The original decision scoped the temporary HTTP endpoint to
+demonstration hosting and excluded secure public forecasting. The later HTTPS
+promotion added the listener and redirect documented above. The public routes
+remain scoped to health, readiness, and API documentation.
 
-Alternatives: two services add cost and the UI calls an unimplemented endpoint;
-CloudFront is unnecessary for this explicitly accepted HTTP demo; private tasks
-plus NAT increase idle cost. Keep them deferred until justified.
+The original decision deferred a second service because it would add cost and
+the UI called an unimplemented endpoint. CloudFront was unnecessary for the
+accepted HTTP demonstration. Private tasks with NAT would have increased idle
+cost. These alternatives remain deferred until justified.
 
 ## Validation and rollback
 

@@ -13,13 +13,13 @@
 
 ## 1. Purpose and evidence boundary
 
-This record is the authority for Favorita source identity, access classification, local raw-file evidence, preservation, redistribution, provenance, and permitted-use boundaries in EDIP.
+This record is the authority for Favorita source identity, access classification, local raw-file evidence, preservation, redistribution, provenance, and permitted-use boundaries in Vora ADIP.
 
 It consolidates the original source/governance record and post-download verification. It proves the directly inspected extracted file set and recorded checksums. It does not prove the exact Kaggle access timestamp, archive identity, dataset revision, competition-rules snapshot, institutional approval, research readiness, or production readiness.
 
 Related current records:
 
-- [EDIP Architecture Plan](../architecture/EDIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md);
+- [Vora ADIP Architecture Plan](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md);
 - [Favorita Forecasting Experiment Design](../forecasting/favorita/FAVORITA_FORECASTING_EXPERIMENT_DESIGN.md);
 - [Favorita Temporal Validation Design](../forecasting/favorita/FAVORITA_TEMPORAL_VALIDATION_DESIGN.md); and
 - [Favorita Temporal Validation Contract](../forecasting/favorita/FAVORITA_TEMPORAL_VALIDATION_CONTRACT.md).
@@ -30,19 +30,19 @@ Official source: [Corporacion Favorita Grocery Sales Forecasting](https://www.ka
 
 The source is classified as `real_public_restricted_access`:
 
-- **real:** it contains observed grocery-sales records rather than EDIP-generated synthetic observations;
+- **real:** it contains observed grocery-sales records rather than Vora ADIP-generated synthetic observations;
 - **public:** the competition page is publicly discoverable; and
 - **restricted access:** access and use remain governed by Kaggle competition access and applicable rules.
 
-Public discoverability does not establish an open-data licence or redistribution permission. Neither Kaggle nor Corporacion Favorita is claimed to have reviewed, approved, sponsored, or endorsed EDIP.
+Public discoverability does not establish an open-data licence or redistribution permission. Neither Kaggle nor Corporacion Favorita is claimed to have reviewed, approved, sponsored, or endorsed Vora ADIP.
 
-## 3. Permitted EDIP use
+## 3. Permitted Vora ADIP use
 
 Subject to verified competition rules and applicable governance, the dataset is intended for:
 
 - controlled demand-forecasting evaluation and evidence-grounded decision-intelligence development;
 - reproducible training, validation, and testing;
-- EDIP engineering and governance evidence; and
+- Vora ADIP engineering and governance evidence; and
 - separately approved investigation of forecasting, uncertainty, evidence sufficiency, and Human-in-the-Loop decision support.
 
 This documentation reframing grants no new usage right and does not establish permission for commercial or production data use. Institutional, supervisor, ethics, privacy, retention, or data-owner approvals must be obtained where required.
@@ -130,13 +130,13 @@ Nulls and negative sales are observations, not automatic defects. Their treatmen
 - Transactions reference 54 stores, all covered by `stores.csv`.
 - The observed sales grain is `(date, store_nbr, item_nbr)`.
 
-The source is sparse. An absent store-item-date row is not evidence of zero demand. EDIP must not densify absent rows, manufacture labels, or mix synthetic relationships into real ground truth without a separately approved research design and explicit provenance.
+The source is sparse. An absent store-item-date row is not evidence of zero demand. Vora ADIP must not densify absent rows, manufacture labels, or mix synthetic relationships into real ground truth without a separately approved research design and explicit provenance.
 
 ## 9. Current forecasting linkage
 
 The current forecast target is `unit_sales`. Labelled history ends on `2017-08-15`; the official unlabelled competition test period covers `2017-08-16` through `2017-08-31`, an inclusive 16-day inference window.
 
-EDIP therefore uses an approved maximum direct forecast horizon of 16 days. The redesigned temporal methodology uses four expanding-window validation folds across modeling and evaluation targets from `2017-01-01` through `2017-07-30`. It protects the final labelled holdout with origin `2017-07-30` and dates `2017-07-31` through `2017-08-15`. Earlier eight-fold and superseded four-fold schedules are historical context only.
+Vora ADIP therefore uses an approved maximum direct forecast horizon of 16 days. The redesigned temporal methodology uses four expanding-window validation folds across modeling and evaluation targets from `2017-01-01` through `2017-07-30`. It protects the final labelled holdout with origin `2017-07-30` and dates `2017-07-31` through `2017-08-15`. Earlier eight-fold and superseded four-fold schedules are historical context only.
 
 The model-comparison and hypothesis logic are governed by the linked forecasting experiment design; model-feature definitions are maintained in their dedicated feature and experiment authorities rather than duplicated here. The exact leakage, fold, horizon, and holdout rules are defined in the linked temporal design and contract. Kaggle `test.csv` has no `unit_sales` and is not local metric evidence.
 

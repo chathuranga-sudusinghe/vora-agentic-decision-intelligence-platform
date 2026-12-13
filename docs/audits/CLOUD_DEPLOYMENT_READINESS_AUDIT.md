@@ -1,6 +1,6 @@
-# EDIP Cloud Deployment Readiness Audit
+# Cloud Deployment Readiness Audit
 
-> **Status: superseded historical snapshot.** This audit records repository state and Azure assumptions as observed on 2026-09-04. Its findings are preserved as historical evidence and no longer define the canonical cloud direction. See the [AWS Canonical Cloud Migration Audit](EDIP_AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md) for the active decision and current implementation gaps.
+> **Status: superseded historical snapshot.** All findings, configuration observations, and recommendations below refer to the repository reviewed on 2026-09-04. EDIP was the project name at the time. See the [AWS Canonical Cloud Migration Audit](AWS_CANONICAL_CLOUD_MIGRATION_AUDIT.md) for the later cloud-direction decision and the [Vora ADIP architecture plan](../architecture/ADIP_V2_FLAGSHIP_ARCHITECTURE_PLAN.md) for the current implementation and target boundaries.
 
 Audit date: 2026-09-04  
 Repository branch reviewed: `chore/azure-canonical-cloud-cleanup`  
@@ -15,18 +15,18 @@ Severity definitions used here:
 
 ## 1. Executive summary
 
-EDIP is **not ready to deploy the selected Time-Aware LightGBM forecasting capability**. The repository can build a foundation FastAPI image and has useful local Kubernetes, Prometheus, and Grafana scaffolding, but it does not contain a versioned final model bundle, model loading contract, online feature/input contract, or forecast API route. The current LightGBM adapter can predict only after fitting in the same process, so deploying it as-is would require rebuilding training data and retraining—unacceptable for request-time inference.
+At the audit date, the project was **not ready to deploy the selected Time-Aware LightGBM forecasting capability**. The reviewed revision could build a foundation FastAPI image and included local Kubernetes, Prometheus, and Grafana scaffolding. It lacked a versioned final model bundle, model loading contract, online feature/input contract, and forecast API route. The adapter in that revision could predict only after fitting in the same process, so deployment would have required rebuilding training data and retraining at request time, which the audit judged unacceptable for request-time inference.
 
-The most important production blockers are:
+The audit identified these production blockers:
 
 1. Export and register an immutable Time-Aware model bundle, including the LightGBM booster and all preprocessing state.
 2. Add a load-only inference service and forecast endpoint that never invokes training or research materialization.
 3. Define object-storage retrieval, integrity verification, caching, and readiness behavior for the model bundle and any required inference reference data.
 4. Add production authentication/authorization and HTTPS before exposing business or forecast APIs publicly.
 
-Microsoft Azure is the sole canonical cloud target. The superseded non-Azure infrastructure has been removed; Azure infrastructure and Continuous Deployment remain unimplemented and require a dedicated ADR and task. Research evidence should remain historical; its two machine-absolute source paths should not be silently rewritten.
+Microsoft Azure was the canonical cloud target on 2026-09-04. The reviewed branch had removed superseded non-Azure infrastructure. Azure infrastructure and Continuous Deployment were still unimplemented and required a dedicated ADR and task. The audit called for preserving the two machine-absolute source paths as historical research provenance.
 
-## 2. Current deployment assumptions
+## 2. Deployment assumptions at the audit date
 
 | File | Line or function | Issue | Severity | Deployment impact | Exact recommended fix |
 |---|---|---|---|---|---|
@@ -217,7 +217,7 @@ No debug server flag or hard-coded production API credential was found in tracke
 | Repository-wide CI | Deployment fixtures | No load-only model bundle fixture test exists because the bundle contract is absent. | Critical for forecast release | CI cannot prove that a fresh container can load and predict without training. | Add a tiny synthetic model bundle and contract test; never use the protected holdout or heavy training in CI. |
 | `requirements.txt`, `ui/package-lock.json`, Terraform provider constraints | Dependency definitions | Python versions are exactly pinned and npm has a lockfile; Terraform providers use bounded major versions. | Positive with Medium gap | Reproducibility is reasonable but container base/actions/images are not digest-pinned and Python serving/research deps are mixed. | Add controlled dependency updates, lock/constraints for serving, immutable container references, and automated vulnerability review. |
 
-## 16. Azure canonical deployment notes
+## 16. Azure deployment notes from the reviewed snapshot
 
 | File | Line or function | Issue | Severity | Deployment impact | Exact recommended fix |
 |---|---|---|---|---|---|
@@ -228,7 +228,7 @@ No debug server flag or hard-coded production API credential was found in tracke
 | Repository-wide | Identity and secrets | No Azure Managed Identity or Key Vault integration exists. | High | Artifact and secret access would otherwise invite static credentials. | Assign least-privilege Managed Identity to Container Apps and resolve secrets through Key Vault references. |
 | GitHub Actions | Deployment | CI exists, but no ACR publish or Container Apps revision deployment workflow exists. | High | No governed Azure release path is available. | After the ADR and Terraform exist, add build-once/promote-by-digest GitHub Actions with environment approval, post-deploy readiness, and rollback evidence. |
 
-Application boundaries should remain provider-neutral where practical, but infrastructure is Azure-only. The repository must not reintroduce a parallel production-cloud path without a new authoritative architecture decision.
+At the time, the audit recommended provider-neutral application boundaries where practical, Azure-only infrastructure, and a new authoritative decision before introducing a parallel production-cloud path.
 
 ## 17. Recommended fixes before SCRUM-20
 
@@ -261,11 +261,11 @@ The following items are safe to defer while SCRUM-20 or subsequent application w
 
 Items that may wait for production but **not** for an internet-accessible staging environment are HTTPS, authentication/authorization, non-default credentials, safe CORS, and secret management.
 
-## 19. Final deployment-readiness verdict
+## 19. Deployment-readiness verdict at the audit date
 
-**Verdict: not ready for cloud deployment of the forecasting capability.** The foundation FastAPI service is container-buildable and has basic metrics, health, local Kubernetes, and CI validation. Those are useful assets, but they currently deploy only a health/monitoring shell.
+**Verdict on 2026-09-04: not ready for cloud deployment of the forecasting capability.** The reviewed foundation FastAPI service could be built as a container and had basic metrics, health checks, local Kubernetes assets, and CI validation. Those assets could deploy only a health and monitoring shell.
 
-**Exact blockers to fix now for forecasting deployment:** no serialized/versioned final model; no load path for preprocessing state; no independent inference service or forecast route; no operational feature/input contract; no object-storage delivery/integrity/readiness contract; and no CI proof that inference works from a clean container without training. HTTPS and identity controls are additionally mandatory before public production exposure.
+**Blockers identified on 2026-09-04:** no serialized and versioned final model, load path for preprocessing state, independent inference service or forecast route, operational feature/input contract, object-storage delivery and readiness contract, or CI proof of inference from a clean container without training. The audit also identified HTTPS and identity controls as prerequisites for public production exposure.
 
 **Exact items safe to defer:** historical evidence/notebook path normalization, Compose naming cleanup, shallow settings immutability cleanup, full Azure infrastructure, advanced autoscaling/canary/SLO automation, and production PostgreSQL until it has a real consumer.
 

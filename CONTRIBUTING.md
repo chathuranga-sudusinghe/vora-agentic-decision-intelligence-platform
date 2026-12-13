@@ -66,7 +66,7 @@ with `uv` under approved dependency scope.
 ## Fork, Branch, and Pull Request Workflow
 
 1. Use an authorized checkout of the repository or an approved fork.
-2. After scope approval, create a focused branch from `dev`, such as `docs/issue-130-edip-agent-governance`. Reuse an appropriate existing branch.
+2. After scope approval, create a focused branch from `dev`, such as `docs/issue-157-adip-identity-architecture`. Reuse an appropriate existing branch.
 3. Make the smallest change needed to address the issue.
 4. Run the relevant tests, checks, or documentation validation.
 5. Commit with a clear, concise message.
