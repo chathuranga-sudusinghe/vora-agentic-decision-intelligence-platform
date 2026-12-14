@@ -8,7 +8,81 @@
 > maintained in [pyproject.toml](../../pyproject.toml). CI gate behavior is unchanged:
 > MyPy remains advisory, and formatting is not a required CI check.
 
-`pyproject.toml` is the authoritative Python metadata, dependency, and tool configuration. This change does not alter application/model logic, infrastructure, research evidence, or CI orchestration.
+`pyproject.toml` is the authoritative Python metadata, dependency, and tool configuration.
+
+## Distribution rename under #161
+
+[Increment B](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/161)
+changes the distribution name from `enterprise-decision-intelligence-platform-edip`
+to `vora-adip`. The import packages remain `app` and `pipelines`.
+The version, Python requirement, package discovery, and declared dependencies
+are unchanged. See the [packaging source register](../references.md#python-distribution-rename)
+for the naming, build, install, and lockfile guidance.
+
+### Installation and migration
+
+- Prefer a fresh Python 3.12 environment. For a regular install, build the
+  wheel from the candidate revision, inspect its `METADATA` for
+  `Name: vora-adip`, and install that wheel. For local development, use
+  `python -m pip install -e ".[dev]"` from the candidate checkout.
+- To reuse an existing environment, confirm its interpreter and inspect both
+  distribution names with `python -m pip show`. Uninstall
+  `enterprise-decision-intelligence-platform-edip` before installing the
+  replacement. Both distributions can supply the same import paths.
+  If both are present, use a fresh environment to avoid ambiguous file ownership
+  or files removed by uninstalling one distribution. If the installer cannot
+  remove a legacy install cleanly, rebuild the environment.
+- From outside the checkout, verify that distribution metadata identifies
+  `vora-adip`, the legacy distribution is absent, and the import specifications
+  for `app` and `pipelines` point to the intended install or editable source.
+  Run `python -m pip check` for installed dependency consistency. Keep wheel
+  outputs and generated `.egg-info` metadata outside the committed diff.
+- To roll back, install the pre-rename revision
+  `973907550de04d698215cab22473bb2ae3fae148` with its matching manifest
+  and lockfile in a fresh environment. Confirm the legacy distribution is the
+  only Vora distribution installed and verify both import paths.
+
+### Validation status
+
+The Docker build installs `.` and Application CI installs `.[dev]` from the
+checkout. The repository's PR classifier selects Application and Docker for
+the packaging diff. Application CI includes Owner-only model fitting. Review
+that execution path before opening the PR. A later push to `main` with the
+manifest change matches the configured release workflow path filter.
+
+The lock was regenerated with `uv 0.13.0` against PyPI. The resolver reported
+85 packages and the replacement of the legacy distribution with
+`vora-adip` at version `1.0.0`. Comparing the parsed lock with the pre-rename
+revision showed that all 84 dependency entries and all other lock metadata
+were unchanged. The candidate passed
+`uv --offline --no-cache --no-python-downloads lock --check`.
+
+A Python 3.12 build from the approved source snapshot produced
+`vora_adip-1.0.0-py3-none-any.whl`. Archive inspection verified the
+distribution name, version, Python requirement, development extra, the complete
+`app` and `pipelines` source contents, and the wheel `RECORD` hashes.
+The wheel SHA-256 was
+`5f876fd830c416eec47c5badf8bae6b07fd831b418a8100433f5eb999e65892f`.
+The clean CPython 3.12.3 environment installed the wheel alongside the
+locked runtime dependencies. `uv pip check` passed for all 65 installed
+distributions. The legacy distribution was absent, and `app` and
+`pipelines` resolved under that environment's `site-packages`.
+
+In a separate CPython 3.12.3 environment with the locked `dev` extra, the
+legacy revision was installed in editable mode and uninstalled before
+installing editable `vora-adip`. `uv pip check` passed for all 82 installed
+distributions. The first verification assertion treated every namespace
+search entry as a directory and rejected the Setuptools editable import
+hook for `pipelines`. A read-only check against the same installation
+confirmed editable metadata pointing to the candidate, no legacy
+distribution or import path, and file origins for `app.main` and
+`pipelines.runtime_paths` inside the candidate source. These checks resolved
+the modules without importing them or running application or model code.
+
+## Original packaging modernization record
+
+The following sections preserve the implementation and validation history
+from before the distribution rename.
 
 ## Files changed
 
