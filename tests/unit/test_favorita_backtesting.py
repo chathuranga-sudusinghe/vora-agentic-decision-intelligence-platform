@@ -7,7 +7,7 @@ from typing import cast
 
 import pytest
 
-from pipelines.evaluation.favorita_backtesting import (
+from vora_adip.pipelines.evaluation.favorita_backtesting import (
     BacktestExample,
     FoldModelAdapter,
     ForecastModelInput,
@@ -15,7 +15,7 @@ from pipelines.evaluation.favorita_backtesting import (
     build_approved_fold_datasets,
     run_expanding_window_backtest,
 )
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,

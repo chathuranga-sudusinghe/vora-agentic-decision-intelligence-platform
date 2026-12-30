@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from app.core.logging import configure_logging
+from vora_adip.app.core.logging import configure_logging
 
 
 def test_console_logging_does_not_create_repository_log_directory(

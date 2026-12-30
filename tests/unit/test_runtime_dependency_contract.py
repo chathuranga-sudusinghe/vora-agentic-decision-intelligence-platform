@@ -6,7 +6,7 @@ from langgraph.graph import END, StateGraph
 
 
 def test_app_main_imports() -> None:
-    app_main = import_module("app.main")
+    app_main = import_module("vora_adip.app.main")
 
     assert app_main.app is not None
 

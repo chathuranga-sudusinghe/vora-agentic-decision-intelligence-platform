@@ -11,7 +11,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from pipelines.evaluation import run_favorita_lightgbm_final_holdout as runner
+from vora_adip.pipelines.evaluation import run_favorita_lightgbm_final_holdout as runner
 
 
 def _source(path: Path) -> None:

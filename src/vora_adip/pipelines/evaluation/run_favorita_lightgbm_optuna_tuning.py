@@ -15,7 +15,7 @@ from typing import Any
 
 import optuna
 
-from pipelines.evaluation.favorita_lightgbm_optuna import (
+from vora_adip.pipelines.evaluation.favorita_lightgbm_optuna import (
     EXPERIMENT_NAME,
     EXPERIMENT_VERSION,
     JIRA_ID,
@@ -32,18 +32,18 @@ from pipelines.evaluation.favorita_lightgbm_optuna import (
     validate_paired_parameters,
     validate_tuning_contract,
 )
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,
 )
-from pipelines.evaluation.run_favorita_lightgbm_evaluation import (
+from vora_adip.pipelines.evaluation.run_favorita_lightgbm_evaluation import (
     FavoritaEvaluationRunConfig,
     run_evaluation,
     validate_evaluation_result_output_dir,
 )
-from pipelines.features.favorita_model_ready import resolve_feature_profile
-from pipelines.runtime_paths import (
+from vora_adip.pipelines.features.favorita_model_ready import resolve_feature_profile
+from vora_adip.pipelines.runtime_paths import (
     artifact_path,
     favorita_source_path,
     resolve_cli_path,

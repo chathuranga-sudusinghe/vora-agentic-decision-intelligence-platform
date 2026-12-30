@@ -12,7 +12,7 @@ The local prototype originated under the legacy SCRUM-21 planning label. That la
 
 ## Frozen forecasting candidate
 
-Reuse `FavoritaLightGBMAdapter` and the configuration already frozen in `pipelines/models/favorita_model_bundle.py`. No model comparison, parameter search, candidate replacement, or final-holdout evaluation is part of this work.
+Reuse `FavoritaLightGBMAdapter` and the configuration already frozen in `src/vora_adip/pipelines/models/favorita_model_bundle.py`. No model comparison, parameter search, candidate replacement, or final-holdout evaluation is part of this work.
 
 | Parameter | Value |
 |---|---:|
@@ -121,7 +121,7 @@ The initial uncertainty implementation reads the retained validation predictions
 Run from the repository root in WSL. The following expensive command is prepared for review only; do not execute until approved:
 
 ```bash
-.venv/bin/python -m pipelines.evaluation.run_favorita_selected_candidate_backtesting \
+.venv/bin/python -m vora_adip.pipelines.evaluation.run_favorita_selected_candidate_backtesting \
   --source-path data/processed/favorita_cleaned/favorita_cleaned.parquet \
   --fold-root artifacts/features/favorita_2017_four_fold_time_aware \
   --output-dir artifacts/evaluation/favorita_selected_candidate
@@ -130,7 +130,7 @@ Run from the repository root in WSL. The following expensive command is prepared
 The following real-data uncertainty command also requires separate explicit approval after backtesting succeeds:
 
 ```bash
-.venv/bin/python -m pipelines.evaluation.run_favorita_uncertainty_evaluation \
+.venv/bin/python -m vora_adip.pipelines.evaluation.run_favorita_uncertainty_evaluation \
   --input-dir artifacts/evaluation/favorita_selected_candidate \
   --output-dir artifacts/evaluation/favorita_uncertainty
 ```

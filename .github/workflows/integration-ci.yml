@@ -13,7 +13,6 @@ jobs:
 
     env:
       PYTHONUNBUFFERED: "1"
-      PYTHONPATH: "."
       CI: "true"
       APP_NAME: "EDIP API"
       APP_VERSION: "1.0.0"

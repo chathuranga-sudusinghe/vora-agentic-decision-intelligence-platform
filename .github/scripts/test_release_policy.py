@@ -53,10 +53,13 @@ class ReleasePolicyTests(unittest.TestCase):
 
     def test_deployable_inputs_remain_covered(self) -> None:
         for path in (
-            "app/main.py",
-            "app/core/config.py",
-            "pipelines/runtime_paths.py",
-            "pipelines/models/favorita_bundle_inference.py",
+            "src/vora_adip/__init__.py",
+            "src/vora_adip/app/main.py",
+            "src/vora_adip/app/core/config.py",
+            "src/vora_adip/pipelines/__init__.py",
+            "src/vora_adip/pipelines/runtime_paths.py",
+            "src/vora_adip/pipelines/models/__init__.py",
+            "src/vora_adip/pipelines/models/favorita_bundle_inference.py",
             "Dockerfile",
             ".dockerignore",
             "pyproject.toml",
@@ -74,22 +77,22 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_mixed_changes_still_select_release(self) -> None:
         self.assertTrue(
             selects_release(
-                "main", ("docs/deployment/EDIP_BACKEND_FIRST.md", "app/main.py")
+                "main", ("docs/deployment/EDIP_BACKEND_FIRST.md", "src/vora_adip/app/main.py")
             )
         )
 
     def test_other_branches_do_not_select_release(self) -> None:
         for branch in ("dev", "ci/issue-144-release-trigger-safety", "main-copy"):
             with self.subTest(branch=branch):
-                self.assertFalse(selects_release(branch, ("app/main.py",)))
+                self.assertFalse(selects_release(branch, ("src/vora_adip/app/main.py",)))
 
     def test_offline_and_policy_test_changes_do_not_select_release(self) -> None:
         self.assertFalse(
             selects_release(
                 "main",
                 (
-                    "pipelines/models/favorita_lightgbm.py",
-                    "pipelines/evaluation/favorita_metrics.py",
+                    "src/vora_adip/pipelines/models/favorita_lightgbm.py",
+                    "src/vora_adip/pipelines/evaluation/favorita_metrics.py",
                     ".github/scripts/test_release_policy.py",
                 ),
             )

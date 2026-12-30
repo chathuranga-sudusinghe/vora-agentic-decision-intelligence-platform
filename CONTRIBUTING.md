@@ -55,9 +55,12 @@ are not permission for automated Git or GitHub operations.
 - Run relevant tests and checks before opening a pull request where applicable.
 - Avoid unrelated refactoring or formatting changes in the same pull request.
 
-For a locked local Python environment, install Python 3.12 and run
+For a fresh locked local environment, install Python 3.12, create `.venv` with
+`uv --no-python-downloads venv --python 3.12 --prompt vora-adip .venv`, and run
 `uv --no-python-downloads sync --locked --python 3.12 --extra dev` from the
 repository root as the Owner or under separately approved install scope.
+Activate it with `source .venv/bin/activate` to display `(vora-adip)`. For an
+existing environment, follow the [prompt and reinstall instructions](docs/validation/python-packaging.md#source-layout-migration-under-165).
 Use `uv --offline --no-cache --no-python-downloads lock --check` to verify the
 lock against `pyproject.toml` without network access or Python downloads.
 Keep dependency declarations in `pyproject.toml` and generate lockfile updates

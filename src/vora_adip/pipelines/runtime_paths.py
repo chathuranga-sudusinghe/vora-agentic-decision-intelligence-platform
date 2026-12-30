@@ -5,7 +5,17 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+
+def _source_checkout_root(module_file: Path) -> Path | None:
+    source_dir = module_file.resolve().parent.parent.parent
+    checkout = source_dir.parent
+    if source_dir.name == "src" and (checkout / "pyproject.toml").is_file():
+        return checkout
+    return None
+
+
+SOURCE_CHECKOUT_ROOT = _source_checkout_root(Path(__file__))
+REPOSITORY_ROOT = SOURCE_CHECKOUT_ROOT or Path.cwd()
 
 
 def _configured_path(environment_variable: str, default: Path) -> Path:
@@ -19,7 +29,7 @@ def _configured_path(environment_variable: str, default: Path) -> Path:
 
 
 def resolve_cli_path(value: str | Path) -> Path:
-    """Resolve an explicit CLI path relative to the repository, not the caller CWD."""
+    """Anchor relative paths to the checkout or the installed process's launch directory."""
 
     candidate = Path(value).expanduser()
     if not candidate.is_absolute():

@@ -6,9 +6,9 @@ from datetime import date, timedelta
 
 import pandas as pd
 
-from pipelines.evaluation.favorita_backtesting import BacktestExample
-from pipelines.features.favorita_model_ready import MODEL_FEATURE_COLUMNS
-from pipelines.models.favorita_lightgbm import FavoritaLightGBMAdapter
+from vora_adip.pipelines.evaluation.favorita_backtesting import BacktestExample
+from vora_adip.pipelines.features.favorita_model_ready import MODEL_FEATURE_COLUMNS
+from vora_adip.pipelines.models.favorita_lightgbm import FavoritaLightGBMAdapter
 
 FROZEN_MODEL_PARAMETERS = {
     "learning_rate": 0.02757359293934948,

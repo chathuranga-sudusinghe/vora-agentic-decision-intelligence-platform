@@ -10,6 +10,52 @@
 
 `pyproject.toml` is the authoritative Python metadata, dependency, and tool configuration.
 
+## Source-layout migration under #165
+
+The [namespace migration](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/165)
+keeps the distribution `vora-adip` and places its Python modules under
+`src/vora_adip/`. Use `vora_adip.app.main:app` for Uvicorn and
+`python -m vora_adip.pipelines.<module>` for supported pipeline entry points.
+Editable installs resolve defaults from the checkout and load the checkout's
+`.env` in local development. A wheel install resolves relative paths from the
+process's launch directory and uses environment variables for configuration.
+Offline commands that record Git provenance require the corresponding source
+checkout. When running from a wheel, launch those commands from the matching
+checkout. They check that the packaged Python files recorded in provenance
+match the checkout before recording its Git revision and source hashes.
+
+### Existing local environment
+
+Keep the existing `.venv` directory and deactivate it before editing the prompt.
+Preserve the existing quoting style in `.venv/pyvenv.cfg` when changing its
+`prompt` to `vora-adip`. In `.venv/bin/activate`, use the steps for the tool
+that created the environment:
+
+- For `uv venv`, set `VIRTUAL_ENV_PROMPT="vora-adip"`. The script uses this
+  value when setting `PS1`.
+- For `python -m venv`, replace the literal `(ADIP) ` prefix with
+  `(vora-adip) ` in both the `PS1` and `VIRTUAL_ENV_PROMPT` assignments.
+  Preserve the trailing space and the existing expansion of `PS1`.
+
+Run `source .venv/bin/activate` in Bash and confirm the displayed prompt.
+Refresh the editable installation with the locked development setup when
+authorized. If legacy distribution metadata is present, follow the cleanup
+procedure in the distribution rename record below.
+
+### Verification and rollback
+
+Verify the wheel and the editable install from outside the checkout without
+`PYTHONPATH`. The wheel should identify `vora-adip` and expose `vora_adip`.
+Verify the checkout and wheel path rules with synthetic inputs. Review the
+Docker serving subset and the ECS command as a pair.
+
+The pre-migration baseline is `9540810873906aa654fd893ccf994aee71da171b`.
+To roll back, use that revision with its matching installation and the
+corresponding Docker and ECS entry points. For a previously deployed build,
+restore the matching image digest and task definition together through the
+approved release recovery procedure. To restore the local Bash prompt, reverse
+the prompt edits for the tool that created the environment, then reactivate it.
+
 ## Distribution rename under #161
 
 [Increment B](https://github.com/chathuranga-sudusinghe/vora-agentic-decision-intelligence-platform/issues/161)

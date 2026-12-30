@@ -10,11 +10,11 @@ from typing import Any
 
 import pyarrow.parquet as pq
 
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FORECAST_HORIZONS,
 )
-from pipelines.features.build_favorita_fold_datasets import (
+from vora_adip.pipelines.features.build_favorita_fold_datasets import (
     ALL_FAVORITA_STORES,
     CANONICAL_FOLD_IDS,
     DEFAULT_OUTPUT_DIR,
@@ -29,7 +29,7 @@ from pipelines.features.build_favorita_fold_datasets import (
     selected_approved_folds,
     validate_canonical_fold_output_dir,
 )
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features.favorita_model_ready import (
     TIME_AWARE_FEATURE_PROFILE,
     validate_feature_artifact,
     write_json_atomic,

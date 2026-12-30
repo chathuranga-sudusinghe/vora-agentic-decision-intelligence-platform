@@ -10,15 +10,18 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.core.config import Settings, settings
-from app.core.monitoring import (
+from vora_adip.app.core.config import Settings, settings
+from vora_adip.app.core.monitoring import (
     decrement_http_requests_in_progress,
     increment_http_requests_in_progress,
     metrics_response,
     observe_http_request,
 )
-from app.schemas.forecast import FavoritaForecastRequest, FavoritaForecastResponse
-from pipelines.models.favorita_bundle_inference import (
+from vora_adip.app.schemas.forecast import (
+    FavoritaForecastRequest,
+    FavoritaForecastResponse,
+)
+from vora_adip.pipelines.models.favorita_bundle_inference import (
     FavoritaBundlePredictor,
     FeatureSchemaError,
 )

@@ -20,19 +20,19 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from pipelines.evaluation.favorita_backtesting import (
+from vora_adip.pipelines.evaluation.favorita_backtesting import (
     BacktestExample,
     BacktestResult,
     EvaluationEvidence,
     FoldBacktestResult,
     aggregate_fold_backtest_results,  # noqa: F401
 )
-from pipelines.evaluation.favorita_metrics import (
+from vora_adip.pipelines.evaluation.favorita_metrics import (
     FavoritaMetricAccumulator,
     ForecastMetricResults,
     evaluate_favorita_forecasts,
 )
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,
@@ -41,7 +41,7 @@ from pipelines.evaluation.favorita_temporal_validation import (
     TemporalValidationFold,
     validate_approved_contract,
 )
-from pipelines.features.build_favorita_fold_datasets import (
+from vora_adip.pipelines.features.build_favorita_fold_datasets import (
     CANONICAL_FOLD_IDS,
     CANONICAL_VALIDATION_DESIGN,
     EXECUTION_SCOPE,
@@ -49,16 +49,16 @@ from pipelines.features.build_favorita_fold_datasets import (
     approved_fold_artifact_paths,
     validate_canonical_fold_output_dir,
 )
-from pipelines.features.build_favorita_fold_datasets import (
+from vora_adip.pipelines.features.build_favorita_fold_datasets import (
     CONTEXTUAL_OUTPUT_DIR as CONTEXTUAL_FOLD_OUTPUT_DIR,
 )
-from pipelines.features.build_favorita_fold_datasets import (
+from vora_adip.pipelines.features.build_favorita_fold_datasets import (
     DEFAULT_OUTPUT_DIR as DEFAULT_FOLD_OUTPUT_DIR,
 )
-from pipelines.features.build_favorita_fold_datasets import (
+from vora_adip.pipelines.features.build_favorita_fold_datasets import (
     TIME_AWARE_OUTPUT_DIR as TIME_AWARE_FOLD_OUTPUT_DIR,
 )
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features.favorita_model_ready import (
     MODEL_FEATURE_COLUMNS,
     PARQUET_ROW_GROUP_SIZE,
     ROW_KEY_TARGET_DIGEST_VERSION,
@@ -67,7 +67,7 @@ from pipelines.features.favorita_model_ready import (
     resolve_feature_profile,
     write_json_atomic,
 )
-from pipelines.models.favorita_lightgbm import (
+from vora_adip.pipelines.models.favorita_lightgbm import (
     FEATURE_CONTRACTS,
     LIGHTGBM_PARAMETERS,
     NUM_BOOST_ROUND,
@@ -75,7 +75,7 @@ from pipelines.models.favorita_lightgbm import (
     FavoritaLightGBMAdapter,
     resolve_feature_contract,
 )
-from pipelines.runtime_paths import (
+from vora_adip.pipelines.runtime_paths import (
     artifact_path,
     favorita_source_path,
     resolve_cli_path,

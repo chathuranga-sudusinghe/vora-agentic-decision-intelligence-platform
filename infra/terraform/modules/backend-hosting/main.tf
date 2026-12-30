@@ -240,7 +240,7 @@ resource "aws_ecs_task_definition" "backend" {
     essential              = true
     user                   = "10001"
     readonlyRootFilesystem = true
-    command                = ["python", "-m", "app.core.model_delivery"]
+    command                = ["python", "-m", "vora_adip.app.core.model_delivery"]
     portMappings           = [{ containerPort = 8000, protocol = "tcp" }]
     mountPoints            = [{ sourceVolume = "model", containerPath = "/models", readOnly = false }]
     environment = [for key, value in {

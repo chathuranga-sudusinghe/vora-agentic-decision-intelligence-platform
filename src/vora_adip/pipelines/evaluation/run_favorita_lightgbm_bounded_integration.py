@@ -16,29 +16,29 @@ from typing import Any, Sequence
 
 import numpy as np
 
-from pipelines.evaluation.favorita_metrics import FavoritaMetricAccumulator
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_metrics import FavoritaMetricAccumulator
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,
     TemporalValidationFold,
     derive_target_window,
 )
-from pipelines.evaluation.run_favorita_lightgbm_evaluation import (
+from vora_adip.pipelines.evaluation.run_favorita_lightgbm_evaluation import (
     DEFAULT_FOLD_OUTPUT_DIR,
     _StreamingPredictionWriter,
     _validate_validation_batch,
     _ValidationKeyTracker,
     iter_model_ready_validation_batches,
 )
-from pipelines.evaluation.run_favorita_lightgbm_evaluation import (
+from vora_adip.pipelines.evaluation.run_favorita_lightgbm_evaluation import (
     DEFAULT_OUTPUT_DIR as OFFICIAL_EVALUATION_OUTPUT_DIR,
 )
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features.favorita_model_ready import (
     FeatureBuildConfig,
     materialize_feature_dataset,
     write_json_atomic,
 )
-from pipelines.models.favorita_lightgbm import (
+from vora_adip.pipelines.models.favorita_lightgbm import (
     LIGHTGBM_PARAMETERS,
     NUM_BOOST_ROUND,
     FavoritaLightGBMAdapter,

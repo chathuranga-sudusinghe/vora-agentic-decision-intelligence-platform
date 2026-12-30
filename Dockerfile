@@ -2,7 +2,6 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-ENV PYTHONPATH=/app
 
 WORKDIR /app
 
@@ -13,13 +12,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY pyproject.toml ./
 
-COPY app/ ./app/
-COPY pipelines/runtime_paths.py ./pipelines/
-COPY pipelines/models/favorita_bundle_inference.py ./pipelines/models/
+COPY src/vora_adip/__init__.py ./src/vora_adip/
+COPY src/vora_adip/app/ ./src/vora_adip/app/
+COPY src/vora_adip/pipelines/__init__.py src/vora_adip/pipelines/runtime_paths.py ./src/vora_adip/pipelines/
+COPY src/vora_adip/pipelines/models/__init__.py src/vora_adip/pipelines/models/favorita_bundle_inference.py ./src/vora_adip/pipelines/models/
 
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir . && \
-    rm -rf build *.egg-info
+    rm -rf build src/*.egg-info
 
 EXPOSE 8000
 
@@ -28,4 +28,4 @@ RUN mkdir -p /models && chown 10001:10001 /models
 VOLUME ["/models"]
 USER 10001:10001
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "vora_adip.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

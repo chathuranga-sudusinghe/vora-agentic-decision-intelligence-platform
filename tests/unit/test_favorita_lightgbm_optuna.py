@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pipelines.evaluation.favorita_lightgbm_optuna import (
+from vora_adip.pipelines.evaluation.favorita_lightgbm_optuna import (
     METRIC_NAMES,
     OPTUNA_SEED,
     SEARCH_SPACE,
@@ -12,7 +12,7 @@ from pipelines.evaluation.favorita_lightgbm_optuna import (
     validate_metric_profile,
     validate_tuning_contract,
 )
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,

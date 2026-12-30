@@ -6,11 +6,11 @@ from types import MappingProxyType
 
 import pytest
 
-from pipelines.evaluation.favorita_lightgbm_optuna import (
+from vora_adip.pipelines.evaluation.favorita_lightgbm_optuna import (
     METRIC_NAMES,
     ComputeModeResolution,
 )
-from pipelines.evaluation.run_favorita_lightgbm_optuna_tuning import (
+from vora_adip.pipelines.evaluation.run_favorita_lightgbm_optuna_tuning import (
     TuningRunConfig,
     run_tuning,
 )

@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pipelines.evaluation.favorita_temporal_validation import APPROVED_FOLDS
-from pipelines.evaluation.favorita_uncertainty import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import APPROVED_FOLDS
+from vora_adip.pipelines.evaluation.favorita_uncertainty import (
     demand_residuals,
     interval_metrics,
     prediction_intervals,

@@ -16,8 +16,8 @@ from typing import Any
 import numpy as np
 import pyarrow.parquet as pq
 
-from pipelines.evaluation.favorita_metrics import FavoritaMetricAccumulator
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_metrics import FavoritaMetricAccumulator
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,
@@ -26,14 +26,14 @@ from pipelines.evaluation.favorita_temporal_validation import (
     TemporalValidationFold,
     validate_approved_contract,
 )
-from pipelines.evaluation.run_favorita_lightgbm_evaluation import (
+from vora_adip.pipelines.evaluation.run_favorita_lightgbm_evaluation import (
     _validate_validation_batch,
     _ValidationKeyTracker,
     iter_model_ready_validation_batches,
     validate_evaluation_fold_output_dir,
     validate_evaluation_result_output_dir,
 )
-from pipelines.features.build_favorita_fold_datasets import (
+from vora_adip.pipelines.features.build_favorita_fold_datasets import (
     ALL_FAVORITA_STORES,
     CANONICAL_FOLD_IDS,
     CANONICAL_VALIDATION_DESIGN,
@@ -42,15 +42,15 @@ from pipelines.features.build_favorita_fold_datasets import (
     approved_fold_artifact_paths,
     canonical_training_origins,
 )
-from pipelines.features.build_favorita_fold_datasets import (
+from vora_adip.pipelines.features.build_favorita_fold_datasets import (
     DEFAULT_OUTPUT_DIR as DEFAULT_FOLD_OUTPUT_DIR,
 )
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features.favorita_model_ready import (
     ROW_KEY_TARGET_DIGEST_VERSION,
     resolve_feature_profile,
     write_json_atomic,
 )
-from pipelines.models.favorita_lightgbm import (
+from vora_adip.pipelines.models.favorita_lightgbm import (
     FEATURE_CONTRACTS,
     TIME_AWARE_FEATURE_CONTRACT,
     FavoritaLightGBMAdapter,

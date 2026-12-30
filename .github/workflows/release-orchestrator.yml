@@ -4,9 +4,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "app/**"
-      - "pipelines/runtime_paths.py"
-      - "pipelines/models/favorita_bundle_inference.py"
+      - "src/vora_adip/app/**"
+      - "src/vora_adip/__init__.py"
+      - "src/vora_adip/pipelines/__init__.py"
+      - "src/vora_adip/pipelines/runtime_paths.py"
+      - "src/vora_adip/pipelines/models/__init__.py"
+      - "src/vora_adip/pipelines/models/favorita_bundle_inference.py"
       - "Dockerfile"
       - ".dockerignore"
       - "pyproject.toml"

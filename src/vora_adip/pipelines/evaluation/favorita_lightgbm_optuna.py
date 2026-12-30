@@ -11,13 +11,13 @@ from typing import Literal, Protocol
 import lightgbm as lgb
 import numpy as np
 
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,
     validate_approved_contract,
 )
-from pipelines.models.favorita_lightgbm import LIGHTGBM_PARAMETERS
+from vora_adip.pipelines.models.favorita_lightgbm import LIGHTGBM_PARAMETERS
 
 JIRA_ID = "SCRUM-59"
 EXPERIMENT_NAME = "Shared LightGBM Optuna tuning for Contextual and Time-Aware"

@@ -27,9 +27,9 @@ class PullRequestGateTests(unittest.TestCase):
 
     def test_requested_scenarios(self):
         scenarios = [
-            (["app/main.py"], (True, True, False)),
+            (["src/vora_adip/app/main.py"], (True, True, False)),
             (["infra/terraform/aws/main.tf"], (False, False, True)),
-            (["app/main.py", "infra/terraform/aws/main.tf"], (True, True, True)),
+            (["src/vora_adip/app/main.py", "infra/terraform/aws/main.tf"], (True, True, True)),
             (["docs/architecture.md", "README.md"], (False, False, False)),
         ]
         for paths, expected in scenarios:
@@ -73,7 +73,7 @@ class PullRequestGateTests(unittest.TestCase):
             )
 
     def test_all_required_and_filtered_result_combinations(self):
-        for paths in (["app/main.py"], ["infra/main.tf"], ["docs/a.md"]):
+        for paths in (["src/vora_adip/app/main.py"], ["infra/main.tf"], ["docs/a.md"]):
             selected = classify_paths(paths)
             for results in itertools.product(
                 ("success", "failure", "cancelled", "skipped"), repeat=3
@@ -92,7 +92,7 @@ class PullRequestGateTests(unittest.TestCase):
             needs = self.needs_for(["docs/a.md"])
             needs["changes"]["result"] = result
             self.assertTrue(gate_errors(needs))
-        needs = self.needs_for(["app/main.py"])
+        needs = self.needs_for(["src/vora_adip/app/main.py"])
         del needs["application"]
         self.assertTrue(gate_errors(needs))
         for value in (None, "", "unknown"):
@@ -134,7 +134,7 @@ class PullRequestGateTests(unittest.TestCase):
             )
 
     def test_gate_command_exits_unsuccessfully_for_required_skip(self):
-        needs = self.needs_for(["app/main.py"])
+        needs = self.needs_for(["src/vora_adip/app/main.py"])
         needs["application"]["result"] = "skipped"
         with (
             patch.dict(os.environ, {"NEEDS_JSON": json.dumps(needs)}),

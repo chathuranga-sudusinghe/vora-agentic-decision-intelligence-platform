@@ -7,8 +7,8 @@ import pandas as pd
 import pyarrow.parquet as pq
 import pytest
 
-from pipelines.features import favorita_model_ready as model_ready
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features import favorita_model_ready as model_ready
+from vora_adip.pipelines.features.favorita_model_ready import (
     FEATURE_DEFINITIONS,
     FORBIDDEN_MODEL_COLUMNS,
     FORECAST_HORIZONS,

@@ -16,41 +16,41 @@ from typing import Any
 
 import pandas as pd
 
-from pipelines.evaluation.favorita_metrics import (
+from vora_adip.pipelines.evaluation.favorita_metrics import (
     FavoritaMetricAccumulator,
     ForecastMetricResults,
 )
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,
     MODELING_TARGET_START,
     TemporalValidationFold,
     validate_holdout_contract,
 )
-from pipelines.evaluation.run_favorita_lightgbm_evaluation import (
+from vora_adip.pipelines.evaluation.run_favorita_lightgbm_evaluation import (
     _stream_fold_validation,
     _StreamingPredictionWriter,
     _validate_direct_horizon_batch,
     _ValidationKeyTracker,
     validate_evaluation_result_output_dir,
 )
-from pipelines.features.build_favorita_fold_datasets import (
+from vora_adip.pipelines.features.build_favorita_fold_datasets import (
     ALL_STORE_BATCHES,
     _artifact_footer_validation,
     derive_training_origins,
 )
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features.favorita_model_ready import (
     FeatureBuildConfig,
     materialize_feature_dataset,
     source_footer,
     write_json_atomic,
 )
-from pipelines.models.favorita_lightgbm import (
+from vora_adip.pipelines.models.favorita_lightgbm import (
     LIGHTGBM_PARAMETERS,
     FavoritaLightGBMAdapter,
     resolve_feature_contract,
 )
-from pipelines.runtime_paths import (
+from vora_adip.pipelines.runtime_paths import (
     artifact_path,
     favorita_source_path,
     resolve_cli_path,

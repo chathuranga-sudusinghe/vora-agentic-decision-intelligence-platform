@@ -6,14 +6,18 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from pipelines.runtime_paths import resolve_cli_path
+from vora_adip.pipelines.runtime_paths import (
+    REPOSITORY_ROOT,
+    SOURCE_CHECKOUT_ROOT,
+    resolve_cli_path,
+)
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = REPOSITORY_ROOT
 _LOCAL_ENVIRONMENTS = frozenset({"development", "dev", "local"})
 _EXTERNAL_APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
-if _EXTERNAL_APP_ENV in _LOCAL_ENVIRONMENTS:
+if SOURCE_CHECKOUT_ROOT is not None and _EXTERNAL_APP_ENV in _LOCAL_ENVIRONMENTS:
     # Environment variables retain precedence over local developer conveniences.
-    load_dotenv(PROJECT_ROOT / ".env", override=False)
+    load_dotenv(SOURCE_CHECKOUT_ROOT / ".env", override=False)
 
 
 def _get_env_str(name: str, default: str = "") -> str:

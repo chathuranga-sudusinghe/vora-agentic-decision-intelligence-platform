@@ -13,7 +13,7 @@ from typing import Any
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,
@@ -22,7 +22,7 @@ from pipelines.evaluation.favorita_temporal_validation import (
     TemporalValidationFold,
     validate_approved_contract,
 )
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features.favorita_model_ready import (
     FEATURE_PROFILES,
     FeatureBuildConfig,
     materialize_feature_dataset,
@@ -31,7 +31,7 @@ from pipelines.features.favorita_model_ready import (
     validate_feature_artifact,
     write_json_atomic,
 )
-from pipelines.runtime_paths import (
+from vora_adip.pipelines.runtime_paths import (
     artifact_path,
     favorita_source_path,
     resolve_cli_path,

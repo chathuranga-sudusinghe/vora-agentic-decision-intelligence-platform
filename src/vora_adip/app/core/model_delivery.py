@@ -82,7 +82,7 @@ def main() -> None:
         raise SystemExit("Verified model staging failed; refusing to start") from None
     os.execvp(
         "uvicorn",
-        ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"],
+        ["uvicorn", "vora_adip.app.main:app", "--host", "0.0.0.0", "--port", "8000"],
     )
 
 

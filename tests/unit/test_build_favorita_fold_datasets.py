@@ -10,7 +10,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 import pytest
 
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLD_ORIGINS,
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
@@ -20,8 +20,8 @@ from pipelines.evaluation.favorita_temporal_validation import (
     TemporalValidationFold,
     derive_target_window,
 )
-from pipelines.features import build_favorita_fold_datasets as builder
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features import build_favorita_fold_datasets as builder
+from vora_adip.pipelines.features.favorita_model_ready import (
     TRAINING_OUTPUT_COLUMNS,
     _fixture_source_frame,
 )

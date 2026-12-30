@@ -3,7 +3,7 @@ from io import BytesIO
 
 import pytest
 
-from app.core.model_delivery import stage_bundle
+from vora_adip.app.core.model_delivery import stage_bundle
 
 
 def configuration(tmp_path):

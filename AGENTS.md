@@ -138,7 +138,8 @@ Before writing, verify scope, root containment, symlink targets, and path
 protections. Use repository-relative paths in tracked files. Use root `tmp/`
 for agent-managed temporary files only after confirming it is ignored. Deletion
 and writes outside the root require separate approval. Keep tool configuration
-in `pyproject.toml` where supported and preserve `app/` and `pipelines/`.
+in `pyproject.toml` where supported and preserve `src/vora_adip/app/` and
+`src/vora_adip/pipelines/`.
 
 ## Data, models, and protected evidence
 

@@ -11,16 +11,18 @@ import pandas as pd
 import pyarrow.parquet as pq
 import pytest
 
-from pipelines.evaluation import run_favorita_lightgbm_evaluation as evaluation_runner
-from pipelines.evaluation import run_favorita_lightgbm_single_fold as runner
-from pipelines.evaluation.favorita_metrics import FavoritaMetricAccumulator
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation import (
+    run_favorita_lightgbm_evaluation as evaluation_runner,
+)
+from vora_adip.pipelines.evaluation import run_favorita_lightgbm_single_fold as runner
+from vora_adip.pipelines.evaluation.favorita_metrics import FavoritaMetricAccumulator
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
     MODELING_TARGET_END,
     MODELING_TARGET_START,
 )
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features.favorita_model_ready import (
     TRAINING_OUTPUT_COLUMNS,
     _fixture_source_frame,
     build_feature_rows_for_origin,
