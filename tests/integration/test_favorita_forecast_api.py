@@ -6,14 +6,16 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.config import Settings
-from app.main import create_app
-from pipelines.models.favorita_bundle_inference import FavoritaBundlePredictor
-from pipelines.models.favorita_lightgbm import FavoritaLightGBMAdapter
-from pipelines.models.favorita_model_bundle import export_favorita_model_bundle
 from tests.helpers.favorita import (
     fit_tiny_favorita_adapter,
     tiny_favorita_feature_frame,
+)
+from vora_adip.app.core.config import Settings
+from vora_adip.app.main import create_app
+from vora_adip.pipelines.models.favorita_bundle_inference import FavoritaBundlePredictor
+from vora_adip.pipelines.models.favorita_lightgbm import FavoritaLightGBMAdapter
+from vora_adip.pipelines.models.favorita_model_bundle import (
+    export_favorita_model_bundle,
 )
 
 

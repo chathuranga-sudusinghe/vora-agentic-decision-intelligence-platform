@@ -68,4 +68,4 @@ Overall metrics are recomputed from pooled row-level errors; they are not unweig
 
 ## 5. Executable contract
 
-Reusable deterministic functions are defined in `pipelines/evaluation/favorita_metrics.py`. They require non-empty, equal-length, finite inputs, reject invalid perishability indicators, do not mutate inputs, and do not silently remove rows.
+Reusable deterministic functions are defined in `src/vora_adip/pipelines/evaluation/favorita_metrics.py`. They require non-empty, equal-length, finite inputs, reject invalid perishability indicators, do not mutate inputs, and do not silently remove rows.

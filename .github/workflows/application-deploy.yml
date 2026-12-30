@@ -42,12 +42,14 @@ jobs:
       - name: Install model download dependency
         run: python -m pip install boto3==1.40.18
       - name: Stage and verify approved model for container smoke test
+        env:
+          PYTHONPATH: src
         run: |
           python - <<'PY'
           import json
           import os
           import boto3
-          from app.core.model_delivery import stage_bundle
+          from vora_adip.app.core.model_delivery import stage_bundle
           bundle = json.loads(os.environ["MODEL_BUNDLE"])
           stage_bundle(boto3.client("s3"), {
               "EDIP_MODEL_BUCKET": os.environ["MODEL_BUCKET"],

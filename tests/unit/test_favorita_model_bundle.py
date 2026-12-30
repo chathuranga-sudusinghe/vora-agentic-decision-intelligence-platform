@@ -6,7 +6,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pipelines.models.favorita_bundle_inference import (
+from tests.helpers.favorita import (
+    fit_tiny_favorita_adapter,
+    tiny_favorita_feature_frame,
+)
+from vora_adip.pipelines.models.favorita_bundle_inference import (
     METADATA_FILENAME,
     MODEL_FILENAME,
     BundleIntegrityError,
@@ -15,11 +19,9 @@ from pipelines.models.favorita_bundle_inference import (
     FeatureSchemaError,
     UnsupportedBundleSchemaError,
 )
-from pipelines.models.favorita_lightgbm import FavoritaLightGBMAdapter
-from pipelines.models.favorita_model_bundle import export_favorita_model_bundle
-from tests.helpers.favorita import (
-    fit_tiny_favorita_adapter,
-    tiny_favorita_feature_frame,
+from vora_adip.pipelines.models.favorita_lightgbm import FavoritaLightGBMAdapter
+from vora_adip.pipelines.models.favorita_model_bundle import (
+    export_favorita_model_bundle,
 )
 
 

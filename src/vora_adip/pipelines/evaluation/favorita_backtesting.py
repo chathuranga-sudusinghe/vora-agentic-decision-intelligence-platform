@@ -10,11 +10,11 @@ from numbers import Integral, Real
 from types import MappingProxyType
 from typing import Protocol
 
-from pipelines.evaluation.favorita_metrics import (
+from vora_adip.pipelines.evaluation.favorita_metrics import (
     ForecastMetricResults,
     evaluate_favorita_forecasts,
 )
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,

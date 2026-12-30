@@ -14,15 +14,15 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from pipelines.models.favorita_bundle_inference import (
+from vora_adip.pipelines.models.favorita_bundle_inference import (
     BUNDLE_SCHEMA_VERSION,
     METADATA_FILENAME,
     MODEL_FILENAME,
     TIME_AWARE_FEATURE_CONTRACT,
     sha256_file,
 )
-from pipelines.models.favorita_lightgbm import FavoritaLightGBMAdapter
-from pipelines.runtime_paths import resolve_cli_path
+from vora_adip.pipelines.models.favorita_lightgbm import FavoritaLightGBMAdapter
+from vora_adip.pipelines.runtime_paths import resolve_cli_path
 
 SCRUM_19_EVIDENCE_PATH = (
     "artifacts/evaluation/favorita_scrum_19_final_holdout/scrum_19_final_holdout.json"

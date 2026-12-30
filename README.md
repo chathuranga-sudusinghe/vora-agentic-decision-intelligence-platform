@@ -44,12 +44,12 @@ directions.
 
 - **Forecast engineering.** Governed Favorita feature materialization, temporal
   validation, LightGBM training and evaluation, and versioned model-bundle
-  tooling live under [pipelines/](pipelines/).
+  tooling live in the [pipeline package](src/vora_adip/pipelines/).
 - **Point forecast serving.** The application loads a native bundle at startup.
   `POST /api/v1/forecast` accepts model-ready feature rows, validates the feature
   contract, and returns predictions in request order. See the
-  [API composition](app/main.py), [request schema](app/schemas/forecast.py), and
-  [bundle predictor](pipelines/models/favorita_bundle_inference.py).
+  [API composition](src/vora_adip/app/main.py), [request schema](src/vora_adip/app/schemas/forecast.py), and
+  [bundle predictor](src/vora_adip/pipelines/models/favorita_bundle_inference.py).
 - **Offline uncertainty.** A separate evaluation pipeline derives prediction
   intervals from eligible earlier residuals. The forecast response contains
   point predictions.
@@ -70,7 +70,7 @@ flowchart LR
     API --> Status["Health, readiness, and metrics"]
 ```
 
-Training and data preparation run under `pipelines/` outside the serving path.
+Training and data preparation run under `src/vora_adip/pipelines/` outside the serving path.
 The frontend baseline and the forecast route have separate evidence. See the
 [historical inference validation record](docs/validation/FAVORITA_REAL_MODEL_INFERENCE_VALIDATION.md)
 for the direct, host API, and Docker paths that were exercised.
@@ -185,8 +185,8 @@ for the delivery history and limitations.
 
 | Area | Stack and entry point |
 | --- | --- |
-| API | Python 3.12, FastAPI, Pydantic, and Prometheus instrumentation in [app/](app/) |
-| Forecasting | pandas, PyArrow, LightGBM, and Optuna in [pipelines/](pipelines/) |
+| API | Python 3.12, FastAPI, Pydantic, and Prometheus instrumentation in [src/vora_adip/app/](src/vora_adip/app/) |
+| Forecasting | pandas, PyArrow, LightGBM, and Optuna in [src/vora_adip/pipelines/](src/vora_adip/pipelines/) |
 | Frontend | Next.js, React, TypeScript, and Tailwind CSS in [ui/](ui/) |
 | Checks and evidence | pytest in [tests/](tests/), Ruff and advisory MyPy configuration in [pyproject.toml](pyproject.toml), and engineering records in [docs/](docs/) |
 | Delivery and monitoring | Docker, Terraform, GitHub Actions, Prometheus, and Grafana in [infra/](infra/), [monitoring/](monitoring/), and [.github/workflows/](.github/workflows/) |
@@ -197,19 +197,27 @@ for the delivery history and limitations.
 
 Use Python 3.12 and the
 [locked development setup](CONTRIBUTING.md#contribution-guidelines).
+For a fresh checkout, create the environment before syncing dependencies.
 
 ```bash
+uv --no-python-downloads venv --python 3.12 --prompt vora-adip .venv
 uv --no-python-downloads sync --locked --python 3.12 --extra dev
 source .venv/bin/activate
 ```
 
-For a manual virtual environment, use `python -m venv .venv`, activate it,
+Activation displays `(vora-adip)`. To keep an existing WSL Bash environment,
+update the prompt in `.venv/pyvenv.cfg` and `.venv/bin/activate`, then
+deactivate and reactivate it. See the [packaging migration notes](docs/validation/python-packaging.md#source-layout-migration-under-165)
+for the exact settings and reinstall guidance.
+
+For a manual virtual environment, use `python -m venv --prompt vora-adip .venv`, activate it,
 and run `python -m pip install -e ".[dev]"`. Runtime-only installs use
-`python -m pip install .`. Editable installs preserve repository-relative
-pipeline paths. Installed wheels outside the checkout can use
+`python -m pip install .`. Editable installs use checkout-relative paths and
+read the checkout's `.env` in local development. Wheel installs use the
+launch directory for relative paths and take settings from the environment.
+Use
 `EDIP_FAVORITA_SOURCE_PATH`, `EDIP_ARTIFACT_ROOT`, and
-`EDIP_FAVORITA_MODEL_BUNDLE_PATH` for absolute paths. These names remain part of
-the runtime configuration contract for existing installations.
+`EDIP_FAVORITA_MODEL_BUNDLE_PATH` for stable absolute paths.
 
 Startup requires an authorized, compatible Favorita bundle at the configured
 path. Follow the [inference validation record](docs/validation/FAVORITA_REAL_MODEL_INFERENCE_VALIDATION.md)
@@ -217,7 +225,7 @@ and project rules for any project-model execution.
 
 ```bash
 export EDIP_FAVORITA_MODEL_BUNDLE_PATH=/absolute/path/to/approved/model-bundle
-uvicorn app.main:app --reload
+uvicorn vora_adip.app.main:app --reload
 ```
 
 Open `http://localhost:8000/docs` after startup. Installation and model

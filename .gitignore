@@ -172,7 +172,6 @@ tmp/
 temp/
 
 # Keep important project folders visible when empty
-!app/.gitkeep
 !configs/.gitkeep
 !data/.gitkeep
 !data/raw/.gitkeep
@@ -188,7 +187,6 @@ temp/
 !infra/.gitkeep
 !monitoring/.gitkeep
 !notebooks/.gitkeep
-!pipelines/.gitkeep
 !scripts/.gitkeep
 !tests/.gitkeep
 !ui/.gitkeep
@@ -196,6 +194,7 @@ temp/
 
 # initialization files
 __init__.py
+!src/vora_adip/**/__init__.py
 
 # UI build artifacts
 ui/node_modules/

@@ -11,16 +11,16 @@ import pandas as pd
 import pyarrow.parquet as pq
 import pytest
 
-from pipelines.evaluation import run_favorita_lightgbm_evaluation as runner
-from pipelines.evaluation.favorita_metrics import (
+from vora_adip.pipelines.evaluation import run_favorita_lightgbm_evaluation as runner
+from vora_adip.pipelines.evaluation.favorita_metrics import (
     ForecastMetricResults,
     evaluate_favorita_forecasts,
 )
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FORECAST_HORIZONS,
 )
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features.favorita_model_ready import (
     MODEL_FEATURE_COLUMNS,
     _fixture_source_frame,
     build_feature_rows_for_origin,
@@ -525,7 +525,7 @@ def _install_serial_fakes(
 def test_manifest_root_identity_uses_repository_not_working_directory(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, representation: str
 ) -> None:
-    from pipelines import runtime_paths
+    from vora_adip.pipelines import runtime_paths
 
     config = _config(tmp_path)
     _install_serial_fakes(monkeypatch, config)

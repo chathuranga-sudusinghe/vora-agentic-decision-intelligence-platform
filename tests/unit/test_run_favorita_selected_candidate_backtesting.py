@@ -7,7 +7,53 @@ from unittest.mock import Mock
 
 import pytest
 
-from pipelines.evaluation import run_favorita_selected_candidate_backtesting as runner
+from vora_adip.pipelines.evaluation import (
+    run_favorita_selected_candidate_backtesting as runner,
+)
+
+
+@pytest.mark.parametrize("layout", ["editable", "matching-wheel", "stale-wheel"])
+def test_code_provenance_checks_running_package(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, layout: str
+) -> None:
+    checkout = tmp_path / "checkout"
+    package = (
+        checkout / runner.PACKAGE_SOURCE_PREFIX
+        if layout == "editable"
+        else tmp_path / "site-packages" / "vora_adip"
+    )
+    runner_path = "pipelines/evaluation/run_favorita_selected_candidate_backtesting.py"
+    for name in runner.PROVENANCE_SOURCE_PATHS:
+        checkout_file = checkout / name
+        checkout_file.parent.mkdir(parents=True, exist_ok=True)
+        checkout_file.write_text(name, encoding="utf-8")
+        if name.startswith(runner.PACKAGE_SOURCE_PREFIX) and layout != "editable":
+            package_file = package / name.removeprefix(runner.PACKAGE_SOURCE_PREFIX)
+            package_file.parent.mkdir(parents=True, exist_ok=True)
+            package_file.write_text(name, encoding="utf-8")
+
+    monkeypatch.setattr(runner, "REPOSITORY_ROOT", checkout)
+    monkeypatch.setattr(runner, "__file__", str(package / runner_path))
+    git = Mock(
+        side_effect=[SimpleNamespace(stdout="a" * 40), SimpleNamespace(stdout="")]
+    )
+    monkeypatch.setattr(runner.subprocess, "run", git)
+
+    if layout == "stale-wheel":
+        (package / "pipelines/runtime_paths.py").write_text("stale", encoding="utf-8")
+        with pytest.raises(
+            ValueError, match="source differs from checkout: .*runtime_paths"
+        ):
+            runner.code_provenance()
+        git.assert_not_called()
+    else:
+        code = runner.code_provenance()
+        assert code["git_commit"] == "a" * 40
+        assert code["working_tree_dirty"] is False
+        assert code["source_sha256"] == {
+            name: runner.sha256_file(checkout / name)
+            for name in runner.PROVENANCE_SOURCE_PATHS
+        }
 
 
 def test_runner_passes_only_frozen_configuration_and_retains_provenance(
@@ -118,12 +164,16 @@ def test_output_cannot_overlap_fold_artifacts(tmp_path: Path) -> None:
 def test_real_validator_and_selected_wrapper_feed_uncertainty_without_training(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from pipelines import runtime_paths
-    from pipelines.evaluation import run_favorita_lightgbm_evaluation as evaluator
-    from pipelines.evaluation import run_favorita_uncertainty_evaluation as uncertainty
     from tests.unit.test_run_favorita_lightgbm_evaluation import (
         _config,
         _install_serial_fakes,
+    )
+    from vora_adip.pipelines import runtime_paths
+    from vora_adip.pipelines.evaluation import (
+        run_favorita_lightgbm_evaluation as evaluator,
+    )
+    from vora_adip.pipelines.evaluation import (
+        run_favorita_uncertainty_evaluation as uncertainty,
     )
 
     config = _config(tmp_path)

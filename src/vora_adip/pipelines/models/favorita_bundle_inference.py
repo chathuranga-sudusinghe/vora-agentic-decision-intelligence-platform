@@ -12,7 +12,7 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from pipelines.runtime_paths import resolve_cli_path
+from vora_adip.pipelines.runtime_paths import resolve_cli_path
 
 BUNDLE_SCHEMA_VERSION = 1
 MODEL_FILENAME = "model.txt"

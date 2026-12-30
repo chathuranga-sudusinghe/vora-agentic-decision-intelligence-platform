@@ -16,7 +16,7 @@ tasks. With hosting enabled, CD starts one task after smoke-testing the image
 with the approved bundle and publishing the image to ECR. The task stages the
 two pinned S3 object versions, verifies their SHA-256 hashes, and loads the
 predictor before reporting readiness. See the
-[bundle delivery code](../../app/core/model_delivery.py) and
+[bundle delivery code](../../src/vora_adip/app/core/model_delivery.py) and
 [release workflow](../../.github/workflows/application-deploy.yml).
 
 ### Historical deployment evidence

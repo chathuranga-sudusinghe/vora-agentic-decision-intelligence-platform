@@ -113,7 +113,7 @@ when a deployable input is included.
 Application code, the runtime-path helper, load-only bundle inference, Docker inputs,
 `pyproject.toml`, release workflow/script files, and the existing AWS infrastructure
 roots remain covered. Documentation inside a retained deployable prefix, such as
-`app/**` or an infrastructure root, still matches that prefix. Development-only edits
+`src/vora_adip/app/**` or an infrastructure root, still matches that prefix. Development-only edits
 to `pyproject.toml` also still match; separating those from runtime dependency changes
 requires a separately reviewed content-aware policy.
 

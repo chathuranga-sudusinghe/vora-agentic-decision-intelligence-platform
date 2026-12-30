@@ -4,7 +4,7 @@ from math import log1p, sqrt
 
 import pytest
 
-from pipelines.evaluation.favorita_metrics import (
+from vora_adip.pipelines.evaluation.favorita_metrics import (
     FavoritaMetricAccumulator,
     evaluate_favorita_forecasts,
     mean_absolute_error,

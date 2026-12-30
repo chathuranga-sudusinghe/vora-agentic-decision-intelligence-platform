@@ -32,7 +32,7 @@ Adding leakage-safe temporal and time-series features to a contextual LightGBM m
 
 ### Contextual LightGBM
 
-The Contextual LightGBM comparator uses the approved contextual feature groups without the leakage-safe temporal and time-series feature group being tested. It must not be intentionally weakened through removal of useful contextual information, inferior preprocessing, reduced training scope, or less favorable model configuration. The implemented feature-column authorities are now maintained in `pipelines/features/favorita_model_ready.py` and `pipelines/models/favorita_lightgbm.py`; saved run manifests identify the schema used for each historical execution. The original planning requirement to specify the columns is not remaining work.
+The Contextual LightGBM comparator uses the approved contextual feature groups without the leakage-safe temporal and time-series feature group being tested. It must not be intentionally weakened through removal of useful contextual information, inferior preprocessing, reduced training scope, or less favorable model configuration. The implemented feature-column authorities are now maintained in `src/vora_adip/pipelines/features/favorita_model_ready.py` and `src/vora_adip/pipelines/models/favorita_lightgbm.py`; saved run manifests identify the schema used for each historical execution. The original planning requirement to specify the columns is not remaining work.
 
 ### Proposed Time-Aware LightGBM
 
@@ -50,7 +50,7 @@ Proposed Time-Aware LightGBM features
 + leakage-safe temporal and time-series features
 ```
 
-The feature-group boundary remains frozen. The implemented contextual and added temporal/time-series columns are defined by `CONTEXTUAL_FEATURE_COLUMNS` and `TIME_AWARE_FEATURE_COLUMNS` in `pipelines/features/favorita_model_ready.py` and resolved by the model feature contracts. Historical run schemas remain authoritative for the bytes used in those runs; this document does not redefine feature calculations.
+The feature-group boundary remains frozen. The implemented contextual and added temporal/time-series columns are defined by `CONTEXTUAL_FEATURE_COLUMNS` and `TIME_AWARE_FEATURE_COLUMNS` in `src/vora_adip/pipelines/features/favorita_model_ready.py` and resolved by the model feature contracts. Historical run schemas remain authoritative for the bytes used in those runs; this document does not redefine feature calculations.
 
 ## 8. Controlled Variables
 

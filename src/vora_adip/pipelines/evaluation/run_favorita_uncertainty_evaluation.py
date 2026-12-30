@@ -11,20 +11,22 @@ from typing import Any, cast
 
 import pandas as pd
 
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FINAL_HOLDOUT,
     FORECAST_HORIZONS,
 )
-from pipelines.evaluation.favorita_uncertainty import (
+from vora_adip.pipelines.evaluation.favorita_uncertainty import (
     NOMINAL_COVERAGE,
     PREDICTION_KEYS,
     interval_metrics,
     sequential_intervals,
 )
-from pipelines.evaluation.run_favorita_selected_candidate_backtesting import (
+from vora_adip.pipelines.evaluation.run_favorita_selected_candidate_backtesting import (
     CANDIDATE_ID,
     ISSUE_NUMBER,
+    LEGACY_PROVENANCE_SOURCE_PATHS,
+    PACKAGE_SOURCE_PREFIX,
     PROVENANCE_SOURCE_PATHS,
     RUNTIME_PACKAGES,
     code_provenance,
@@ -33,9 +35,9 @@ from pipelines.evaluation.run_favorita_selected_candidate_backtesting import (
     sha256_file,
     write_json,
 )
-from pipelines.models.favorita_lightgbm import resolve_feature_contract
-from pipelines.models.favorita_model_bundle import FROZEN_NUM_BOOST_ROUND
-from pipelines.runtime_paths import artifact_path, resolve_cli_path
+from vora_adip.pipelines.models.favorita_lightgbm import resolve_feature_contract
+from vora_adip.pipelines.models.favorita_model_bundle import FROZEN_NUM_BOOST_ROUND
+from vora_adip.pipelines.runtime_paths import artifact_path, resolve_cli_path
 
 
 def _validate_producer_provenance(selected: dict[str, Any]) -> None:
@@ -53,7 +55,14 @@ def _validate_producer_provenance(selected: dict[str, Any]) -> None:
         or not isinstance(hashes, dict)
     ):
         raise ValueError("Malformed producer code provenance")
-    for name in PROVENANCE_SOURCE_PATHS:
+    # Validate the producer's original paths across the source layout migration.
+    current_layout = any(name.startswith(PACKAGE_SOURCE_PREFIX) for name in hashes)
+    if current_layout and any(name.startswith("pipelines/") for name in hashes):
+        raise ValueError("Mixed source layouts in producer provenance")
+    source_paths = (
+        PROVENANCE_SOURCE_PATHS if current_layout else LEGACY_PROVENANCE_SOURCE_PATHS
+    )
+    for name in source_paths:
         digest = hashes[name]
         if not isinstance(digest, str) or re.fullmatch(r"[a-f0-9]{64}", digest) is None:
             raise ValueError("Malformed producer source hash provenance")

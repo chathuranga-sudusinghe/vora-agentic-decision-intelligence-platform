@@ -18,13 +18,15 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from pipelines.evaluation.favorita_backtesting import (
+from vora_adip.pipelines.evaluation.favorita_backtesting import (
     BacktestExample,
     ForecastModelInput,
     ForecastPrediction,
 )
-from pipelines.evaluation.favorita_temporal_validation import FORECAST_HORIZONS
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
+    FORECAST_HORIZONS,
+)
+from vora_adip.pipelines.features.favorita_model_ready import (
     CONTEXTUAL_FEATURE_COLUMNS,
     CONTEXTUAL_FEATURE_PROFILE,
     FORBIDDEN_MODEL_COLUMNS,

@@ -43,10 +43,12 @@ dev = [
 include-package-data = false
 
 [tool.setuptools.packages.find]
-include = ["app", "app.*", "pipelines", "pipelines.*"]
-namespaces = true
+where = ["src"]
+include = ["vora_adip", "vora_adip.*"]
+namespaces = false
 
 [tool.ruff]
+src = ["src", "."]
 target-version = "py312"
 line-length = 88
 extend-exclude = [
@@ -63,7 +65,8 @@ ignore = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["app", "pipelines", "tests"]
+files = ["src", "tests"]
+mypy_path = ["src"]
 namespace_packages = true
 explicit_package_bases = true
 # Generated copies and retained evidence are not maintained Python source.

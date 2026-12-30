@@ -9,23 +9,23 @@ import pandas as pd
 import pyarrow.parquet as pq
 import pytest
 
-from pipelines.evaluation.favorita_backtesting import (
+from vora_adip.pipelines.evaluation.favorita_backtesting import (
     BacktestExample,
     ForecastModelInput,
     run_expanding_window_backtest,
 )
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FORECAST_HORIZONS,
 )
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features.favorita_model_ready import (
     MODEL_FEATURE_COLUMNS,
     TARGET_COLUMN,
     _fixture_source_frame,
     build_feature_rows_for_origin,
     to_arrow_table,
 )
-from pipelines.models.favorita_lightgbm import (
+from vora_adip.pipelines.models.favorita_lightgbm import (
     CONTEXTUAL_FEATURE_COLUMNS,
     DEFAULT_FEATURE_COLUMNS,
     NUM_BOOST_ROUND,
@@ -228,7 +228,7 @@ def test_custom_configuration_is_copied_exposed_and_used(monkeypatch) -> None:
         captured["num_boost_round"] = num_boost_round
         return Booster()
 
-    monkeypatch.setattr("pipelines.models.favorita_lightgbm.lgb.train", fake_train)
+    monkeypatch.setattr("vora_adip.pipelines.models.favorita_lightgbm.lgb.train", fake_train)
     adapter = FavoritaLightGBMAdapter(
         model_parameters=supplied,
         num_boost_round=250,
@@ -259,7 +259,7 @@ def test_fit_parquet_uses_custom_configuration(tmp_path: Path, monkeypatch) -> N
         captured["num_boost_round"] = num_boost_round
         return Booster()
 
-    monkeypatch.setattr("pipelines.models.favorita_lightgbm.lgb.train", fake_train)
+    monkeypatch.setattr("vora_adip.pipelines.models.favorita_lightgbm.lgb.train", fake_train)
     adapter = FavoritaLightGBMAdapter(
         model_parameters={"learning_rate": 0.03},
         num_boost_round=200,

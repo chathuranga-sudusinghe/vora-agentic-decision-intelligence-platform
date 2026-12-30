@@ -6,10 +6,10 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from pipelines.evaluation import run_favorita_uncertainty_evaluation as runner
-from pipelines.evaluation.favorita_temporal_validation import APPROVED_FOLDS
-from pipelines.evaluation.favorita_uncertainty import interval_metrics
 from tests.unit.test_favorita_uncertainty import prediction_fixture
+from vora_adip.pipelines.evaluation import run_favorita_uncertainty_evaluation as runner
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import APPROVED_FOLDS
+from vora_adip.pipelines.evaluation.favorita_uncertainty import interval_metrics
 
 
 def selected_evidence(root: Path) -> tuple[Path, dict]:
@@ -284,6 +284,51 @@ def test_invalid_producer_source_digest_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="source hash provenance"):
         runner.run_uncertainty(input_dir=source, output_dir=tmp_path / "output")
     assert not (tmp_path / "output").exists()
+
+
+@pytest.mark.parametrize(
+    "layout", ["legacy", "current", "legacy-mixed", "current-mixed"]
+)
+def test_producer_source_provenance_requires_one_layout(layout: str) -> None:
+    legacy = layout.startswith("legacy")
+    source_paths = (
+        runner.LEGACY_PROVENANCE_SOURCE_PATHS
+        if legacy
+        else runner.PROVENANCE_SOURCE_PATHS
+    )
+    hashes = dict.fromkeys(source_paths, "b" * 64)
+    if layout.endswith("mixed"):
+        other = (
+            f"{runner.PACKAGE_SOURCE_PREFIX}pipelines/runtime_paths.py"
+            if legacy
+            else "pipelines/runtime_paths.py"
+        )
+        hashes[other] = "c" * 64
+    selected = {
+        "code": {
+            "git_commit": "a" * 40,
+            "working_tree_dirty": False,
+            "source_sha256": hashes,
+        },
+        "runtime_versions": dict.fromkeys(("python", *runner.RUNTIME_PACKAGES), "1.0"),
+    }
+
+    if layout.endswith("mixed"):
+        with pytest.raises(ValueError, match="Mixed source layouts"):
+            runner._validate_producer_provenance(selected)
+    else:
+        runner._validate_producer_provenance(selected)
+
+
+def test_pre_migration_producer_source_paths_are_accepted(tmp_path: Path) -> None:
+    source, manifest = selected_evidence(tmp_path / "input")
+    code = manifest["selected_candidate"]["code"]
+    code["source_sha256"] = {
+        name.removeprefix(runner.PACKAGE_SOURCE_PREFIX): digest
+        for name, digest in code["source_sha256"].items()
+    }
+
+    runner.validate_provenance(manifest, source / "predictions.parquet")
 
 
 def test_generic_completed_run_is_not_selected_candidate_evidence(

@@ -9,15 +9,15 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from pipelines.evaluation import run_favorita_lightgbm_single_fold as runner
-from pipelines.evaluation.favorita_temporal_validation import (
+from vora_adip.pipelines.evaluation import run_favorita_lightgbm_single_fold as runner
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import (
     APPROVED_FOLDS,
     FORECAST_HORIZONS,
     MODELING_TARGET_START,
 )
-from pipelines.features import build_favorita_fold_datasets as builder
-from pipelines.features import finalize_favorita_fold_manifest as finalizer
-from pipelines.features.favorita_model_ready import (
+from vora_adip.pipelines.features import build_favorita_fold_datasets as builder
+from vora_adip.pipelines.features import finalize_favorita_fold_manifest as finalizer
+from vora_adip.pipelines.features.favorita_model_ready import (
     OUTPUT_ARROW_SCHEMA,
     _fixture_source_frame,
 )

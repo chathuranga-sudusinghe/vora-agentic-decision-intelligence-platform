@@ -1,8 +1,13 @@
 from __future__ import annotations
 
+import runpy
+from pathlib import Path
+
 import pytest
 
-from app.core.config import PROJECT_ROOT, Settings
+from vora_adip.app.core import config
+from vora_adip.app.core.config import PROJECT_ROOT, Settings
+from vora_adip.pipelines import runtime_paths
 
 
 @pytest.fixture(autouse=True)
@@ -30,6 +35,27 @@ def test_environment_values_override_local_defaults(
 
     assert configured.app_name == "Deployed EDIP"
     assert configured.api_port == 9000
+
+
+@pytest.mark.parametrize("source_checkout", [True, False])
+def test_dotenv_is_loaded_from_a_local_source_checkout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, source_checkout: bool
+) -> None:
+    (tmp_path / ".env").write_text("APP_NAME=Synthetic checkout\n")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("APP_ENV", "local")
+    # Register teardown even when APP_NAME was absent before load_dotenv writes it.
+    monkeypatch.setenv("APP_NAME", "")
+    monkeypatch.delenv("APP_NAME")
+    monkeypatch.setattr(
+        runtime_paths, "SOURCE_CHECKOUT_ROOT", tmp_path if source_checkout else None
+    )
+
+    loaded = runpy.run_path(config.__file__)
+
+    assert loaded["settings"].app_name == (
+        "Synthetic checkout" if source_checkout else "EDIP API"
+    )
 
 
 @pytest.mark.parametrize(

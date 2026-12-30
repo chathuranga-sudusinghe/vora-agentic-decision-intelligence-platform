@@ -4,7 +4,20 @@ from pathlib import Path
 
 import pytest
 
-from pipelines import runtime_paths
+from vora_adip.pipelines import runtime_paths
+
+
+def test_checkout_root_is_detected_only_for_source_layout(tmp_path: Path) -> None:
+    (tmp_path / "pyproject.toml").touch()
+    relative_module = "vora_adip/pipelines/runtime_paths.py"
+
+    assert runtime_paths._source_checkout_root(tmp_path / "src" / relative_module) == (
+        tmp_path
+    )
+    assert (
+        runtime_paths._source_checkout_root(tmp_path / "site-packages" / relative_module)
+        is None
+    )
 
 
 def test_default_paths_do_not_depend_on_current_working_directory(

@@ -11,18 +11,18 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
-from pipelines.evaluation.favorita_uncertainty import PREDICTION_KEYS
-from pipelines.evaluation.run_favorita_lightgbm_evaluation import (
+from vora_adip.pipelines.evaluation.favorita_uncertainty import PREDICTION_KEYS
+from vora_adip.pipelines.evaluation.run_favorita_lightgbm_evaluation import (
     FavoritaEvaluationRunConfig,
     run_evaluation,
     validate_evaluation_config,
 )
-from pipelines.models.favorita_lightgbm import LIGHTGBM_PARAMETERS
-from pipelines.models.favorita_model_bundle import (
+from vora_adip.pipelines.models.favorita_lightgbm import LIGHTGBM_PARAMETERS
+from vora_adip.pipelines.models.favorita_model_bundle import (
     FROZEN_MODEL_PARAMETERS,
     FROZEN_NUM_BOOST_ROUND,
 )
-from pipelines.runtime_paths import (
+from vora_adip.pipelines.runtime_paths import (
     REPOSITORY_ROOT,
     artifact_path,
     favorita_source_path,
@@ -31,7 +31,8 @@ from pipelines.runtime_paths import (
 
 CANDIDATE_ID = "favorita_time_aware_frozen_trial_0"
 ISSUE_NUMBER = 128
-PROVENANCE_SOURCE_PATHS = (
+PACKAGE_SOURCE_PREFIX = "src/vora_adip/"
+LEGACY_PROVENANCE_SOURCE_PATHS = (
     "pyproject.toml",
     "pipelines/runtime_paths.py",
     "pipelines/evaluation/favorita_uncertainty.py",
@@ -46,6 +47,10 @@ PROVENANCE_SOURCE_PATHS = (
     "pipelines/models/favorita_lightgbm.py",
     "pipelines/models/favorita_model_bundle.py",
     "pipelines/models/favorita_bundle_inference.py",
+)
+PROVENANCE_SOURCE_PATHS = tuple(
+    f"{PACKAGE_SOURCE_PREFIX}{path}" if path.startswith("pipelines/") else path
+    for path in LEGACY_PROVENANCE_SOURCE_PATHS
 )
 RUNTIME_PACKAGES = ("numpy", "pandas", "pyarrow", "lightgbm")
 
@@ -70,6 +75,19 @@ def write_json(path: Path, payload: Any) -> None:
 
 
 def code_provenance() -> dict[str, Any]:
+    package_root = Path(__file__).resolve().parents[2]
+    source_hashes = {}
+    for name in PROVENANCE_SOURCE_PATHS:
+        checkout_file = REPOSITORY_ROOT / name
+        digest = sha256_file(checkout_file)
+        if name.startswith(PACKAGE_SOURCE_PREFIX):
+            package_file = package_root / name.removeprefix(PACKAGE_SOURCE_PREFIX)
+            if package_file != checkout_file and sha256_file(package_file) != digest:
+                raise ValueError(
+                    f"Running package source differs from checkout: {name}"
+                )
+        source_hashes[name] = digest
+
     result = subprocess.run(
         ["git", "rev-parse", "HEAD"],
         cwd=REPOSITORY_ROOT,
@@ -94,10 +112,7 @@ def code_provenance() -> dict[str, Any]:
     return {
         "git_commit": result.stdout.strip(),
         "working_tree_dirty": bool(status.stdout.strip()),
-        "source_sha256": {
-            name: sha256_file(REPOSITORY_ROOT / name)
-            for name in PROVENANCE_SOURCE_PATHS
-        },
+        "source_sha256": source_hashes,
     }
 
 

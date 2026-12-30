@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from pipelines.evaluation import (
+from vora_adip.pipelines.evaluation import (
     run_favorita_lightgbm_bounded_integration as integration,
 )
-from pipelines.evaluation.favorita_temporal_validation import FINAL_HOLDOUT
+from vora_adip.pipelines.evaluation.favorita_temporal_validation import FINAL_HOLDOUT
 
 
 def _config(

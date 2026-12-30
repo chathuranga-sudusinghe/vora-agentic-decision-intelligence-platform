@@ -12,7 +12,6 @@ services:
     env_file:
       - .env
     environment:
-      PYTHONPATH: /app
       APP_ENV: local
       EDIP_FAVORITA_MODEL_BUNDLE_PATH: /models/favorita
     volumes:
@@ -23,7 +22,7 @@ services:
         bind:
           create_host_path: false
     command: >
-      uvicorn app.main:app
+      uvicorn vora_adip.app.main:app
       --host 0.0.0.0
       --port 8000
   
